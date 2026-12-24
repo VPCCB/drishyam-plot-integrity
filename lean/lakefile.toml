@@ -1,0 +1,9 @@
+name = "drishyam"
+defaultTargets = ["Drishyam"]
+
+# Fail the build on any warning, including an unfinished proof (`sorry`).
+[leanOptions]
+warningAsError = true
+
+[[lean_lib]]
+name = "Drishyam"
