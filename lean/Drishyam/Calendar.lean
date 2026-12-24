@@ -104,11 +104,13 @@ example : (⟨2015, 2, 29⟩ : Date).Valid → False := by decide  -- 2015 was n
 /-! ## Drishyam (2015): the weekday of 3 October
 
 Assumptions, both confirmed by a human reviewer who watched the film (see
-`docs/research/drishyam_1.md`):
-1. At 1:24:00-1:27:00 of the reference version, after the principal notes that
-   2 October was a holiday (Gandhi Jayanti), Anju says the next day was a Sunday.
-   The claim checked here is therefore "3 October was a Sunday".
-2. The story year is 2014 (newspapers shown in the film carry that year).
+`docs/research/drishyam_1.md`). Timestamps refer to the reference version:
+1. At 1:24:00-1:27:00, after the principal notes that 2 October was a holiday
+   (Gandhi Jayanti), Anju says the next day was a Sunday. The claim checked here
+   is therefore "3 October was a Sunday".
+2. At 2:20:55, a TV news broadcast reporting Gaitonde's suspension is dated
+   6 December 2014. The October in question is therefore in 2014, or at the
+   earliest in 2013.
 -/
 
 def drishyam1ClaimDate : Date := ⟨2014, 10, 3⟩
@@ -120,6 +122,11 @@ theorem drishyam1ClaimDate_is_friday : weekday drishyam1ClaimDate = .friday := b
 /-- The claim "3 October 2014 was a Sunday" does not match the calendar. -/
 theorem drishyam_1_weekday_claim_inconsistent :
     ¬ MatchesCalendar drishyam1ClaimDate .sunday := by decide
+
+/-- The claim also fails if the October were in the year before the broadcast,
+so the result does not depend on how long the investigation lasted. -/
+theorem drishyam_1_weekday_claim_inconsistent_2013_or_2014 :
+    ∀ y ∈ [2013, 2014], ¬ MatchesCalendar ⟨y, 10, 3⟩ .sunday := by decide
 
 /-- For contrast: in 2010 the same claim would have been consistent. -/
 example : MatchesCalendar ⟨2010, 10, 3⟩ .sunday := by decide

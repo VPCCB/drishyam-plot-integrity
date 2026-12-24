@@ -44,17 +44,19 @@ The build fails on any error or unfinished proof (`sorry`).
 ### Application: Drishyam (2015)
 
 - **Preconditions, confirmed by a human reviewer who watched the film** (see
-  [research notes](research/drishyam_1.md)):
-  1. At 1:24:00-1:27:00 of the reference version, Anju says the day after
-     2 October (the Gandhi Jayanti holiday) was a Sunday. The checked claim is
-     "3 October was a Sunday".
-  2. The story year is 2014 (newspapers in the film carry that year).
-- **Theorem:** `drishyam_1_weekday_claim_inconsistent`: under these
-  preconditions, the claim does not match the calendar. 3 October 2014 was a
-  Friday (`drishyam1ClaimDate_is_friday`).
-- **Trust:** `#print axioms` reports that the proof depends on no axioms. It is
-  checked by Lean's kernel evaluating the calendar computation (`decide`), not
-  by compiled code (`native_decide`).
-- **Status:** a candidate **FORMAL VIOLATION**. It is not yet a published
-  finding: the screen timestamp of a 2014 newspaper still needs to be recorded,
-  so that anyone can check both preconditions.
+  [research notes](research/drishyam_1.md)). Timestamps refer to the reference version:
+  1. At 1:24:00-1:27:00, Anju says the day after 2 October (the Gandhi Jayanti
+     holiday) was a Sunday. The checked claim is "3 October was a Sunday".
+  2. At 2:20:55, a TV news broadcast in the film is dated 6 December 2014.
+- **Theorems:**
+  - `drishyam_1_weekday_claim_inconsistent`: 3 October 2014 was not a Sunday;
+    it was a Friday (`drishyam1ClaimDate_is_friday`).
+  - `drishyam_1_weekday_claim_inconsistent_2013_or_2014`: the claim fails for
+    2013 as well, so the result does not depend on how long the investigation
+    lasted before the December 2014 broadcast.
+- **Trust:** `#print axioms` reports that neither proof depends on any axioms.
+  They are checked by Lean's kernel evaluating the calendar computation
+  (`decide`), not by compiled code (`native_decide`).
+- **Status:** Finding **F-001**, classified as a **FORMAL VIOLATION**. Both
+  preconditions have been checked by one reviewer with screen timestamps; a
+  second independent review is recommended.

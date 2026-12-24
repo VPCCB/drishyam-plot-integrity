@@ -10,7 +10,8 @@ The case study is the **Hindi** *Drishyam* film series (2015, 2022, 2026). The M
 originals are deliberately out of scope.
 
 > ⚠️ **Status: Phase 2 (first film).** The data for Drishyam (2015) is partly
-> reviewed, and the project has published no findings about the films.
+> reviewed. The project has one finding (F-001, below), checked against the film by a
+> single reviewer.
 
 ## Why Lean?
 
@@ -74,13 +75,13 @@ lake build
 | `before_sound` | Any story-time assignment that respects the facts also respects every ordering derived from them. |
 | `cycle_means_inconsistent` | If the facts imply an event happens before itself, no consistent story time exists. |
 | `weekday_unique` | A calendar date matches at most one weekday. |
-| `drishyam_1_weekday_claim_inconsistent` | *Under reviewer-confirmed assumptions* (Anju says the day after 2 October was a Sunday; the story year is 2014), the claim does not match the calendar: 3 October 2014 was a Friday. This is a candidate finding and is not yet published. |
+| `drishyam_1_weekday_claim_inconsistent` | **Finding F-001 (formal violation).** In the film, Anju says the day after 2 October was a Sunday (1:24:00), and a TV broadcast is dated 6 December 2014 (2:20:55). But 3 October 2014 was a Friday. A companion theorem shows the claim also fails for 2013. Reviewed by one person; see [research notes](docs/research/drishyam_1.md). |
 
 See [docs/formal_rules.md](docs/formal_rules.md) for each rule's definitions, assumptions and trust level.
 
 ## Limitations
 
-- Drishyam (2015) has 27 events, of which 9 have been reviewed against the film. The rest are drafts from online research; see [docs/research/drishyam_1.md](docs/research/drishyam_1.md). The other films have no data yet.
+- Drishyam (2015) has 28 events, of which 10 have been reviewed against the film. The rest are drafts from online research; see [docs/research/drishyam_1.md](docs/research/drishyam_1.md). The other films have no data yet.
 - Story time is modelled as natural numbers; only relative order matters.
 - Python and Lean are not yet connected: Lean proves the rule, Python applies it.
 

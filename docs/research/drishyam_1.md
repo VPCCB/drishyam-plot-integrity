@@ -26,30 +26,33 @@ Sources that copy another source do not count as independent. For example,
 | Weekday of 2-3 October | Sources call 3 October a Sunday (transcript, English Wikipedia). | **Reviewed:** at 1:24:00-1:27:00 Anju says the day after 2 October was a Sunday. See the candidate below. |
 | Location of the ATM | Panaji (English Wikipedia) or Taligaon (the transcript) | **Reviewed:** Taligaon (`d1_ev_25`). |
 
-## Candidate potential contradiction: the weekday of 3 October
+## Finding F-001: the weekday of 3 October
 
-This is a **candidate** for the future consistency engine. It is **not** a
-published finding.
+- **Classification:** FORMAL VIOLATION, under the assumptions below.
+- **Review status:** both preconditions were checked against the film by one
+  reviewer, with screen timestamps. A second independent review is recommended
+  before the finding is presented as settled.
 
 - **Statement in the film** (`d1_ev_27`, reference version 1:24:00-1:27:00):
   the principal says 2 October was a holiday for Gandhi Jayanti. Anju agrees
   and says the next day was a Sunday, which is why the family made the plan.
   The checked claim is therefore **"3 October was a Sunday"**. The Gandhi
   Jayanti holiday is always 2 October, so that part is consistent in any year.
-- **Story year:** 2014. Newspapers shown in the 2015 film all carry the year
-  2014 (confirmed by the reviewer). Sequel material agrees: the *Drishyam 2*
-  Wikipedia article and the promotional bills are dated 2014.
-- **Calendar fact:** 3 October 2014 was a **Friday**. This was computed with
-  Python's `datetime` and is proved in Lean; see
-  [`lean/Drishyam/Calendar.lean`](../../lean/Drishyam/Calendar.lean). The claim
-  would fit 2010, when 3 October was a Sunday.
+- **Story year** (`d1_ev_28`, reference version 2:20:55): a TV news broadcast
+  reporting Gaitonde's suspension is dated **6 December 2014**. The reviewer
+  also reports that newspapers in the film carry 2014. Sequel material agrees:
+  the *Drishyam 2* Wikipedia article and the promotional bills are dated 2014.
+- **Calendar fact:** 3 October 2014 was a **Friday**, and 3 October 2013 was a
+  Thursday. This was computed with Python's `datetime` and is proved in Lean;
+  see [`lean/Drishyam/Calendar.lean`](../../lean/Drishyam/Calendar.lean). The
+  claim would fit 2010, when 3 October was a Sunday.
 - **Formal rule involved:** a stated weekday must match the calendar weekday of
   the stated date in the story year.
+- **Lean theorems:** `drishyam_1_weekday_claim_inconsistent` (2014) and
+  `drishyam_1_weekday_claim_inconsistent_2013_or_2014`. Neither depends on any
+  axioms.
 - **Scope:** both the weekday and the year come from the 2015 film itself, so
   this is an inconsistency **within one film**, not a cross-film issue.
-- **Proposed classification:** FORMAL VIOLATION, under the assumptions above.
-  It stays unpublished until a screen timestamp for a 2014 newspaper is
-  recorded, so that anyone can check both preconditions.
 - **Possible alternative explanations:**
   1. The statement comes from a character, Anju, while she gives the family's
      coached alibi. In-world she could be mistaken or lying. This is unlikely to
@@ -60,8 +63,9 @@ published finding.
   3. The Hindi remake may have kept the date details of the 2013 Malayalam
      original. The Malayalam continuity is out of scope; this is noted only as a
      possible cause, not as evidence.
-  4. The newspapers could be from a different time than 3 October. This is
-     unlikely to matter: any 2014 date still makes 3 October a Friday.
+  4. The October could belong to an earlier year than the December broadcast.
+     The Lean proof covers 2013 as well, and an investigation lasting more than
+     a year would contradict the rest of the plot.
 
 ## Claims previously kept out of the data
 
@@ -93,6 +97,7 @@ that film.
 | 2026-12-24 | @VPCCB | The film never states when the real Panaji trip happened; the film says 2 October was a Saturday; the ATM was in Taligaon | `d1_ev_11`, `25` |
 | 2026-12-24 | @VPCCB | Newspapers shown in the film all carry the year 2014 | Weekday candidate above |
 | 2026-12-24 | @VPCCB | 1:24:00-1:27:00: the principal says 2 October was a Gandhi Jayanti holiday; Anju says the next day was a Sunday, which is why the family made the plan | `d1_ev_27` |
+| 2026-12-24 | @VPCCB | Screenshot at 2:20:55: a TV news broadcast dated 6 December 2014 reports Inspector Gaitonde's suspension. The video's logo reads "Star Studio18". | `d1_ev_28` |
 
 Screen timestamps were not provided, so these citations have `"timestamp": null`.
 

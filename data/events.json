@@ -880,5 +880,25 @@
     ],
     "confidence": "high",
     "review_status": "reviewed"
+  },
+  {
+    "id": "d1_ev_28",
+    "film_id": "drishyam_1",
+    "description": "A TV news broadcast dated 6 December 2014 reports Inspector Gaitonde's suspension.",
+    "characters": [
+      "laxmikant_gaitonde"
+    ],
+    "preceded_by": [
+      "d1_ev_21"
+    ],
+    "location": null,
+    "sources": [
+      {
+        "source_id": "src_film_drishyam_1",
+        "timestamp": "2:20:55"
+      }
+    ],
+    "confidence": "high",
+    "review_status": "reviewed"
   }
 ]
