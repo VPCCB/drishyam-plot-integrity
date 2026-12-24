@@ -1,0 +1,145 @@
+"""Tests use placeholder films/characters/events, not real movie facts."""
+
+import json
+
+import pytest
+
+from engine.models import (
+    Confidence,
+    DatasetError,
+    ReviewStatus,
+    SourceRef,
+    load_dataset,
+    parse_dataset,
+)
+
+
+def _event(event_id, film_id, *, characters=("char_x",), preceded_by=(), location=None):
+    return {
+        "id": event_id,
+        "film_id": film_id,
+        "description": f"Placeholder event {event_id}",
+        "characters": list(characters),
+        "preceded_by": list(preceded_by),
+        "location": location,
+        "source": {"film_id": film_id, "timestamp": "0:01:00"},
+        "confidence": "high",
+        "review_status": "reviewed",
+    }
+
+
+def valid_raw():
+    return {
+        "films": [
+            {"id": "film_a", "title": "Film A", "year": 2000},
+            {"id": "film_b", "title": "Film B", "year": 2001},
+        ],
+        "characters": [
+            {"id": "char_x", "name": "Character X", "films": ["film_a", "film_b"]},
+            {"id": "char_y", "name": "Character Y", "films": ["film_a"]},
+        ],
+        "events": [
+            _event("a_e1", "film_a"),
+            _event("a_e2", "film_a", characters=["char_x", "char_y"], preceded_by=["a_e1"], location="Place P"),
+            _event("b_e1", "film_b"),
+        ],
+    }
+
+
+def test_valid_dataset_produces_typed_records():
+    dataset = parse_dataset(valid_raw())
+    assert [f.id for f in dataset.films] == ["film_a", "film_b"]
+    first, second, _ = dataset.events
+    assert first.location is None
+    assert first.source == SourceRef("film_a", "0:01:00")
+    assert first.confidence is Confidence.HIGH
+    assert first.review_status is ReviewStatus.REVIEWED
+    assert second.preceded_by == ("a_e1",)
+
+
+def _set_event(index, **changes):
+    return lambda d: d["events"][index].update(changes)
+
+
+INVALID_CASES = [
+    ("not a list", lambda d: d.update(events={}), "events", "expected a JSON list"),
+    ("record not an object", lambda d: d["films"].append("film_c"), "films[2]", "expected a JSON object"),
+    ("missing field", lambda d: d["films"][0].pop("title"), "films[0].title", "missing required field"),
+    ("wrong type", lambda d: d["films"][0].update(year="2000"), "films[0].year", "expected int"),
+    ("bool is not int", lambda d: d["films"][0].update(year=True), "films[0].year", "expected int"),
+    ("unknown field (typo)", lambda d: d["films"][0].update(titel="x"), "films[0].titel", "unknown field"),
+    ("invalid ID", lambda d: d["films"][0].update(id="Film A"), "films[0].id", "invalid ID"),
+    ("empty text", _set_event(0, description="  "), "events[0].description", "must not be empty"),
+    ("unknown location omitted", lambda d: d["events"][0].pop("location"), "events[0].location", "use null"),
+    ("bad confidence", _set_event(0, confidence="certain"), "events[0].confidence", "must be one of"),
+    ("bad review status", _set_event(0, review_status="ok"), "events[0].review_status", "must be one of"),
+    ("bad timestamp", lambda d: d["events"][0]["source"].update(timestamp="0:75:00"),
+     "events[0].source.timestamp", "invalid timestamp"),
+    ("character with no films", lambda d: d["characters"][1].update(films=[]),
+     "characters[1].films", "at least one"),
+    ("duplicate ID", _set_event(1, id="a_e1"), "events[1].id", "duplicate ID"),
+    ("ID reused across types", _set_event(0, id="film_a"), "events[0].id", "duplicate ID"),
+    ("character lists unknown film", lambda d: d["characters"][0]["films"].append("film_z"),
+     "characters[0].films", "unknown film"),
+    ("event in unknown film", lambda d: d["events"].append(_event("z_e1", "film_z")),
+     "events[3].film_id", "unknown film"),
+    ("unknown character", _set_event(0, characters=["char_z"]), "events[0].characters", "unknown character"),
+    ("character not in that film", _set_event(2, characters=["char_y"]),
+     "events[2].characters", "not listed as appearing"),
+    ("source from another film", lambda d: d["events"][0]["source"].update(film_id="film_b"),
+     "events[0].source.film_id", "source is from"),
+    ("unknown earlier event", _set_event(0, preceded_by=["a_e9"]), "events[0].preceded_by", "unknown event"),
+    ("event precedes itself", _set_event(0, preceded_by=["a_e1"]), "events[0].preceded_by", "cannot precede itself"),
+    ("cross-film story order", _set_event(2, preceded_by=["a_e1"]),
+     "events[2].preceded_by", "only defined within one film"),
+    ("injected story-order cycle", _set_event(0, preceded_by=["a_e2"]),
+     "events (film 'film_a')", "impossible story order"),
+]
+
+
+@pytest.mark.parametrize(
+    ("mutate", "path", "fragment"),
+    [case[1:] for case in INVALID_CASES],
+    ids=[case[0] for case in INVALID_CASES],
+)
+def test_invalid_dataset_is_rejected(mutate, path, fragment):
+    raw = valid_raw()
+    mutate(raw)
+    with pytest.raises(DatasetError) as info:
+        parse_dataset(raw)
+    problems = info.value.problems
+    assert any(p.path == path and fragment in p.message for p in problems), problems
+
+
+def test_all_problems_are_reported_together():
+    raw = valid_raw()
+    raw["films"][0].pop("title")
+    raw["events"][0]["confidence"] = "certain"
+    with pytest.raises(DatasetError) as info:
+        parse_dataset(raw)
+    assert {p.path for p in info.value.problems} == {"films[0].title", "events[0].confidence"}
+
+
+def _write_dataset(directory, raw):
+    for name, records in raw.items():
+        (directory / f"{name}.json").write_text(json.dumps(records), encoding="utf-8")
+
+
+def test_load_dataset_reads_directory(tmp_path):
+    _write_dataset(tmp_path, valid_raw())
+    assert len(load_dataset(tmp_path).events) == 3
+
+
+def test_load_dataset_reports_missing_file(tmp_path):
+    raw = valid_raw()
+    del raw["events"]
+    _write_dataset(tmp_path, raw)
+    with pytest.raises(DatasetError, match="events.json: file not found"):
+        load_dataset(tmp_path)
+
+
+def test_load_dataset_reports_invalid_json(tmp_path):
+    _write_dataset(tmp_path, valid_raw())
+    (tmp_path / "films.json").write_text("[{", encoding="utf-8")
+    with pytest.raises(DatasetError, match="invalid JSON"):
+        load_dataset(tmp_path)
