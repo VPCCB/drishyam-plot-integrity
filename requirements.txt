@@ -1,0 +1,2 @@
+# Pinned so that everyone runs the exact same versions (reproducibility).
+pytest==9.2.0

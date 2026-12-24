@@ -1,0 +1,9 @@
+[project]
+name = "drishyam-plot-integrity"
+version = "0.0.1"
+description = "Formal verification of narrative consistency in the Hindi Drishyam films."
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
