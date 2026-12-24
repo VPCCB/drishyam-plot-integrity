@@ -1,1 +1,778 @@
-[]
+[
+  {
+    "id": "d1_ev_01",
+    "film_id": "drishyam_1",
+    "description": "At a school camp, Sam secretly records a video of Anju.",
+    "characters": [
+      "sam_deshmukh",
+      "anju_salgaonkar"
+    ],
+    "preceded_by": [],
+    "location": null,
+    "sources": [
+      {
+        "source_id": "src_wiki_en_d1",
+        "timestamp": null
+      },
+      {
+        "source_id": "src_toi_d1_plot",
+        "timestamp": null
+      },
+      {
+        "source_id": "src_wiki_de_d1",
+        "timestamp": null
+      },
+      {
+        "source_id": "src_thefilmy_d1_recap",
+        "timestamp": null
+      }
+    ],
+    "confidence": "medium",
+    "review_status": "draft"
+  },
+  {
+    "id": "d1_ev_02",
+    "film_id": "drishyam_1",
+    "description": "Sam uses the recording to blackmail Anju for sexual favours.",
+    "characters": [
+      "sam_deshmukh",
+      "anju_salgaonkar"
+    ],
+    "preceded_by": [
+      "d1_ev_01"
+    ],
+    "location": null,
+    "sources": [
+      {
+        "source_id": "src_wiki_en_d1",
+        "timestamp": null
+      },
+      {
+        "source_id": "src_toi_d1_plot",
+        "timestamp": null
+      },
+      {
+        "source_id": "src_thefilmy_d1_recap",
+        "timestamp": null
+      }
+    ],
+    "confidence": "medium",
+    "review_status": "draft"
+  },
+  {
+    "id": "d1_ev_03",
+    "film_id": "drishyam_1",
+    "description": "Sam comes to the Salgaonkar home at night and confronts Anju; Nandini intervenes.",
+    "characters": [
+      "sam_deshmukh",
+      "anju_salgaonkar",
+      "nandini_salgaonkar"
+    ],
+    "preceded_by": [
+      "d1_ev_02"
+    ],
+    "location": "Salgaonkar family home",
+    "sources": [
+      {
+        "source_id": "src_wiki_en_d1",
+        "timestamp": null
+      },
+      {
+        "source_id": "src_wiki_hi_d1",
+        "timestamp": null
+      },
+      {
+        "source_id": "src_toi_d1_plot",
+        "timestamp": null
+      },
+      {
+        "source_id": "src_thefilmy_d1_recap",
+        "timestamp": null
+      }
+    ],
+    "confidence": "medium",
+    "review_status": "draft"
+  },
+  {
+    "id": "d1_ev_04",
+    "film_id": "drishyam_1",
+    "description": "Anju strikes Sam on the head and he dies.",
+    "characters": [
+      "anju_salgaonkar",
+      "sam_deshmukh",
+      "nandini_salgaonkar"
+    ],
+    "preceded_by": [
+      "d1_ev_03"
+    ],
+    "location": "Salgaonkar family home",
+    "sources": [
+      {
+        "source_id": "src_wiki_en_d1",
+        "timestamp": null
+      },
+      {
+        "source_id": "src_wiki_hi_d1",
+        "timestamp": null
+      },
+      {
+        "source_id": "src_toi_d1_plot",
+        "timestamp": null
+      },
+      {
+        "source_id": "src_wiki_de_d1",
+        "timestamp": null
+      },
+      {
+        "source_id": "src_thefilmy_d1_recap",
+        "timestamp": null
+      },
+      {
+        "source_id": "src_webdunia_recap",
+        "timestamp": null
+      }
+    ],
+    "confidence": "medium",
+    "review_status": "draft"
+  },
+  {
+    "id": "d1_ev_05",
+    "film_id": "drishyam_1",
+    "description": "Nandini and Anju bury Sam's body in the compost pit at the family home; Anu sees them.",
+    "characters": [
+      "nandini_salgaonkar",
+      "anju_salgaonkar",
+      "anu_salgaonkar"
+    ],
+    "preceded_by": [
+      "d1_ev_04"
+    ],
+    "location": "Salgaonkar family home",
+    "sources": [
+      {
+        "source_id": "src_wiki_en_d1",
+        "timestamp": null
+      },
+      {
+        "source_id": "src_wiki_hi_d1",
+        "timestamp": null
+      },
+      {
+        "source_id": "src_wiki_de_d1",
+        "timestamp": null
+      },
+      {
+        "source_id": "src_thefilmy_d1_recap",
+        "timestamp": null
+      }
+    ],
+    "confidence": "medium",
+    "review_status": "draft"
+  },
+  {
+    "id": "d1_ev_06",
+    "film_id": "drishyam_1",
+    "description": "Vijay returns home and learns what happened.",
+    "characters": [
+      "vijay_salgaonkar",
+      "nandini_salgaonkar"
+    ],
+    "preceded_by": [
+      "d1_ev_05"
+    ],
+    "location": "Salgaonkar family home",
+    "sources": [
+      {
+        "source_id": "src_wiki_en_d1",
+        "timestamp": null
+      },
+      {
+        "source_id": "src_wiki_hi_d1",
+        "timestamp": null
+      },
+      {
+        "source_id": "src_wiki_de_d1",
+        "timestamp": null
+      },
+      {
+        "source_id": "src_thefilmy_d1_recap",
+        "timestamp": null
+      }
+    ],
+    "confidence": "medium",
+    "review_status": "draft"
+  },
+  {
+    "id": "d1_ev_07",
+    "film_id": "drishyam_1",
+    "description": "Vijay disposes of Sam's car.",
+    "characters": [
+      "vijay_salgaonkar"
+    ],
+    "preceded_by": [
+      "d1_ev_06"
+    ],
+    "location": null,
+    "sources": [
+      {
+        "source_id": "src_wiki_en_d1",
+        "timestamp": null
+      },
+      {
+        "source_id": "src_wiki_hi_d1",
+        "timestamp": null
+      },
+      {
+        "source_id": "src_wiki_de_d1",
+        "timestamp": null
+      }
+    ],
+    "confidence": "medium",
+    "review_status": "draft"
+  },
+  {
+    "id": "d1_ev_08",
+    "film_id": "drishyam_1",
+    "description": "Sub-inspector Gaitonde sees Vijay with Sam's car.",
+    "characters": [
+      "laxmikant_gaitonde",
+      "vijay_salgaonkar"
+    ],
+    "preceded_by": [
+      "d1_ev_06"
+    ],
+    "location": null,
+    "sources": [
+      {
+        "source_id": "src_wiki_en_d1",
+        "timestamp": null
+      },
+      {
+        "source_id": "src_wiki_hi_d1",
+        "timestamp": null
+      },
+      {
+        "source_id": "src_wiki_de_d1",
+        "timestamp": null
+      }
+    ],
+    "confidence": "medium",
+    "review_status": "draft"
+  },
+  {
+    "id": "d1_ev_09",
+    "film_id": "drishyam_1",
+    "description": "Vijay takes Sam's phone. What finally happens to it is not settled by the sources.",
+    "characters": [
+      "vijay_salgaonkar"
+    ],
+    "preceded_by": [
+      "d1_ev_06"
+    ],
+    "location": null,
+    "sources": [
+      {
+        "source_id": "src_wiki_en_d1",
+        "timestamp": null
+      },
+      {
+        "source_id": "src_wiki_hi_d1",
+        "timestamp": null
+      },
+      {
+        "source_id": "src_toi_d1_plot",
+        "timestamp": null
+      },
+      {
+        "source_id": "src_wiki_de_d1",
+        "timestamp": null
+      }
+    ],
+    "confidence": "low",
+    "review_status": "draft"
+  },
+  {
+    "id": "d1_ev_10",
+    "film_id": "drishyam_1",
+    "description": "Vijay gathers evidence such as tickets and bills supporting an account that the family was in Panaji on 2-3 October.",
+    "characters": [
+      "vijay_salgaonkar"
+    ],
+    "preceded_by": [
+      "d1_ev_06"
+    ],
+    "location": null,
+    "sources": [
+      {
+        "source_id": "src_wiki_en_d1",
+        "timestamp": null
+      },
+      {
+        "source_id": "src_wiki_hi_d1",
+        "timestamp": null
+      },
+      {
+        "source_id": "src_toi_d1_plot",
+        "timestamp": null
+      },
+      {
+        "source_id": "src_wiki_de_d1",
+        "timestamp": null
+      },
+      {
+        "source_id": "src_thefilmy_d1_recap",
+        "timestamp": null
+      }
+    ],
+    "confidence": "medium",
+    "review_status": "draft"
+  },
+  {
+    "id": "d1_ev_11",
+    "film_id": "drishyam_1",
+    "description": "The family makes a real trip to Panaji, including a religious sermon, a restaurant meal and a film. Sources disagree on when this trip took place.",
+    "characters": [
+      "vijay_salgaonkar",
+      "nandini_salgaonkar",
+      "anju_salgaonkar",
+      "anu_salgaonkar"
+    ],
+    "preceded_by": [
+      "d1_ev_06"
+    ],
+    "location": "Panaji",
+    "sources": [
+      {
+        "source_id": "src_toi_d1_plot",
+        "timestamp": null
+      },
+      {
+        "source_id": "src_wiki_de_d1",
+        "timestamp": null
+      },
+      {
+        "source_id": "src_scripts_com_d1",
+        "timestamp": null
+      },
+      {
+        "source_id": "src_thefilmy_d1_recap",
+        "timestamp": null
+      }
+    ],
+    "confidence": "low",
+    "review_status": "draft"
+  },
+  {
+    "id": "d1_ev_12",
+    "film_id": "drishyam_1",
+    "description": "Vijay leads witnesses from the Panaji trip to associate the family's visit with 2-3 October.",
+    "characters": [
+      "vijay_salgaonkar"
+    ],
+    "preceded_by": [
+      "d1_ev_11"
+    ],
+    "location": "Panaji",
+    "sources": [
+      {
+        "source_id": "src_toi_d1_plot",
+        "timestamp": null
+      },
+      {
+        "source_id": "src_wiki_de_d1",
+        "timestamp": null
+      },
+      {
+        "source_id": "src_scripts_com_d1",
+        "timestamp": null
+      },
+      {
+        "source_id": "src_thefilmy_d1_recap",
+        "timestamp": null
+      }
+    ],
+    "confidence": "medium",
+    "review_status": "draft"
+  },
+  {
+    "id": "d1_ev_13",
+    "film_id": "drishyam_1",
+    "description": "Vijay moves Sam's body from the compost pit to the site of a police station under construction. The film reveals this only in its final flashback.",
+    "characters": [
+      "vijay_salgaonkar"
+    ],
+    "preceded_by": [
+      "d1_ev_05",
+      "d1_ev_06"
+    ],
+    "location": "Police station construction site",
+    "sources": [
+      {
+        "source_id": "src_toi_d1_plot",
+        "timestamp": null
+      },
+      {
+        "source_id": "src_wiki_de_d1",
+        "timestamp": null
+      },
+      {
+        "source_id": "src_thefilmy_d1_recap",
+        "timestamp": null
+      },
+      {
+        "source_id": "src_webdunia_recap",
+        "timestamp": null
+      }
+    ],
+    "confidence": "medium",
+    "review_status": "draft"
+  },
+  {
+    "id": "d1_ev_14",
+    "film_id": "drishyam_1",
+    "description": "Meera investigates Sam's disappearance and comes to suspect the Salgaonkar family.",
+    "characters": [
+      "meera_deshmukh"
+    ],
+    "preceded_by": [
+      "d1_ev_04"
+    ],
+    "location": null,
+    "sources": [
+      {
+        "source_id": "src_wiki_en_d1",
+        "timestamp": null
+      },
+      {
+        "source_id": "src_toi_d1_plot",
+        "timestamp": null
+      },
+      {
+        "source_id": "src_thefilmy_d1_recap",
+        "timestamp": null
+      }
+    ],
+    "confidence": "medium",
+    "review_status": "draft"
+  },
+  {
+    "id": "d1_ev_15",
+    "film_id": "drishyam_1",
+    "description": "Alex tells Meera about Sam's video of Anju.",
+    "characters": [
+      "alex",
+      "meera_deshmukh"
+    ],
+    "preceded_by": [
+      "d1_ev_01",
+      "d1_ev_14"
+    ],
+    "location": null,
+    "sources": [
+      {
+        "source_id": "src_wiki_en_d1",
+        "timestamp": null
+      }
+    ],
+    "confidence": "low",
+    "review_status": "draft"
+  },
+  {
+    "id": "d1_ev_16",
+    "film_id": "drishyam_1",
+    "description": "The family members are questioned separately and each repeats the same account of the Panaji trip.",
+    "characters": [
+      "vijay_salgaonkar",
+      "nandini_salgaonkar",
+      "anju_salgaonkar",
+      "anu_salgaonkar",
+      "meera_deshmukh"
+    ],
+    "preceded_by": [
+      "d1_ev_10",
+      "d1_ev_14"
+    ],
+    "location": null,
+    "sources": [
+      {
+        "source_id": "src_wiki_en_d1",
+        "timestamp": null
+      },
+      {
+        "source_id": "src_toi_d1_plot",
+        "timestamp": null
+      },
+      {
+        "source_id": "src_thefilmy_d1_recap",
+        "timestamp": null
+      }
+    ],
+    "confidence": "medium",
+    "review_status": "draft"
+  },
+  {
+    "id": "d1_ev_17",
+    "film_id": "drishyam_1",
+    "description": "Meera questions witnesses from Panaji, whose statements support the family's account.",
+    "characters": [
+      "meera_deshmukh"
+    ],
+    "preceded_by": [
+      "d1_ev_12",
+      "d1_ev_14"
+    ],
+    "location": null,
+    "sources": [
+      {
+        "source_id": "src_wiki_en_d1",
+        "timestamp": null
+      },
+      {
+        "source_id": "src_toi_d1_plot",
+        "timestamp": null
+      }
+    ],
+    "confidence": "medium",
+    "review_status": "draft"
+  },
+  {
+    "id": "d1_ev_18",
+    "film_id": "drishyam_1",
+    "description": "The family is taken into police custody and Gaitonde uses force against them.",
+    "characters": [
+      "vijay_salgaonkar",
+      "nandini_salgaonkar",
+      "anju_salgaonkar",
+      "anu_salgaonkar",
+      "laxmikant_gaitonde"
+    ],
+    "preceded_by": [
+      "d1_ev_16"
+    ],
+    "location": null,
+    "sources": [
+      {
+        "source_id": "src_wiki_en_d1",
+        "timestamp": null
+      },
+      {
+        "source_id": "src_toi_d1_plot",
+        "timestamp": null
+      },
+      {
+        "source_id": "src_wiki_de_d1",
+        "timestamp": null
+      },
+      {
+        "source_id": "src_scripts_com_d1",
+        "timestamp": null
+      },
+      {
+        "source_id": "src_thefilmy_d1_recap",
+        "timestamp": null
+      }
+    ],
+    "confidence": "medium",
+    "review_status": "draft"
+  },
+  {
+    "id": "d1_ev_19",
+    "film_id": "drishyam_1",
+    "description": "Under threat, Anu reveals where Sam was buried.",
+    "characters": [
+      "anu_salgaonkar",
+      "laxmikant_gaitonde"
+    ],
+    "preceded_by": [
+      "d1_ev_05",
+      "d1_ev_18"
+    ],
+    "location": null,
+    "sources": [
+      {
+        "source_id": "src_wiki_en_d1",
+        "timestamp": null
+      },
+      {
+        "source_id": "src_toi_d1_plot",
+        "timestamp": null
+      },
+      {
+        "source_id": "src_wiki_de_d1",
+        "timestamp": null
+      },
+      {
+        "source_id": "src_thefilmy_d1_recap",
+        "timestamp": null
+      }
+    ],
+    "confidence": "medium",
+    "review_status": "draft"
+  },
+  {
+    "id": "d1_ev_20",
+    "film_id": "drishyam_1",
+    "description": "Police dig up the compost pit and find animal remains, not Sam's body. Sources disagree on the animal (dog or calf).",
+    "characters": [
+      "meera_deshmukh",
+      "laxmikant_gaitonde"
+    ],
+    "preceded_by": [
+      "d1_ev_13",
+      "d1_ev_19"
+    ],
+    "location": "Salgaonkar family home",
+    "sources": [
+      {
+        "source_id": "src_wiki_en_d1",
+        "timestamp": null
+      },
+      {
+        "source_id": "src_wiki_hi_d1",
+        "timestamp": null
+      },
+      {
+        "source_id": "src_toi_d1_plot",
+        "timestamp": null
+      },
+      {
+        "source_id": "src_wiki_de_d1",
+        "timestamp": null
+      },
+      {
+        "source_id": "src_thefilmy_d1_recap",
+        "timestamp": null
+      }
+    ],
+    "confidence": "medium",
+    "review_status": "draft"
+  },
+  {
+    "id": "d1_ev_21",
+    "film_id": "drishyam_1",
+    "description": "A crowd at the excavation turns on Gaitonde.",
+    "characters": [
+      "laxmikant_gaitonde",
+      "vijay_salgaonkar"
+    ],
+    "preceded_by": [
+      "d1_ev_20"
+    ],
+    "location": "Salgaonkar family home",
+    "sources": [
+      {
+        "source_id": "src_wiki_en_d1",
+        "timestamp": null
+      },
+      {
+        "source_id": "src_toi_d1_plot",
+        "timestamp": null
+      },
+      {
+        "source_id": "src_wiki_de_d1",
+        "timestamp": null
+      },
+      {
+        "source_id": "src_thefilmy_d1_recap",
+        "timestamp": null
+      }
+    ],
+    "confidence": "medium",
+    "review_status": "draft"
+  },
+  {
+    "id": "d1_ev_22",
+    "film_id": "drishyam_1",
+    "description": "Gaitonde is suspended and Meera resigns.",
+    "characters": [
+      "laxmikant_gaitonde",
+      "meera_deshmukh"
+    ],
+    "preceded_by": [
+      "d1_ev_21"
+    ],
+    "location": null,
+    "sources": [
+      {
+        "source_id": "src_wiki_en_d1",
+        "timestamp": null
+      },
+      {
+        "source_id": "src_toi_d1_plot",
+        "timestamp": null
+      },
+      {
+        "source_id": "src_wiki_de_d1",
+        "timestamp": null
+      },
+      {
+        "source_id": "src_thefilmy_d1_recap",
+        "timestamp": null
+      }
+    ],
+    "confidence": "medium",
+    "review_status": "draft"
+  },
+  {
+    "id": "d1_ev_23",
+    "film_id": "drishyam_1",
+    "description": "Meera and Mahesh meet Vijay to ask about their son; Vijay answers only indirectly and does not reveal where the body is.",
+    "characters": [
+      "meera_deshmukh",
+      "mahesh_deshmukh",
+      "vijay_salgaonkar"
+    ],
+    "preceded_by": [
+      "d1_ev_22"
+    ],
+    "location": null,
+    "sources": [
+      {
+        "source_id": "src_wiki_en_d1",
+        "timestamp": null
+      },
+      {
+        "source_id": "src_toi_d1_plot",
+        "timestamp": null
+      },
+      {
+        "source_id": "src_wiki_de_d1",
+        "timestamp": null
+      },
+      {
+        "source_id": "src_thefilmy_d1_recap",
+        "timestamp": null
+      },
+      {
+        "source_id": "src_livehindustan_recap",
+        "timestamp": null
+      }
+    ],
+    "confidence": "medium",
+    "review_status": "draft"
+  },
+  {
+    "id": "d1_ev_24",
+    "film_id": "drishyam_1",
+    "description": "Vijay signs a register at the newly built police station.",
+    "characters": [
+      "vijay_salgaonkar"
+    ],
+    "preceded_by": [
+      "d1_ev_13"
+    ],
+    "location": "New police station",
+    "sources": [
+      {
+        "source_id": "src_wiki_en_d1",
+        "timestamp": null
+      },
+      {
+        "source_id": "src_toi_d1_plot",
+        "timestamp": null
+      }
+    ],
+    "confidence": "medium",
+    "review_status": "draft"
+  }
+]

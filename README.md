@@ -9,8 +9,8 @@ An open-source research project asking:
 The case study is the **Hindi** *Drishyam* film series (2015, 2022, 2026). The Malayalam
 originals are deliberately out of scope.
 
-> ⚠️ **Status: Phase 1 (foundation).** No movie data has been encoded yet, and the
-> project has published no findings about the films.
+> ⚠️ **Status: Phase 2 (first film).** The data for Drishyam (2015) is an unreviewed
+> draft, and the project has published no findings about the films.
 
 ## Why Lean?
 
@@ -76,7 +76,7 @@ lake build
 
 ## Limitations
 
-- Only the film registry is populated; there are no characters or events yet. The tests use placeholder data.
+- Drishyam (2015) has **draft** characters and events, researched from online plot summaries. None has been checked against the film yet; see [docs/research/drishyam_1.md](docs/research/drishyam_1.md). The other films have no data yet.
 - Story time is modelled as natural numbers; only relative order matters.
 - Python and Lean are not yet connected: Lean proves the rule, Python applies it.
 
