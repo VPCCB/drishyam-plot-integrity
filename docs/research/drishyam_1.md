@@ -20,10 +20,36 @@ Sources that copy another source do not count as independent. For example,
 | Topic | What sources say | Status |
 |---|---|---|
 | Animal found in the compost pit | A **dog** (English Wikipedia) or a **calf** (Hindi Wikipedia, Times of India) | **Reviewed:** the film shows only a skeleton, most likely a dog. Kept at `medium` confidence in `d1_ev_20`. |
-| When the real Panaji trip happened | The days right after the death (Times of India, German Wikipedia, the transcript); **a week later** (English Wikipedia); or that 2-3 October *was* the real trip (EkSukoon) | **Open** (`d1_ev_11`) |
+| When the real Panaji trip happened | The days right after the death (Times of India, German Wikipedia, the transcript); **a week later** (English Wikipedia); or that 2-3 October *was* the real trip (EkSukoon) | **Reviewed:** the film never states exactly when. All three source claims are interpretations (`d1_ev_11`). |
 | Why Anju struck Sam | To knock away or break the phone (English and German Wikipedia, The Filmy), or to stop Sam attacking Nandini (Times of India) | **Reviewed:** both. She aimed at the hand holding the phone to protect Nandini; Sam raised his hand and the rod hit his head (`d1_ev_04`). |
 | Who struck Sam | Every source read says Anju. One IMDb user summary (seen only in a search snippet) says Nandini. | **Reviewed:** Anju (`d1_ev_04`). |
-| Weekday of 2-3 October | Sources call 3 October a Sunday (transcript, English Wikipedia). | **Reviewed:** the story is set in 2014, when 3 October was a **Friday**. Whether the *film itself* states a weekday is still open. If it does, this is a candidate **potential contradiction** for the consistency engine. It is not yet a finding. |
+| Weekday of 2-3 October | Sources call 3 October a Sunday (transcript, English Wikipedia). | **Reviewed:** the film says 2 October was a Saturday. See the candidate below. |
+| Location of the ATM | Panaji (English Wikipedia) or Taligaon (the transcript) | **Reviewed:** Taligaon (`d1_ev_25`). |
+
+## Candidate potential contradiction: the weekday of 2 October
+
+This is a **candidate** for the future consistency engine. It is **not** a
+published finding.
+
+- **Statement in the film:** 2 October was a Saturday (confirmed by the reviewer).
+- **Story year:** 2014 (confirmed by the reviewer). Sequel material agrees: the
+  *Drishyam 2* Wikipedia article and the promotional bills are dated 2014.
+- **Calendar fact:** 2 October 2014 was a **Thursday**. This was computed with
+  Python's `datetime`. Between 2000 and 2015, 2 October fell on a Saturday only
+  in 2004 and 2010.
+- **Formal rule involved:** a stated weekday must match the calendar weekday of
+  the stated date in the story year.
+- **Possible alternative explanations, to check before any classification:**
+  1. The 2014 year may come only from *Drishyam 2* or marketing, not from the
+     2015 film itself. The mismatch would then be a **cross-film continuity**
+     issue rather than an inconsistency within one film.
+  2. The film's world may simply not follow the real calendar (a deliberate or
+     accidental artistic choice).
+  3. The Hindi remake may have kept the date details of the 2013 Malayalam
+     original. The Malayalam continuity is out of scope; this is noted only as a
+     possible cause, not as evidence.
+- **Open question for the reviewer:** does the 2015 film itself show or say
+  "2014"? For example, on a ticket, a bill, a calendar or in dialogue.
 
 ## Claims previously kept out of the data
 
@@ -32,8 +58,7 @@ data:
 
 - Sam's car sunk in a lake (`d1_ev_07`).
 - Sam's SIM card put in a phone that is placed on a truck (`d1_ev_09`).
-- ATM CCTV recording Vijay on 3 October (`d1_ev_25`). The ATM's location is
-  still unsettled: Panaji (English Wikipedia) or Taligaon (the transcript).
+- ATM CCTV in Taligaon recording Vijay on 3 October (`d1_ev_25`).
 - Meera's reconstruction of the alibi (`d1_ev_26`). It is recorded as *her
   reconstruction*, which she cannot prove.
 
@@ -43,8 +68,7 @@ that film.
 
 ## Unknowns
 
-- When the real family trip to Panaji happened.
-- Whether the film states a weekday for 2-3 October.
+- Whether the 2015 film itself establishes the year 2014.
 - The exact time of Sam's death. If the alibi covers 2-3 October, the death was
   probably the night of 2 October, but no source states this outright.
 - When and how Vijay moved the body.
@@ -55,6 +79,7 @@ that film.
 | Date | Reviewer | Confirmed from watching the film | Events |
 |---|---|---|---|
 | 2026-12-24 | @VPCCB | Sam's threat and demand directed at Nandini; how and why Anju struck Sam; the animal skeleton (most likely a dog); the 2014 setting; car in the lake; SIM on a truck; ATM CCTV; Meera's reconstruction | `d1_ev_03`, `04`, `07`, `09`, `20`, `25`, `26` |
+| 2026-12-24 | @VPCCB | The film never states when the real Panaji trip happened; the film says 2 October was a Saturday; the ATM was in Taligaon | `d1_ev_11`, `25` |
 
 Screen timestamps were not provided, so these citations have `"timestamp": null`.
 

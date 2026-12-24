@@ -354,7 +354,7 @@
   {
     "id": "d1_ev_11",
     "film_id": "drishyam_1",
-    "description": "The family makes a real trip to Panaji, including a religious sermon, a restaurant meal and a film. Sources disagree on when this trip took place.",
+    "description": "The family makes a real trip to Panaji, including a religious sermon, a restaurant meal and a film. The film never states exactly when this trip took place.",
     "characters": [
       "vijay_salgaonkar",
       "nandini_salgaonkar",
@@ -366,6 +366,10 @@
     ],
     "location": "Panaji",
     "sources": [
+      {
+        "source_id": "src_film_drishyam_1",
+        "timestamp": null
+      },
       {
         "source_id": "src_toi_d1_plot",
         "timestamp": null
@@ -383,8 +387,8 @@
         "timestamp": null
       }
     ],
-    "confidence": "low",
-    "review_status": "draft"
+    "confidence": "high",
+    "review_status": "reviewed"
   },
   {
     "id": "d1_ev_12",
@@ -806,14 +810,14 @@
   {
     "id": "d1_ev_25",
     "film_id": "drishyam_1",
-    "description": "CCTV at an ATM records Vijay on 3 October.",
+    "description": "CCTV at an ATM in Taligaon records Vijay on 3 October.",
     "characters": [
       "vijay_salgaonkar"
     ],
     "preceded_by": [
       "d1_ev_06"
     ],
-    "location": null,
+    "location": "Taligaon",
     "sources": [
       {
         "source_id": "src_film_drishyam_1",

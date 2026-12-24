@@ -76,7 +76,7 @@ lake build
 
 ## Limitations
 
-- Drishyam (2015) has 26 events, of which 7 have been reviewed against the film. The rest are drafts from online research; see [docs/research/drishyam_1.md](docs/research/drishyam_1.md). The other films have no data yet.
+- Drishyam (2015) has 26 events, of which 8 have been reviewed against the film. The rest are drafts from online research; see [docs/research/drishyam_1.md](docs/research/drishyam_1.md). The other films have no data yet.
 - Story time is modelled as natural numbers; only relative order matters.
 - Python and Lean are not yet connected: Lean proves the rule, Python applies it.
 
