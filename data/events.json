@@ -33,7 +33,7 @@
   {
     "id": "d1_ev_02",
     "film_id": "drishyam_1",
-    "description": "Sam uses the recording to blackmail Anju for sexual favours.",
+    "description": "Sam uses the recording to blackmail Anju.",
     "characters": [
       "sam_deshmukh",
       "anju_salgaonkar"
@@ -62,17 +62,21 @@
   {
     "id": "d1_ev_03",
     "film_id": "drishyam_1",
-    "description": "Sam comes to the Salgaonkar home at night and confronts Anju; Nandini intervenes.",
+    "description": "Sam comes to the Salgaonkar home at night. Using the video on his phone as leverage, and threatening to upload it online, he demands sexual favours from Nandini.",
     "characters": [
       "sam_deshmukh",
-      "anju_salgaonkar",
-      "nandini_salgaonkar"
+      "nandini_salgaonkar",
+      "anju_salgaonkar"
     ],
     "preceded_by": [
       "d1_ev_02"
     ],
     "location": "Salgaonkar family home",
     "sources": [
+      {
+        "source_id": "src_film_drishyam_1",
+        "timestamp": null
+      },
       {
         "source_id": "src_wiki_en_d1",
         "timestamp": null
@@ -90,13 +94,13 @@
         "timestamp": null
       }
     ],
-    "confidence": "medium",
-    "review_status": "draft"
+    "confidence": "high",
+    "review_status": "reviewed"
   },
   {
     "id": "d1_ev_04",
     "film_id": "drishyam_1",
-    "description": "Anju strikes Sam on the head and he dies.",
+    "description": "To protect Nandini and get the phone, Anju swings a rod at Sam's hand holding the phone. Sam raises his hand at that moment and the rod strikes his head, killing him.",
     "characters": [
       "anju_salgaonkar",
       "sam_deshmukh",
@@ -107,6 +111,10 @@
     ],
     "location": "Salgaonkar family home",
     "sources": [
+      {
+        "source_id": "src_film_drishyam_1",
+        "timestamp": null
+      },
       {
         "source_id": "src_wiki_en_d1",
         "timestamp": null
@@ -132,8 +140,8 @@
         "timestamp": null
       }
     ],
-    "confidence": "medium",
-    "review_status": "draft"
+    "confidence": "high",
+    "review_status": "reviewed"
   },
   {
     "id": "d1_ev_05",
@@ -205,7 +213,7 @@
   {
     "id": "d1_ev_07",
     "film_id": "drishyam_1",
-    "description": "Vijay disposes of Sam's car.",
+    "description": "Vijay disposes of Sam's car by sinking it in a lake.",
     "characters": [
       "vijay_salgaonkar"
     ],
@@ -214,6 +222,10 @@
     ],
     "location": null,
     "sources": [
+      {
+        "source_id": "src_film_drishyam_1",
+        "timestamp": null
+      },
       {
         "source_id": "src_wiki_en_d1",
         "timestamp": null
@@ -225,10 +237,14 @@
       {
         "source_id": "src_wiki_de_d1",
         "timestamp": null
+      },
+      {
+        "source_id": "src_scripts_com_d1",
+        "timestamp": null
       }
     ],
-    "confidence": "medium",
-    "review_status": "draft"
+    "confidence": "high",
+    "review_status": "reviewed"
   },
   {
     "id": "d1_ev_08",
@@ -262,7 +278,7 @@
   {
     "id": "d1_ev_09",
     "film_id": "drishyam_1",
-    "description": "Vijay takes Sam's phone. What finally happens to it is not settled by the sources.",
+    "description": "Vijay puts Sam's SIM card in a phone and places that phone on a truck.",
     "characters": [
       "vijay_salgaonkar"
     ],
@@ -271,6 +287,10 @@
     ],
     "location": null,
     "sources": [
+      {
+        "source_id": "src_film_drishyam_1",
+        "timestamp": null
+      },
       {
         "source_id": "src_wiki_en_d1",
         "timestamp": null
@@ -286,10 +306,14 @@
       {
         "source_id": "src_wiki_de_d1",
         "timestamp": null
+      },
+      {
+        "source_id": "src_scripts_com_d1",
+        "timestamp": null
       }
     ],
-    "confidence": "low",
-    "review_status": "draft"
+    "confidence": "high",
+    "review_status": "reviewed"
   },
   {
     "id": "d1_ev_10",
@@ -612,7 +636,7 @@
   {
     "id": "d1_ev_20",
     "film_id": "drishyam_1",
-    "description": "Police dig up the compost pit and find animal remains, not Sam's body. Sources disagree on the animal (dog or calf).",
+    "description": "Police dig up the compost pit and find an animal skeleton, not Sam's body. The animal is most likely a dog.",
     "characters": [
       "meera_deshmukh",
       "laxmikant_gaitonde"
@@ -623,6 +647,10 @@
     ],
     "location": "Salgaonkar family home",
     "sources": [
+      {
+        "source_id": "src_film_drishyam_1",
+        "timestamp": null
+      },
       {
         "source_id": "src_wiki_en_d1",
         "timestamp": null
@@ -645,7 +673,7 @@
       }
     ],
     "confidence": "medium",
-    "review_status": "draft"
+    "review_status": "reviewed"
   },
   {
     "id": "d1_ev_21",
@@ -774,5 +802,58 @@
     ],
     "confidence": "medium",
     "review_status": "draft"
+  },
+  {
+    "id": "d1_ev_25",
+    "film_id": "drishyam_1",
+    "description": "CCTV at an ATM records Vijay on 3 October.",
+    "characters": [
+      "vijay_salgaonkar"
+    ],
+    "preceded_by": [
+      "d1_ev_06"
+    ],
+    "location": null,
+    "sources": [
+      {
+        "source_id": "src_film_drishyam_1",
+        "timestamp": null
+      },
+      {
+        "source_id": "src_scripts_com_d1",
+        "timestamp": null
+      },
+      {
+        "source_id": "src_wiki_en_d1",
+        "timestamp": null
+      }
+    ],
+    "confidence": "high",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "d1_ev_26",
+    "film_id": "drishyam_1",
+    "description": "Meera reconstructs how Vijay could have built the alibi: a solo trip to collect tickets and bills, the ATM visit, and a later family trip whose witnesses were given the false dates. She has no proof.",
+    "characters": [
+      "meera_deshmukh"
+    ],
+    "preceded_by": [
+      "d1_ev_17",
+      "d1_ev_25"
+    ],
+    "location": null,
+    "sources": [
+      {
+        "source_id": "src_film_drishyam_1",
+        "timestamp": null
+      },
+      {
+        "source_id": "src_scripts_com_d1",
+        "timestamp": null
+      }
+    ],
+    "confidence": "high",
+    "review_status": "reviewed"
   }
 ]
