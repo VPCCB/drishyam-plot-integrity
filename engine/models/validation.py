@@ -15,18 +15,20 @@ from typing import Any, TypeVar
 
 from engine.models.records import (
     Character,
+    Citation,
     Confidence,
     Dataset,
     Event,
     Film,
     ReviewStatus,
-    SourceRef,
+    Source,
+    SourceKind,
 )
 from engine.timeline import ImpossibleOrderingError, Timeline
 
 ID_PATTERN = re.compile(r"^[a-z0-9]+(_[a-z0-9]+)*$")
 TIMESTAMP_PATTERN = re.compile(r"^\d{1,2}:[0-5]\d:[0-5]\d$")
-COLLECTIONS = ("films", "characters", "events")
+COLLECTIONS = ("films", "sources", "characters", "events")
 
 R = TypeVar("R")
 E = TypeVar("E", bound=Enum)
@@ -49,7 +51,7 @@ class DatasetError(ValueError):
 
 
 def load_dataset(directory: str | Path) -> Dataset:
-    """Read films.json, characters.json and events.json from `directory`."""
+    """Read films.json, sources.json, characters.json and events.json from `directory`."""
     directory = Path(directory)
     raw: dict[str, Any] = {}
     problems: list[Problem] = []
@@ -70,18 +72,19 @@ def parse_dataset(raw: dict[str, Any]) -> Dataset:
     """Check raw JSON data and convert it into typed records."""
     problems: list[Problem] = []
     films = _parse_collection(raw, "films", _parse_film, problems)
+    sources = _parse_collection(raw, "sources", _parse_source, problems)
     characters = _parse_collection(raw, "characters", _parse_character, problems)
     events = _parse_collection(raw, "events", _parse_event, problems)
 
     # Later checks assume each record is individually well-formed.
     if not problems:
-        _check_references(films, characters, events, problems)
+        _check_references(films, sources, characters, events, problems)
     if not problems:
         _check_story_order(events, problems)
 
     if problems:
         raise DatasetError(problems)
-    return Dataset(tuple(films), tuple(characters), tuple(events))
+    return Dataset(tuple(films), tuple(sources), tuple(characters), tuple(events))
 
 
 class _Fields:
@@ -93,35 +96,39 @@ class _Fields:
         self.problems = problems
         self._used: set[str] = set()
 
-    def _fail(self, key: str, message: str) -> None:
+    def fail(self, key: str, message: str) -> None:
         self.problems.append(Problem(f"{self.path}.{key}", message))
+
+    def is_null(self, key: str) -> bool:
+        """True only if the field is present and explicitly null."""
+        return key in self.data and self.data[key] is None
 
     def get(self, key: str, kind: type, *, nullable: bool = False) -> Any:
         self._used.add(key)
         if key not in self.data:
             hint = " (use null if unknown)" if nullable else ""
-            self._fail(key, f"missing required field{hint}")
+            self.fail(key, f"missing required field{hint}")
             return None
         value = self.data[key]
         if value is None and nullable:
             return None
         # In Python, True/False count as ints; reject them explicitly.
         if not isinstance(value, kind) or (isinstance(value, bool) and kind is not bool):
-            self._fail(key, f"expected {kind.__name__}, got {type(value).__name__}")
+            self.fail(key, f"expected {kind.__name__}, got {type(value).__name__}")
             return None
         return value
 
     def text(self, key: str, *, nullable: bool = False) -> str | None:
         value = self.get(key, str, nullable=nullable)
         if value is not None and not value.strip():
-            self._fail(key, "must not be empty")
+            self.fail(key, "must not be empty")
             return None
         return value
 
-    def id(self, key: str) -> str | None:
-        value = self.text(key)
+    def id(self, key: str, *, nullable: bool = False) -> str | None:
+        value = self.text(key, nullable=nullable)
         if value is not None and not ID_PATTERN.match(value):
-            self._fail(key, f"invalid ID {value!r}: use lowercase letters, digits and single underscores")
+            self.fail(key, f"invalid ID {value!r}: use lowercase letters, digits and single underscores")
             return None
         return value
 
@@ -130,16 +137,37 @@ class _Fields:
         if values is None:
             return None
         if non_empty and not values:
-            self._fail(key, "must list at least one ID")
+            self.fail(key, "must list at least one ID")
         for i, value in enumerate(values):
             if not isinstance(value, str) or not ID_PATTERN.match(value):
-                self._fail(f"{key}[{i}]", f"invalid ID {value!r}")
+                self.fail(f"{key}[{i}]", f"invalid ID {value!r}")
         return tuple(values)
 
-    def timestamp(self, key: str) -> str | None:
-        value = self.text(key)
+    def object_list(self, key: str, *, non_empty: bool = False) -> "list[_Fields] | None":
+        values = self.get(key, list)
+        if values is None:
+            return None
+        if non_empty and not values:
+            self.fail(key, "must list at least one entry")
+        objects = []
+        for i, value in enumerate(values):
+            if isinstance(value, dict):
+                objects.append(_Fields(value, f"{self.path}.{key}[{i}]", self.problems))
+            else:
+                self.fail(f"{key}[{i}]", "expected a JSON object")
+        return objects
+
+    def timestamp(self, key: str, *, nullable: bool = False) -> str | None:
+        value = self.text(key, nullable=nullable)
         if value is not None and not TIMESTAMP_PATTERN.match(value):
-            self._fail(key, f"invalid timestamp {value!r}: expected H:MM:SS screen time")
+            self.fail(key, f"invalid timestamp {value!r}: expected H:MM:SS screen time")
+            return None
+        return value
+
+    def url(self, key: str, *, nullable: bool = False) -> str | None:
+        value = self.text(key, nullable=nullable)
+        if value is not None and not value.startswith(("https://", "http://")):
+            self.fail(key, f"invalid URL {value!r}: must start with https:// or http://")
             return None
         return value
 
@@ -151,17 +179,13 @@ class _Fields:
             return enum_type(value)
         except ValueError:
             options = ", ".join(m.value for m in enum_type)
-            self._fail(key, f"invalid value {value!r}: must be one of {options}")
+            self.fail(key, f"invalid value {value!r}: must be one of {options}")
             return None
-
-    def nested(self, key: str) -> "_Fields | None":
-        value = self.get(key, dict)
-        return None if value is None else _Fields(value, f"{self.path}.{key}", self.problems)
 
     def reject_unknown_fields(self) -> None:
         """Catches typos such as "descripton" that would otherwise be ignored."""
         for key in sorted(set(self.data) - self._used):
-            self._fail(key, "unknown field")
+            self.fail(key, "unknown field")
 
 
 def _parse_collection(
@@ -201,14 +225,38 @@ def _parse_character(f: _Fields) -> Character:
     return character
 
 
-def _parse_source(f: _Fields) -> SourceRef:
-    source = SourceRef(film_id=f.id("film_id"), timestamp=f.timestamp("timestamp"))
+def _parse_source(f: _Fields) -> Source:
+    kind = f.choice("kind", SourceKind)
+    source = Source(
+        id=f.id("id"),
+        kind=kind,
+        title=f.text("title"),
+        url=f.url("url", nullable=True),
+        film_id=f.id("film_id", nullable=True),
+        note=f.text("note", nullable=True),
+    )
+    if kind is SourceKind.FILM:
+        if f.is_null("film_id"):
+            f.fail("film_id", "required for film sources")
+        if "url" in f.data and not f.is_null("url"):
+            f.fail("url", "must be null for film sources")
+    elif kind is SourceKind.WEB:
+        if f.is_null("url"):
+            f.fail("url", "required for web sources")
+        if "film_id" in f.data and not f.is_null("film_id"):
+            f.fail("film_id", "must be null for web sources (a web page may describe several films)")
     f.reject_unknown_fields()
     return source
 
 
+def _parse_citation(f: _Fields) -> Citation:
+    citation = Citation(source_id=f.id("source_id"), timestamp=f.timestamp("timestamp", nullable=True))
+    f.reject_unknown_fields()
+    return citation
+
+
 def _parse_event(f: _Fields) -> Event:
-    source_fields = f.nested("source")
+    citations = f.object_list("sources", non_empty=True)
     event = Event(
         id=f.id("id"),
         film_id=f.id("film_id"),
@@ -216,7 +264,7 @@ def _parse_event(f: _Fields) -> Event:
         characters=f.id_list("characters"),
         preceded_by=f.id_list("preceded_by"),
         location=f.text("location", nullable=True),
-        source=_parse_source(source_fields) if source_fields else None,
+        sources=None if citations is None else tuple(_parse_citation(c) for c in citations),
         confidence=f.choice("confidence", Confidence),
         review_status=f.choice("review_status", ReviewStatus),
     )
@@ -226,12 +274,14 @@ def _parse_event(f: _Fields) -> Event:
 
 def _check_references(
     films: list[Film],
+    sources: list[Source],
     characters: list[Character],
     events: list[Event],
     problems: list[Problem],
 ) -> None:
     first_use: dict[str, str] = {}
-    for name, records in (("films", films), ("characters", characters), ("events", events)):
+    collections = (("films", films), ("sources", sources), ("characters", characters), ("events", events))
+    for name, records in collections:
         for i, record in enumerate(records):
             path = f"{name}[{i}].id"
             if record.id in first_use:
@@ -240,8 +290,13 @@ def _check_references(
                 first_use[record.id] = path
 
     film_ids = {film.id for film in films}
+    source_by_id = {s.id: s for s in sources}
     films_of_character = {c.id: set(c.films) for c in characters}
     film_of_event = {e.id: e.film_id for e in events}
+
+    for i, source in enumerate(sources):
+        if source.film_id is not None and source.film_id not in film_ids:
+            problems.append(Problem(f"sources[{i}].film_id", f"unknown film {source.film_id!r}"))
 
     for i, character in enumerate(characters):
         for film_id in character.films:
@@ -252,11 +307,20 @@ def _check_references(
         path = f"events[{i}]"
         if event.film_id not in film_ids:
             problems.append(Problem(f"{path}.film_id", f"unknown film {event.film_id!r}"))
-        if event.source.film_id != event.film_id:
-            problems.append(Problem(
-                f"{path}.source.film_id",
-                f"source is from {event.source.film_id!r} but the event belongs to {event.film_id!r}",
-            ))
+        for j, citation in enumerate(event.sources):
+            cited = source_by_id.get(citation.source_id)
+            citation_path = f"{path}.sources[{j}]"
+            if cited is None:
+                problems.append(Problem(citation_path, f"unknown source {citation.source_id!r}"))
+            elif cited.kind is SourceKind.FILM and cited.film_id != event.film_id:
+                problems.append(Problem(
+                    citation_path,
+                    f"source {cited.id!r} is the film {cited.film_id!r} but the event belongs to {event.film_id!r}",
+                ))
+            elif cited.kind is not SourceKind.FILM and citation.timestamp is not None:
+                problems.append(Problem(
+                    f"{citation_path}.timestamp", "timestamps are only allowed when citing a film source"
+                ))
         for character_id in event.characters:
             if character_id not in films_of_character:
                 problems.append(Problem(f"{path}.characters", f"unknown character {character_id!r}"))

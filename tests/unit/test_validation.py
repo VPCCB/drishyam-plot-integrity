@@ -5,10 +5,11 @@ import json
 import pytest
 
 from engine.models import (
+    Citation,
     Confidence,
     DatasetError,
     ReviewStatus,
-    SourceRef,
+    SourceKind,
     load_dataset,
     parse_dataset,
 )
@@ -22,10 +23,18 @@ def _event(event_id, film_id, *, characters=("char_x",), preceded_by=(), locatio
         "characters": list(characters),
         "preceded_by": list(preceded_by),
         "location": location,
-        "source": {"film_id": film_id, "timestamp": "0:01:00"},
+        "sources": [
+            {"source_id": f"src_{film_id}", "timestamp": "0:01:00"},
+            {"source_id": "src_web", "timestamp": None},
+        ],
         "confidence": "high",
         "review_status": "reviewed",
     }
+
+
+def _film_source(film_id):
+    return {"id": f"src_{film_id}", "kind": "film", "title": f"The film {film_id}",
+            "url": None, "film_id": film_id, "note": None}
 
 
 def valid_raw():
@@ -33,6 +42,12 @@ def valid_raw():
         "films": [
             {"id": "film_a", "title": "Film A", "year": 2000},
             {"id": "film_b", "title": "Film B", "year": 2001},
+        ],
+        "sources": [
+            _film_source("film_a"),
+            _film_source("film_b"),
+            {"id": "src_web", "kind": "web", "title": "A plot summary",
+             "url": "https://example.org/plot", "film_id": None, "note": "Placeholder"},
         ],
         "characters": [
             {"id": "char_x", "name": "Character X", "films": ["film_a", "film_b"]},
@@ -49,9 +64,10 @@ def valid_raw():
 def test_valid_dataset_produces_typed_records():
     dataset = parse_dataset(valid_raw())
     assert [f.id for f in dataset.films] == ["film_a", "film_b"]
+    assert dataset.sources[2].kind is SourceKind.WEB
     first, second, _ = dataset.events
     assert first.location is None
-    assert first.source == SourceRef("film_a", "0:01:00")
+    assert first.sources == (Citation("src_film_a", "0:01:00"), Citation("src_web", None))
     assert first.confidence is Confidence.HIGH
     assert first.review_status is ReviewStatus.REVIEWED
     assert second.preceded_by == ("a_e1",)
@@ -73,21 +89,37 @@ INVALID_CASES = [
     ("unknown location omitted", lambda d: d["events"][0].pop("location"), "events[0].location", "use null"),
     ("bad confidence", _set_event(0, confidence="certain"), "events[0].confidence", "must be one of"),
     ("bad review status", _set_event(0, review_status="ok"), "events[0].review_status", "must be one of"),
-    ("bad timestamp", lambda d: d["events"][0]["source"].update(timestamp="0:75:00"),
-     "events[0].source.timestamp", "invalid timestamp"),
+    ("bad timestamp", lambda d: d["events"][0]["sources"][0].update(timestamp="0:75:00"),
+     "events[0].sources[0].timestamp", "invalid timestamp"),
+    ("event without sources", _set_event(0, sources=[]), "events[0].sources", "at least one"),
+    ("citation not an object", _set_event(0, sources=["src_web"]), "events[0].sources[0]", "expected a JSON object"),
+    ("unknown source", lambda d: d["events"][0]["sources"][1].update(source_id="src_zzz"),
+     "events[0].sources[1]", "unknown source"),
+    ("timestamp on web source", lambda d: d["events"][0]["sources"][1].update(timestamp="0:01:00"),
+     "events[0].sources[1].timestamp", "only allowed when citing a film"),
+    ("web source without URL", lambda d: d["sources"][2].update(url=None), "sources[2].url", "required for web"),
+    ("web source with film", lambda d: d["sources"][2].update(film_id="film_a"),
+     "sources[2].film_id", "must be null for web"),
+    ("bad URL", lambda d: d["sources"][2].update(url="example.org"), "sources[2].url", "invalid URL"),
+    ("film source without film", lambda d: d["sources"][0].update(film_id=None),
+     "sources[0].film_id", "required for film"),
+    ("film source with URL", lambda d: d["sources"][0].update(url="https://example.org"),
+     "sources[0].url", "must be null for film"),
+    ("film source for unknown film", lambda d: d["sources"][0].update(film_id="film_z"),
+     "sources[0].film_id", "unknown film"),
     ("character with no films", lambda d: d["characters"][1].update(films=[]),
      "characters[1].films", "at least one"),
     ("duplicate ID", _set_event(1, id="a_e1"), "events[1].id", "duplicate ID"),
     ("ID reused across types", _set_event(0, id="film_a"), "events[0].id", "duplicate ID"),
     ("character lists unknown film", lambda d: d["characters"][0]["films"].append("film_z"),
      "characters[0].films", "unknown film"),
-    ("event in unknown film", lambda d: d["events"].append(_event("z_e1", "film_z")),
-     "events[3].film_id", "unknown film"),
+    ("event in unknown film", lambda d: d["events"].append(_event("z_e1", "film_z") | {"sources": [
+        {"source_id": "src_web", "timestamp": None}]}), "events[3].film_id", "unknown film"),
     ("unknown character", _set_event(0, characters=["char_z"]), "events[0].characters", "unknown character"),
     ("character not in that film", _set_event(2, characters=["char_y"]),
      "events[2].characters", "not listed as appearing"),
-    ("source from another film", lambda d: d["events"][0]["source"].update(film_id="film_b"),
-     "events[0].source.film_id", "source is from"),
+    ("source from another film", lambda d: d["events"][2]["sources"][0].update(source_id="src_film_a"),
+     "events[2].sources[0]", "is the film 'film_a'"),
     ("unknown earlier event", _set_event(0, preceded_by=["a_e9"]), "events[0].preceded_by", "unknown event"),
     ("event precedes itself", _set_event(0, preceded_by=["a_e1"]), "events[0].preceded_by", "cannot precede itself"),
     ("cross-film story order", _set_event(2, preceded_by=["a_e1"]),

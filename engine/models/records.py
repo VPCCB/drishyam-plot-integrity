@@ -29,12 +29,27 @@ class Character:
     films: tuple[str, ...]  # films this character appears in
 
 
-@dataclass(frozen=True)
-class SourceRef:
-    """Where in a film a fact can be checked."""
+class SourceKind(str, Enum):
+    FILM = "film"  # the film itself (watched directly)
+    WEB = "web"  # an online page such as a plot summary or review
 
-    film_id: str
-    timestamp: str  # screen time, H:MM:SS
+
+@dataclass(frozen=True)
+class Source:
+    id: str
+    kind: SourceKind
+    title: str
+    url: str | None  # required for web sources, None for film sources
+    film_id: str | None  # required for film sources, None for web sources
+    note: str | None  # e.g. reliability caveats
+
+
+@dataclass(frozen=True)
+class Citation:
+    """A reference from a record to a source that supports it."""
+
+    source_id: str
+    timestamp: str | None  # screen time H:MM:SS; only for film sources
 
 
 @dataclass(frozen=True)
@@ -45,7 +60,7 @@ class Event:
     characters: tuple[str, ...]
     preceded_by: tuple[str, ...]  # events that happen earlier in *story* time
     location: str | None  # None = unknown
-    source: SourceRef
+    sources: tuple[Citation, ...]  # at least one
     confidence: Confidence
     review_status: ReviewStatus
 
@@ -53,5 +68,6 @@ class Event:
 @dataclass(frozen=True)
 class Dataset:
     films: tuple[Film, ...]
+    sources: tuple[Source, ...]
     characters: tuple[Character, ...]
     events: tuple[Event, ...]

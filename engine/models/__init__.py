@@ -2,17 +2,20 @@
 
 from engine.models.records import (
     Character,
+    Citation,
     Confidence,
     Dataset,
     Event,
     Film,
     ReviewStatus,
-    SourceRef,
+    Source,
+    SourceKind,
 )
 from engine.models.validation import DatasetError, Problem, load_dataset, parse_dataset
 
 __all__ = [
     "Character",
+    "Citation",
     "Confidence",
     "Dataset",
     "DatasetError",
@@ -20,7 +23,8 @@ __all__ = [
     "Film",
     "Problem",
     "ReviewStatus",
-    "SourceRef",
+    "Source",
+    "SourceKind",
     "load_dataset",
     "parse_dataset",
 ]

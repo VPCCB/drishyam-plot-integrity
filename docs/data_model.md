@@ -1,8 +1,8 @@
 # Data model
 
-The knowledge base is stored as three JSON files in [`data/`](../data):
-`films.json`, `characters.json` and `events.json`. Each file holds a JSON list
-of records.
+The knowledge base is stored as four JSON files in [`data/`](../data):
+`films.json`, `sources.json`, `characters.json` and `events.json`. Each file
+holds a JSON list of records.
 
 Run the checker from the repository root:
 
@@ -35,6 +35,19 @@ Run the checker from the repository root:
 | `title` | text | Hindi release title |
 | `year` | integer | Release year |
 
+## Source
+
+Every place a fact can come from is listed once in `sources.json`.
+
+| Field | Type | Meaning |
+|---|---|---|
+| `id` | ID | For example `src_wiki_en_d1` |
+| `kind` | `film` / `web` | The film itself, or an online page |
+| `title` | text | Human-readable name |
+| `url` | URL or `null` | Required for `web` sources; must be `null` for `film` sources |
+| `film_id` | film ID or `null` | Required for `film` sources; must be `null` for `web` sources (one page may describe several films) |
+| `note` | text or `null` | Reliability caveats, for example "based on Wikipedia, not independent" |
+
 ## Character
 
 | Field | Type | Meaning |
@@ -53,30 +66,31 @@ Run the checker from the repository root:
 | `characters` | list of character IDs | Characters involved (may be empty) |
 | `preceded_by` | list of event IDs | Events that happen **earlier in story time** |
 | `location` | text or `null` | `null` means unknown |
-| `source` | source reference | Where in the film this can be checked |
-| `confidence` | `high` / `medium` / `low` | How certain the record is |
+| `sources` | list of citations | Where this event is supported (at least one) |
+| `confidence` | `high` / `medium` / `low` | How certain the record is; see [research notes](research/drishyam_1.md) |
 | `review_status` | `draft` / `reviewed` | `reviewed` only after a human checks it against the film |
 
-### Source reference
+### Citation
 
 | Field | Type | Meaning |
 |---|---|---|
-| `film_id` | film ID | Must equal the event's `film_id` |
-| `timestamp` | `H:MM:SS` | **Screen time** at which the event is shown |
+| `source_id` | source ID | A source from `sources.json` |
+| `timestamp` | `H:MM:SS` or `null` | **Screen time** at which the event is shown. Allowed only when citing a `film` source. |
 
 ## Story time vs screen time
 
-`source.timestamp` records *when the audience sees* an event. `preceded_by`
-records *when it happens in the story*. The two can differ, for example in a
-flashback. Story order comes only from explicit `preceded_by` facts; the
-checker never infers it from timestamps.
+A citation's `timestamp` records *when the audience sees* an event.
+`preceded_by` records *when it happens in the story*. The two can differ, for
+example in a flashback. Story order comes only from explicit `preceded_by`
+facts; the checker never infers it from timestamps.
 
 ## Cross-film rules
 
 - An event's characters must be listed as appearing in that event's film.
 - `preceded_by` may only point to events in the **same film**. Each film has
   its own timeline; cross-film links will be modelled separately later.
-- An event's source must come from its own film.
+- An event may cite only its own film as a `film` source. Web sources may be
+  cited by events from any film.
 
 ## Impossible story order
 
