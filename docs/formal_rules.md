@@ -45,15 +45,16 @@ The build fails on any error or unfinished proof (`sorry`).
 
 - **Preconditions, confirmed by a human reviewer who watched the film** (see
   [research notes](research/drishyam_1.md)):
-  1. The film states that 2 October was a Saturday.
+  1. At 1:24:00-1:27:00 of the reference version, Anju says the day after
+     2 October (the Gandhi Jayanti holiday) was a Sunday. The checked claim is
+     "3 October was a Sunday".
   2. The story year is 2014 (newspapers in the film carry that year).
 - **Theorem:** `drishyam_1_weekday_claim_inconsistent`: under these
-  preconditions, the claim does not match the calendar. 2 October 2014 was a
-  Thursday (`drishyam1StoryDate_is_thursday`).
+  preconditions, the claim does not match the calendar. 3 October 2014 was a
+  Friday (`drishyam1ClaimDate_is_friday`).
 - **Trust:** `#print axioms` reports that the proof depends on no axioms. It is
   checked by Lean's kernel evaluating the calendar computation (`decide`), not
   by compiled code (`native_decide`).
 - **Status:** a candidate **FORMAL VIOLATION**. It is not yet a published
-  finding: the screen timestamps of the weekday statement and of a 2014
-  newspaper still need to be recorded, so that anyone can check the
-  preconditions.
+  finding: the screen timestamp of a 2014 newspaper still needs to be recorded,
+  so that anyone can check both preconditions.

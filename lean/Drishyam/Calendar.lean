@@ -21,7 +21,7 @@ the day counting would make the build fail.
 ## Results
 * `weekday_unique`         : a date matches at most one weekday.
 * `drishyam_1_weekday_claim_inconsistent` : under the stated assumptions, the
-  claim that 2 October 2014 was a Saturday does not match the calendar.
+  claim that 3 October 2014 was a Sunday does not match the calendar.
 
 All proofs use `decide`: Lean's kernel evaluates the computation itself. We do
 not use `native_decide`, which would add trust in compiled code.
@@ -101,25 +101,27 @@ example : weekday ⟨2000, 3, 1⟩ = .wednesday := by decide  -- day after 29 Fe
 example : weekday ⟨2015, 7, 31⟩ = .friday := by decide    -- Drishyam's release date
 example : (⟨2015, 2, 29⟩ : Date).Valid → False := by decide  -- 2015 was not a leap year
 
-/-! ## Drishyam (2015): the weekday of 2 October
+/-! ## Drishyam (2015): the weekday of 3 October
 
 Assumptions, both confirmed by a human reviewer who watched the film (see
 `docs/research/drishyam_1.md`):
-1. The film states that 2 October was a Saturday.
+1. At 1:24:00-1:27:00 of the reference version, after the principal notes that
+   2 October was a holiday (Gandhi Jayanti), Anju says the next day was a Sunday.
+   The claim checked here is therefore "3 October was a Sunday".
 2. The story year is 2014 (newspapers shown in the film carry that year).
 -/
 
-def drishyam1StoryDate : Date := ⟨2014, 10, 2⟩
+def drishyam1ClaimDate : Date := ⟨2014, 10, 3⟩
 
-theorem drishyam1StoryDate_valid : drishyam1StoryDate.Valid := by decide
+theorem drishyam1ClaimDate_valid : drishyam1ClaimDate.Valid := by decide
 
-theorem drishyam1StoryDate_is_thursday : weekday drishyam1StoryDate = .thursday := by decide
+theorem drishyam1ClaimDate_is_friday : weekday drishyam1ClaimDate = .friday := by decide
 
-/-- The claim "2 October 2014 was a Saturday" does not match the calendar. -/
+/-- The claim "3 October 2014 was a Sunday" does not match the calendar. -/
 theorem drishyam_1_weekday_claim_inconsistent :
-    ¬ MatchesCalendar drishyam1StoryDate .saturday := by decide
+    ¬ MatchesCalendar drishyam1ClaimDate .sunday := by decide
 
 /-- For contrast: in 2010 the same claim would have been consistent. -/
-example : MatchesCalendar ⟨2010, 10, 2⟩ .saturday := by decide
+example : MatchesCalendar ⟨2010, 10, 3⟩ .sunday := by decide
 
 end Drishyam

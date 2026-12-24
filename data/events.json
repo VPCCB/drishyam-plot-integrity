@@ -859,5 +859,26 @@
     ],
     "confidence": "high",
     "review_status": "reviewed"
+  },
+  {
+    "id": "d1_ev_27",
+    "film_id": "drishyam_1",
+    "description": "The principal notes that 2 October was a holiday for Gandhi Jayanti. Anju agrees and says the next day was a Sunday, which is why the family made the plan.",
+    "characters": [
+      "principal",
+      "anju_salgaonkar"
+    ],
+    "preceded_by": [
+      "d1_ev_10"
+    ],
+    "location": null,
+    "sources": [
+      {
+        "source_id": "src_film_drishyam_1",
+        "timestamp": "1:24:00"
+      }
+    ],
+    "confidence": "high",
+    "review_status": "reviewed"
   }
 ]
