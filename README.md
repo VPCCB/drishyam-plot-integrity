@@ -22,9 +22,13 @@ whose facts imply an event happens before itself cannot be consistent.
 ## Repository layout
 
 ```
+data/              The knowledge base (JSON); see docs/data_model.md
+docs/              Design documentation
+engine/models/     Python: typed records and dataset validation
 engine/timeline/   Python: story-time "happens before" reasoning
 lean/Drishyam/     Lean 4: formal definitions and theorems
-tests/unit/        pytest tests (positive, negative, injected contradictions)
+scripts/           Command-line tools
+tests/             pytest tests (unit and integration)
 reports/           Generated analysis output (not committed)
 ```
 
@@ -46,6 +50,14 @@ Run the Python tests:
 .\.venv\Scripts\python.exe -m pytest
 ```
 
+Check the data files:
+
+```powershell
+.\.venv\Scripts\python.exe scripts\validate_data.py
+```
+
+This prints `OK: ...` with record counts. If anything is wrong, it prints `INVALID` and lists every problem.
+
 Check the Lean proofs:
 
 ```powershell
@@ -64,7 +76,7 @@ lake build
 
 ## Limitations
 
-- No film data yet; the tests use abstract events (`e1`, `e2`, ...).
+- Only the film registry is populated; there are no characters or events yet. The tests use placeholder data.
 - Story time is modelled as natural numbers; only relative order matters.
 - Python and Lean are not yet connected: Lean proves the rule, Python applies it.
 
