@@ -17,8 +17,9 @@ class ImpossibleOrderingError(ValueError):
 
 
 class Timeline:
-    def __init__(self, before_facts: Iterable[tuple[str, str]]) -> None:
-        self._next: dict[str, set[str]] = {}
+    def __init__(self, before_facts: Iterable[tuple[str, str]], events: Iterable[str] = ()) -> None:
+        """`events` registers events that may have no ordering facts yet."""
+        self._next: dict[str, set[str]] = {event: set() for event in events}
         for earlier, later in before_facts:
             if earlier == later:
                 raise ImpossibleOrderingError(f"{earlier!r} cannot happen before itself")

@@ -14,21 +14,27 @@ from pathlib import Path
 from typing import Any, TypeVar
 
 from engine.models.records import (
+    Acquisition,
+    Attitude,
+    BeliefRequirement,
     Character,
     Citation,
     Confidence,
     Dataset,
     Event,
     Film,
+    MentalState,
+    Proposition,
     ReviewStatus,
     Source,
     SourceKind,
+    Truth,
 )
 from engine.timeline import ImpossibleOrderingError, Timeline
 
 ID_PATTERN = re.compile(r"^[a-z0-9]+(_[a-z0-9]+)*$")
 TIMESTAMP_PATTERN = re.compile(r"^\d{1,2}:[0-5]\d:[0-5]\d$")
-COLLECTIONS = ("films", "sources", "characters", "events")
+COLLECTIONS = ("films", "sources", "characters", "events", "propositions", "knowledge")
 
 R = TypeVar("R")
 E = TypeVar("E", bound=Enum)
@@ -51,7 +57,7 @@ class DatasetError(ValueError):
 
 
 def load_dataset(directory: str | Path) -> Dataset:
-    """Read films.json, sources.json, characters.json and events.json from `directory`."""
+    """Read one JSON file per collection (films.json, sources.json, ...) from `directory`."""
     directory = Path(directory)
     raw: dict[str, Any] = {}
     problems: list[Problem] = []
@@ -71,20 +77,24 @@ def load_dataset(directory: str | Path) -> Dataset:
 def parse_dataset(raw: dict[str, Any]) -> Dataset:
     """Check raw JSON data and convert it into typed records."""
     problems: list[Problem] = []
-    films = _parse_collection(raw, "films", _parse_film, problems)
-    sources = _parse_collection(raw, "sources", _parse_source, problems)
-    characters = _parse_collection(raw, "characters", _parse_character, problems)
-    events = _parse_collection(raw, "events", _parse_event, problems)
+    dataset = Dataset(
+        films=tuple(_parse_collection(raw, "films", _parse_film, problems)),
+        sources=tuple(_parse_collection(raw, "sources", _parse_source, problems)),
+        characters=tuple(_parse_collection(raw, "characters", _parse_character, problems)),
+        events=tuple(_parse_collection(raw, "events", _parse_event, problems)),
+        propositions=tuple(_parse_collection(raw, "propositions", _parse_proposition, problems)),
+        knowledge=tuple(_parse_collection(raw, "knowledge", _parse_mental_state, problems)),
+    )
 
     # Later checks assume each record is individually well-formed.
     if not problems:
-        _check_references(films, sources, characters, events, problems)
+        _check_references(dataset, problems)
     if not problems:
-        _check_story_order(events, problems)
+        _check_story_order(dataset, problems)
 
     if problems:
         raise DatasetError(problems)
-    return Dataset(tuple(films), tuple(sources), tuple(characters), tuple(events))
+    return dataset
 
 
 class _Fields:
@@ -262,6 +272,7 @@ def _parse_event(f: _Fields) -> Event:
         characters=f.id_list("characters"),
         preceded_by=f.id_list("preceded_by"),
         location=f.text("location", nullable=True),
+        requires_beliefs=_parse_requirements(f),
         sources=None if citations is None else tuple(_parse_citation(c) for c in citations),
         confidence=f.choice("confidence", Confidence),
         review_status=f.choice("review_status", ReviewStatus),
@@ -270,15 +281,70 @@ def _parse_event(f: _Fields) -> Event:
     return event
 
 
-def _check_references(
-    films: list[Film],
-    sources: list[Source],
-    characters: list[Character],
-    events: list[Event],
-    problems: list[Problem],
-) -> None:
+def _parse_requirements(f: _Fields) -> tuple[BeliefRequirement, ...] | None:
+    entries = f.object_list("requires_beliefs")
+    if entries is None:
+        return None
+    requirements = []
+    for entry in entries:
+        requirements.append(BeliefRequirement(character=entry.id("character"), proposition=entry.id("proposition")))
+        entry.reject_unknown_fields()
+    return tuple(requirements)
+
+
+def _parse_proposition(f: _Fields) -> Proposition:
+    truth = f.choice("truth", Truth)
+    proposition = Proposition(
+        id=f.id("id"),
+        film_id=f.id("film_id"),
+        statement=f.text("statement"),
+        truth=truth,
+        true_from=f.id("true_from", nullable=True),
+        true_until=f.id("true_until", nullable=True),
+    )
+    if truth is not None and truth is not Truth.TRUE:
+        for key in ("true_from", "true_until"):
+            if key in f.data and not f.is_null(key):
+                f.fail(key, f"must be null when truth is {truth.value!r}")
+    f.reject_unknown_fields()
+    return proposition
+
+
+def _parse_mental_state(f: _Fields) -> MentalState:
+    how = f.choice("how", Acquisition)
+    citations = f.object_list("sources", non_empty=True)
+    state = MentalState(
+        id=f.id("id"),
+        film_id=f.id("film_id"),
+        character=f.id("character"),
+        proposition=f.id("proposition"),
+        attitude=f.choice("attitude", Attitude),
+        how=how,
+        told_by=f.id("told_by", nullable=True),
+        from_event=f.id("from_event"),
+        conceals_from=f.id_list("conceals_from"),
+        sources=None if citations is None else tuple(_parse_citation(c) for c in citations),
+        confidence=f.choice("confidence", Confidence),
+        review_status=f.choice("review_status", ReviewStatus),
+    )
+    if how is Acquisition.TOLD and f.is_null("told_by"):
+        f.fail("told_by", "required when how is 'told'")
+    elif how is not None and how is not Acquisition.TOLD and "told_by" in f.data and not f.is_null("told_by"):
+        f.fail("told_by", f"must be null when how is {how.value!r}")
+    f.reject_unknown_fields()
+    return state
+
+
+def _check_references(dataset: Dataset, problems: list[Problem]) -> None:
     first_use: dict[str, str] = {}
-    collections = (("films", films), ("sources", sources), ("characters", characters), ("events", events))
+    collections = (
+        ("films", dataset.films),
+        ("sources", dataset.sources),
+        ("characters", dataset.characters),
+        ("events", dataset.events),
+        ("propositions", dataset.propositions),
+        ("knowledge", dataset.knowledge),
+    )
     for name, records in collections:
         for i, record in enumerate(records):
             path = f"{name}[{i}].id"
@@ -287,46 +353,60 @@ def _check_references(
             else:
                 first_use[record.id] = path
 
-    film_ids = {film.id for film in films}
-    source_by_id = {s.id: s for s in sources}
-    films_of_character = {c.id: set(c.films) for c in characters}
-    film_of_event = {e.id: e.film_id for e in events}
+    film_ids = {film.id for film in dataset.films}
+    source_by_id = {s.id: s for s in dataset.sources}
+    films_of_character = {c.id: set(c.films) for c in dataset.characters}
+    film_of_event = {e.id: e.film_id for e in dataset.events}
+    film_of_proposition = {p.id: p.film_id for p in dataset.propositions}
 
-    for i, source in enumerate(sources):
-        if source.film_id is not None and source.film_id not in film_ids:
-            problems.append(Problem(f"sources[{i}].film_id", f"unknown film {source.film_id!r}"))
+    def check_film(path: str, film_id: str) -> None:
+        if film_id not in film_ids:
+            problems.append(Problem(path, f"unknown film {film_id!r}"))
 
-    for i, character in enumerate(characters):
-        for film_id in character.films:
-            if film_id not in film_ids:
-                problems.append(Problem(f"characters[{i}].films", f"unknown film {film_id!r}"))
+    def check_character(path: str, character_id: str, film_id: str) -> None:
+        if character_id not in films_of_character:
+            problems.append(Problem(path, f"unknown character {character_id!r}"))
+        elif film_id not in films_of_character[character_id]:
+            problems.append(Problem(path, f"character {character_id!r} is not listed as appearing in {film_id!r}"))
 
-    for i, event in enumerate(events):
-        path = f"events[{i}]"
-        if event.film_id not in film_ids:
-            problems.append(Problem(f"{path}.film_id", f"unknown film {event.film_id!r}"))
-        for j, citation in enumerate(event.sources):
+    def check_same_film(path: str, kind: str, ref_id: str, film_of: dict[str, str], film_id: str) -> None:
+        if ref_id not in film_of:
+            problems.append(Problem(path, f"unknown {kind} {ref_id!r}"))
+        elif film_of[ref_id] != film_id:
+            problems.append(Problem(
+                path, f"{kind} {ref_id!r} belongs to {film_of[ref_id]!r}, not {film_id!r}"
+            ))
+
+    def check_citations(path: str, film_id: str, citations: tuple[Citation, ...]) -> None:
+        for j, citation in enumerate(citations):
             cited = source_by_id.get(citation.source_id)
             citation_path = f"{path}.sources[{j}]"
             if cited is None:
                 problems.append(Problem(citation_path, f"unknown source {citation.source_id!r}"))
-            elif cited.kind is SourceKind.FILM and cited.film_id != event.film_id:
+            elif cited.kind is SourceKind.FILM and cited.film_id != film_id:
                 problems.append(Problem(
                     citation_path,
-                    f"source {cited.id!r} is the film {cited.film_id!r} but the event belongs to {event.film_id!r}",
+                    f"source {cited.id!r} is the film {cited.film_id!r} but the record belongs to {film_id!r}",
                 ))
             elif cited.kind is not SourceKind.FILM and citation.timestamp is not None:
                 problems.append(Problem(
                     f"{citation_path}.timestamp", "timestamps are only allowed when citing a film source"
                 ))
+
+    for i, source in enumerate(dataset.sources):
+        if source.film_id is not None:
+            check_film(f"sources[{i}].film_id", source.film_id)
+
+    for i, character in enumerate(dataset.characters):
+        for film_id in character.films:
+            check_film(f"characters[{i}].films", film_id)
+
+    for i, event in enumerate(dataset.events):
+        path = f"events[{i}]"
+        check_film(f"{path}.film_id", event.film_id)
+        check_citations(path, event.film_id, event.sources)
         for character_id in event.characters:
-            if character_id not in films_of_character:
-                problems.append(Problem(f"{path}.characters", f"unknown character {character_id!r}"))
-            elif event.film_id not in films_of_character[character_id]:
-                problems.append(Problem(
-                    f"{path}.characters",
-                    f"character {character_id!r} is not listed as appearing in {event.film_id!r}",
-                ))
+            check_character(f"{path}.characters", character_id, event.film_id)
         for earlier_id in event.preceded_by:
             if earlier_id == event.id:
                 problems.append(Problem(f"{path}.preceded_by", "an event cannot precede itself"))
@@ -338,16 +418,79 @@ def _check_references(
                     f"event {earlier_id!r} belongs to {film_of_event[earlier_id]!r}; "
                     "story order is only defined within one film",
                 ))
+        for j, requirement in enumerate(event.requires_beliefs):
+            req_path = f"{path}.requires_beliefs[{j}]"
+            if requirement.character not in event.characters:
+                problems.append(Problem(
+                    f"{req_path}.character",
+                    f"{requirement.character!r} must be listed in this event's characters",
+                ))
+            check_same_film(
+                f"{req_path}.proposition", "proposition", requirement.proposition,
+                film_of_proposition, event.film_id,
+            )
+
+    for i, proposition in enumerate(dataset.propositions):
+        path = f"propositions[{i}]"
+        check_film(f"{path}.film_id", proposition.film_id)
+        for key in ("true_from", "true_until"):
+            event_id = getattr(proposition, key)
+            if event_id is not None:
+                check_same_film(f"{path}.{key}", "event", event_id, film_of_event, proposition.film_id)
+
+    for i, state in enumerate(dataset.knowledge):
+        path = f"knowledge[{i}]"
+        check_film(f"{path}.film_id", state.film_id)
+        check_character(f"{path}.character", state.character, state.film_id)
+        check_same_film(f"{path}.proposition", "proposition", state.proposition, film_of_proposition, state.film_id)
+        check_same_film(f"{path}.from_event", "event", state.from_event, film_of_event, state.film_id)
+        if state.told_by is not None:
+            if state.told_by == state.character:
+                problems.append(Problem(f"{path}.told_by", "a character cannot be told something by themselves"))
+            else:
+                check_character(f"{path}.told_by", state.told_by, state.film_id)
+        for character_id in state.conceals_from:
+            check_character(f"{path}.conceals_from", character_id, state.film_id)
+        check_citations(path, state.film_id, state.sources)
 
 
-def _check_story_order(events: list[Event], problems: list[Problem]) -> None:
-    """Reject cycles, which Lean's `cycle_means_inconsistent` proves impossible."""
-    facts_by_film: dict[str, list[tuple[str, str]]] = {}
-    for event in events:
-        facts = facts_by_film.setdefault(event.film_id, [])
+def _ordering_facts(dataset: Dataset) -> dict[str, tuple[list[str], list[tuple[str, str]]]]:
+    """For each film: its event IDs, and its (earlier, later) story-order facts."""
+    per_film: dict[str, tuple[list[str], list[tuple[str, str]]]] = {film.id: ([], []) for film in dataset.films}
+    for event in dataset.events:
+        events, facts = per_film[event.film_id]
+        events.append(event.id)
         facts.extend((earlier_id, event.id) for earlier_id in event.preceded_by)
-    for film_id, facts in facts_by_film.items():
+    return per_film
+
+
+def build_timelines(dataset: Dataset) -> dict[str, Timeline]:
+    """One story-time timeline per film, containing every event of that film.
+
+    Only call this on a dataset that passed validation (so it has no cycles).
+    """
+    return {
+        film_id: Timeline(facts, events=events)
+        for film_id, (events, facts) in _ordering_facts(dataset).items()
+    }
+
+
+def _check_story_order(dataset: Dataset, problems: list[Problem]) -> None:
+    """Reject cycles, which Lean's `cycle_means_inconsistent` proves impossible."""
+    timelines: dict[str, Timeline] = {}
+    for film_id, (events, facts) in _ordering_facts(dataset).items():
         try:
-            Timeline(facts)
+            timelines[film_id] = Timeline(facts, events=events)
         except ImpossibleOrderingError as exc:
             problems.append(Problem(f"events (film {film_id!r})", f"impossible story order: {exc}"))
+
+    for i, proposition in enumerate(dataset.propositions):
+        timeline = timelines.get(proposition.film_id)
+        start, end = proposition.true_from, proposition.true_until
+        if timeline is None or start is None or end is None:
+            continue
+        if start == end or timeline.happens_before(end, start):
+            problems.append(Problem(
+                f"propositions[{i}].true_until",
+                f"{end!r} does not come after true_from {start!r} in story time",
+            ))

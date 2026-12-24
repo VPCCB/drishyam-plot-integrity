@@ -50,3 +50,8 @@ def test_unknown_event_raises():
 
 def test_empty_timeline_is_valid():
     assert Timeline([]).events == frozenset()
+
+
+def test_registered_event_without_facts_is_known():
+    timeline = Timeline([("e1", "e2")], events=["e3"])
+    assert not timeline.happens_before("e1", "e3")

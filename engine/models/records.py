@@ -53,6 +53,14 @@ class Citation:
 
 
 @dataclass(frozen=True)
+class BeliefRequirement:
+    """To take part in an event as described, `character` must hold a belief about `proposition`."""
+
+    character: str
+    proposition: str
+
+
+@dataclass(frozen=True)
 class Event:
     id: str
     film_id: str
@@ -60,7 +68,62 @@ class Event:
     characters: tuple[str, ...]
     preceded_by: tuple[str, ...]  # events that happen earlier in *story* time
     location: str | None  # None = unknown
+    requires_beliefs: tuple[BeliefRequirement, ...]
     sources: tuple[Citation, ...]  # at least one
+    confidence: Confidence
+    review_status: ReviewStatus
+
+
+class Truth(str, Enum):
+    """What the story establishes (what the audience is shown), not what characters think."""
+
+    TRUE = "true"  # true from `true_from` until `true_until`
+    FALSE = "false"  # never true in the story
+    UNKNOWN = "unknown"  # the story does not settle it
+
+
+@dataclass(frozen=True)
+class Proposition:
+    id: str
+    film_id: str
+    statement: str
+    truth: Truth
+    true_from: str | None  # event ID; None = from the start of the story
+    true_until: str | None  # event ID at which it stops being true; None = never stops
+
+
+class Attitude(str, Enum):
+    BELIEVES = "believes"
+    SUSPECTS = "suspects"
+
+
+class Acquisition(str, Enum):
+    """How a character came to hold a mental state."""
+
+    WITNESSED = "witnessed"  # saw it happen; must be present at `from_event`
+    PARTICIPATED = "participated"  # took part; must be present at `from_event`
+    TOLD = "told"  # informed by `told_by`, who must have held it earlier
+    INFERRED = "inferred"  # worked it out themselves
+
+
+@dataclass(frozen=True)
+class MentalState:
+    """A character's attitude towards a proposition, held from `from_event` onwards.
+
+    "Knows" is never recorded directly: it is derived when a belief is held about
+    a proposition that is true at that moment (rule K1).
+    """
+
+    id: str
+    film_id: str
+    character: str
+    proposition: str
+    attitude: Attitude
+    how: Acquisition
+    told_by: str | None  # required when how == TOLD, otherwise None
+    from_event: str
+    conceals_from: tuple[str, ...]
+    sources: tuple[Citation, ...]
     confidence: Confidence
     review_status: ReviewStatus
 
@@ -71,3 +134,5 @@ class Dataset:
     sources: tuple[Source, ...]
     characters: tuple[Character, ...]
     events: tuple[Event, ...]
+    propositions: tuple[Proposition, ...]
+    knowledge: tuple[MentalState, ...]

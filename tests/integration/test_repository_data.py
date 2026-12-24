@@ -1,5 +1,6 @@
 from pathlib import Path
 
+from engine.knowledge import KnowledgeAnalysis, Status
 from engine.models import load_dataset
 
 DATA_DIR = Path(__file__).resolve().parents[2] / "data"
@@ -8,3 +9,14 @@ DATA_DIR = Path(__file__).resolve().parents[2] / "data"
 def test_repository_data_is_valid():
     dataset = load_dataset(DATA_DIR)
     assert {film.id for film in dataset.films} == {"drishyam_1", "drishyam_2", "drishyam_3"}
+
+
+def test_repository_data_has_no_knowledge_issues():
+    assert KnowledgeAnalysis(load_dataset(DATA_DIR)).issues() == []
+
+
+def test_drishyam_1_body_location_beliefs():
+    """Vijay knows the body is in the pit when he moves it; the police dig on a false belief."""
+    analysis = KnowledgeAnalysis(load_dataset(DATA_DIR))
+    assert analysis.status("vijay_salgaonkar", "d1_p_body_in_pit", "d1_ev_13") is Status.KNOWS
+    assert analysis.status("laxmikant_gaitonde", "d1_p_body_in_pit", "d1_ev_20") is Status.FALSE_BELIEF

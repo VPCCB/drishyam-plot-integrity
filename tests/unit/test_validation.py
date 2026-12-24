@@ -5,60 +5,18 @@ import json
 import pytest
 
 from engine.models import (
+    Acquisition,
     Citation,
     Confidence,
     DatasetError,
     ReviewStatus,
     SourceKind,
+    Truth,
     load_dataset,
     parse_dataset,
 )
-
-
-def _event(event_id, film_id, *, characters=("char_x",), preceded_by=(), location=None):
-    return {
-        "id": event_id,
-        "film_id": film_id,
-        "description": f"Placeholder event {event_id}",
-        "characters": list(characters),
-        "preceded_by": list(preceded_by),
-        "location": location,
-        "sources": [
-            {"source_id": f"src_{film_id}", "timestamp": "0:01:00"},
-            {"source_id": "src_web", "timestamp": None},
-        ],
-        "confidence": "high",
-        "review_status": "reviewed",
-    }
-
-
-def _film_source(film_id):
-    return {"id": f"src_{film_id}", "kind": "film", "title": f"The film {film_id}",
-            "url": None, "film_id": film_id, "note": None}
-
-
-def valid_raw():
-    return {
-        "films": [
-            {"id": "film_a", "title": "Film A", "year": 2000},
-            {"id": "film_b", "title": "Film B", "year": 2001},
-        ],
-        "sources": [
-            _film_source("film_a"),
-            _film_source("film_b"),
-            {"id": "src_web", "kind": "web", "title": "A plot summary",
-             "url": "https://example.org/plot", "film_id": None, "note": "Placeholder"},
-        ],
-        "characters": [
-            {"id": "char_x", "name": "Character X", "films": ["film_a", "film_b"]},
-            {"id": "char_y", "name": "Character Y", "films": ["film_a"]},
-        ],
-        "events": [
-            _event("a_e1", "film_a"),
-            _event("a_e2", "film_a", characters=["char_x", "char_y"], preceded_by=["a_e1"], location="Place P"),
-            _event("b_e1", "film_b"),
-        ],
-    }
+from tests.fixtures.placeholder_data import event as _event
+from tests.fixtures.placeholder_data import valid_raw
 
 
 def test_valid_dataset_produces_typed_records():
@@ -71,10 +29,22 @@ def test_valid_dataset_produces_typed_records():
     assert first.confidence is Confidence.HIGH
     assert first.review_status is ReviewStatus.REVIEWED
     assert second.preceded_by == ("a_e1",)
+    assert second.requires_beliefs[0].proposition == "a_p1"
+    assert dataset.propositions[0].truth is Truth.TRUE
+    assert dataset.knowledge[0].how is Acquisition.WITNESSED
+    assert dataset.knowledge[0].conceals_from == ("char_y",)
 
 
 def _set_event(index, **changes):
     return lambda d: d["events"][index].update(changes)
+
+
+def _set_prop(**changes):
+    return lambda d: d["propositions"][0].update(changes)
+
+
+def _set_state(**changes):
+    return lambda d: d["knowledge"][0].update(changes)
 
 
 INVALID_CASES = [
@@ -126,6 +96,37 @@ INVALID_CASES = [
      "events[2].preceded_by", "only defined within one film"),
     ("injected story-order cycle", _set_event(0, preceded_by=["a_e2"]),
      "events (film 'film_a')", "impossible story order"),
+    # Belief requirements on events
+    ("requirement for absent character", _set_event(0, requires_beliefs=[
+        {"character": "char_y", "proposition": "a_p1"}]), "events[0].requires_beliefs[0].character", "must be listed"),
+    ("requirement on unknown proposition", _set_event(1, requires_beliefs=[
+        {"character": "char_x", "proposition": "a_p9"}]),
+     "events[1].requires_beliefs[0].proposition", "unknown proposition"),
+    ("requirement on another film's proposition", _set_event(2, requires_beliefs=[
+        {"character": "char_x", "proposition": "a_p1"}]),
+     "events[2].requires_beliefs[0].proposition", "belongs to 'film_a'"),
+    # Propositions
+    ("false proposition with a start", _set_prop(truth="false"),
+     "propositions[0].true_from", "must be null when truth is 'false'"),
+    ("proposition starts at unknown event", _set_prop(true_from="a_e9"), "propositions[0].true_from", "unknown event"),
+    ("proposition starts in another film", _set_prop(true_from="b_e1"),
+     "propositions[0].true_from", "belongs to 'film_b'"),
+    ("proposition ends before it starts", _set_prop(true_from="a_e2", true_until="a_e1"),
+     "propositions[0].true_until", "does not come after"),
+    ("proposition starts and ends at once", _set_prop(true_until="a_e1"),
+     "propositions[0].true_until", "does not come after"),
+    # Mental states
+    ("'knows' cannot be recorded", _set_state(attitude="knows"), "knowledge[0].attitude", "must be one of"),
+    ("told without a teller", _set_state(how="told"), "knowledge[0].told_by", "required when how is 'told'"),
+    ("teller on a witnessed belief", _set_state(told_by="char_y"), "knowledge[0].told_by", "must be null"),
+    ("told by themselves", _set_state(how="told", told_by="char_x"), "knowledge[0].told_by", "by themselves"),
+    ("belief about unknown proposition", _set_state(proposition="a_p9"),
+     "knowledge[0].proposition", "unknown proposition"),
+    ("belief acquired in another film", _set_state(from_event="b_e1"),
+     "knowledge[0].from_event", "belongs to 'film_b'"),
+    ("concealed from unknown character", _set_state(conceals_from=["char_z"]),
+     "knowledge[0].conceals_from", "unknown character"),
+    ("belief without sources", _set_state(sources=[]), "knowledge[0].sources", "at least one"),
 ]
 
 

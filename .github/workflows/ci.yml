@@ -16,6 +16,7 @@ jobs:
       - run: pip install -r requirements.txt
       - run: python -m pytest -v
       - run: python scripts/validate_data.py
+      - run: python scripts/run_analysis.py
 
   lean-build:
     runs-on: ubuntu-latest
