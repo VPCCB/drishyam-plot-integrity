@@ -28,7 +28,36 @@ The build fails on any error or unfinished proof (`sorry`).
 - **Used by:** the Python checker, which rejects datasets whose `preceded_by`
   facts form a loop.
 
-## R2: A stated weekday must match the calendar
+## R2: Character knowledge (rules K1-K3)
+
+**Files:** [`lean/Drishyam/Knowledge.lean`](../lean/Drishyam/Knowledge.lean),
+checked in Python by
+[`engine/knowledge/analysis.py`](../engine/knowledge/analysis.py).
+
+- **K1 (knowledge is true belief):** a character *knows* a proposition at an
+  event only if they believe it and it is true then. Lean: `Knows`,
+  `knows_true`, `false_belief_not_knowledge`.
+- **K2 (no acting before learning):** an event that requires a belief must come
+  after the event where the character acquired it.
+- **K3 (knowledge has an origin):** a witness or participant must be present at
+  the event; someone who was `told` must have been told by a character who held
+  the belief strictly earlier. `inferred` beliefs count as first-hand, so
+  reviewers should check the reasoning behind them.
+- **Main theorem:** `origin_exists`. If every belief satisfies K3, then every
+  belief traces back, through a finite chain of tellers, to a first-hand belief
+  about the same proposition held no later. Proved by strong induction on story
+  time.
+- **Assumption:** story time is a function `time : Event → Nat`. By
+  `before_sound` (R1), this respects all `preceded_by` facts, so "strictly
+  earlier" in Lean matches `happens_before` in Python.
+- **Trust:** `origin_exists` uses Lean's standard axiom `Classical.choice`,
+  which mainstream mathematics accepts. It adds no assumptions of our own.
+  `false_belief_not_knowledge` uses no axioms.
+- **Python behaviour:** K2 and K3 violations are reported by
+  `scripts/run_analysis.py` as **issues to review**, not rejected as invalid
+  data, because a violation might be a genuine plot hole.
+
+## R3: A stated weekday must match the calendar
 
 **File:** [`lean/Drishyam/Calendar.lean`](../lean/Drishyam/Calendar.lean)
 

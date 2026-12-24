@@ -1,8 +1,9 @@
 # Data model
 
-The knowledge base is stored as four JSON files in [`data/`](../data):
-`films.json`, `sources.json`, `characters.json` and `events.json`. Each file
-holds a JSON list of records.
+The knowledge base is stored as six JSON files in [`data/`](../data):
+`films.json`, `sources.json`, `characters.json`, `events.json`,
+`propositions.json` and `knowledge.json`. Each file holds a JSON list of
+records.
 
 Run the checker from the repository root:
 
@@ -66,6 +67,7 @@ Every place a fact can come from is listed once in `sources.json`.
 | `characters` | list of character IDs | Characters involved (may be empty) |
 | `preceded_by` | list of event IDs | Events that happen **earlier in story time** |
 | `location` | text or `null` | `null` means unknown |
+| `requires_beliefs` | list of `{character, proposition}` | Beliefs a character must already hold to take part as described (may be empty). The character must be listed in `characters`. Checked by rule K2. |
 | `sources` | list of citations | Where this event is supported (at least one) |
 | `confidence` | `high` / `medium` / `low` | How certain the record is; see [research notes](research/drishyam_1.md) |
 | `review_status` | `draft` / `reviewed` | `reviewed` only after a human checks it against the film |
@@ -76,6 +78,64 @@ Every place a fact can come from is listed once in `sources.json`.
 |---|---|---|
 | `source_id` | source ID | A source from `sources.json` |
 | `timestamp` | `H:MM:SS` or `null` | **Screen time** at which the event is shown. Allowed only when citing a `film` source. |
+
+## Proposition
+
+A statement that can be true or false **in the story**, i.e. what the
+audience is shown. This is kept separate from what any character thinks.
+
+| Field | Type | Meaning |
+|---|---|---|
+| `id` | ID | For example `d1_p_body_in_pit` |
+| `film_id` | film ID | Each film has its own propositions |
+| `statement` | text | The statement, written neutrally |
+| `truth` | `true` / `false` / `unknown` | `false`: never true in the story. `unknown`: the story does not settle it. |
+| `true_from` | event ID or `null` | Only for `truth: true`. The event that makes it true; `null` = from the start. |
+| `true_until` | event ID or `null` | Only for `truth: true`. The event that ends it; `null` = never ends. Must come after `true_from`. |
+
+## Mental state (`knowledge.json`)
+
+A character's attitude towards a proposition, held from an event onwards.
+
+| Field | Type | Meaning |
+|---|---|---|
+| `id` | ID | For example `d1_kn_05` |
+| `film_id` | film ID | |
+| `character` | character ID | Whose mental state this is |
+| `proposition` | proposition ID | What it is about (same film) |
+| `attitude` | `believes` / `suspects` | **"Knows" cannot be recorded.** It is derived (rule K1). |
+| `how` | `witnessed` / `participated` / `told` / `inferred` | How it was acquired |
+| `told_by` | character ID or `null` | Required when `how` is `told`; otherwise `null` |
+| `from_event` | event ID | The event during which it was acquired (same film) |
+| `conceals_from` | list of character IDs | Characters it is deliberately hidden from |
+| `sources`, `confidence`, `review_status` | | As for events |
+
+### Timing convention
+
+Everything is evaluated at the **start** of an event:
+
+- a proposition made true by event E holds only for events after E;
+- a proposition ended by event E still holds at the start of E;
+- a belief acquired during event E counts only for events after E.
+
+For example, Vijay *knows* the body is in the pit at the start of the event in
+which he moves it.
+
+### Derived status
+
+For a character, a proposition and an event, the engine derives one of:
+
+| Status | Meaning |
+|---|---|
+| `knows` | Believes it, and it is true at that moment (rule K1) |
+| `false belief` | Believes it, but it is false at that moment |
+| `belief of unsettled truth` | Believes it, but the recorded story order does not settle whether it is still true |
+| `suspects` | Only suspects it |
+| `no recorded belief` | Nothing recorded before that event |
+
+Beliefs are never forgotten, so a belief can silently become false when the
+world changes. This is exactly how a character ends up acting on outdated
+information.
 
 ## Story time vs screen time
 

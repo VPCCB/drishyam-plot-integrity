@@ -101,6 +101,31 @@ that film.
 
 Screen timestamps were not provided, so these citations have `"timestamp": null`.
 
+## Knowledge data (draft)
+
+[`data/propositions.json`](../../data/propositions.json) and
+[`data/knowledge.json`](../../data/knowledge.json) hold the first draft of what
+characters believe, derived from the events above. All are `draft`.
+
+What the engine currently derives (`scripts/run_analysis.py`):
+
+| Event | Character | Belief | Derived status |
+|---|---|---|---|
+| `d1_ev_13` Vijay moves the body | Vijay | the body is in the compost pit | **knows** |
+| `d1_ev_19` Anu reveals the burial place | Anu | the body is in the compost pit | **belief of unsettled truth** |
+| `d1_ev_20` police dig up the pit | Gaitonde | the body is in the compost pit | **false belief** |
+
+Anu's status is "unsettled" because the data does not yet record whether Vijay
+moved the body (`d1_ev_13`) **before** the family was taken into custody
+(`d1_ev_18`). If the film establishes this, adding that order would make
+Anu's belief a *false belief* as well.
+
+Other choices to review:
+
+- Vijay conceals the new burial place from Meera and Mahesh (`d1_kn_08`). One
+  source (German Wikipedia) says he also keeps it from his own family. That is
+  not yet recorded.
+- Meera's suspicions (`d1_kn_09`, `d1_kn_10`) are recorded as `inferred`.
 ## Characters not yet added
 
 - **Jose**, Vijay's assistant, appears in only one source. He has no event in the data yet.

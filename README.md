@@ -26,6 +26,7 @@ whose facts imply an event happens before itself cannot be consistent.
 data/              The knowledge base (JSON); see docs/data_model.md
 docs/              Design documentation
 engine/models/     Python: typed records and dataset validation
+engine/knowledge/  Python: character knowledge rules (K1-K3)
 engine/timeline/   Python: story-time "happens before" reasoning
 lean/Drishyam/     Lean 4: formal definitions and theorems
 scripts/           Command-line tools
@@ -59,6 +60,14 @@ Check the data files:
 
 This prints `OK: ...` with record counts. If anything is wrong, it prints `INVALID` and lists every problem.
 
+Run the analysis (character knowledge rules):
+
+```powershell
+.\.venv\Scripts\python.exe scripts\run_analysis.py
+```
+
+This prints any knowledge-rule issues (expected: `0 issue(s)`) and what each character knows, falsely believes or only suspects when an event depends on it.
+
 Check the Lean proofs:
 
 ```powershell
@@ -75,13 +84,15 @@ lake build
 | `before_sound` | Any story-time assignment that respects the facts also respects every ordering derived from them. |
 | `cycle_means_inconsistent` | If the facts imply an event happens before itself, no consistent story time exists. |
 | `weekday_unique` | A calendar date matches at most one weekday. |
+| `origin_exists` | If every "told" belief was told by someone who held it earlier (rule K3), every belief traces back to a first-hand origin: no knowledge comes from nowhere. |
+| `false_belief_not_knowledge` | A false belief is never knowledge (rule K1). |
 | `drishyam_1_weekday_claim_inconsistent` | **Finding F-001 (formal violation).** In the film, Anju says the day after 2 October was a Sunday (1:24:00), and a TV broadcast is dated 6 December 2014 (2:20:55). But 3 October 2014 was a Friday. A companion theorem shows the claim also fails for 2013. Reviewed by one person; see [research notes](docs/research/drishyam_1.md). |
 
 See [docs/formal_rules.md](docs/formal_rules.md) for each rule's definitions, assumptions and trust level.
 
 ## Limitations
 
-- Drishyam (2015) has 28 events, of which 10 have been reviewed against the film. The rest are drafts from online research; see [docs/research/drishyam_1.md](docs/research/drishyam_1.md). The other films have no data yet.
+- Drishyam (2015) has 28 events, of which 10 have been reviewed against the film, plus draft propositions and mental states for the knowledge engine. The rest are drafts from online research; see [docs/research/drishyam_1.md](docs/research/drishyam_1.md). The other films have no data yet.
 - Story time is modelled as natural numbers; only relative order matters.
 - Python and Lean are not yet connected: Lean proves the rule, Python applies it.
 
