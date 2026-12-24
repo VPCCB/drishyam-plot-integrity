@@ -73,6 +73,10 @@ lake build
 |---|---|
 | `before_sound` | Any story-time assignment that respects the facts also respects every ordering derived from them. |
 | `cycle_means_inconsistent` | If the facts imply an event happens before itself, no consistent story time exists. |
+| `weekday_unique` | A calendar date matches at most one weekday. |
+| `drishyam_1_weekday_claim_inconsistent` | *Under reviewer-confirmed assumptions* (the film states 2 October was a Saturday; the story year is 2014), the claim does not match the calendar: 2 October 2014 was a Thursday. This is a candidate finding and is not yet published. |
+
+See [docs/formal_rules.md](docs/formal_rules.md) for each rule's definitions, assumptions and trust level.
 
 ## Limitations
 
