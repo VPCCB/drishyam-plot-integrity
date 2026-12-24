@@ -39,7 +39,7 @@ class Source:
     id: str
     kind: SourceKind
     title: str
-    url: str | None  # required for web sources, None for film sources
+    url: str | None  # web: the page (required); film: the reference version timestamps refer to (optional)
     film_id: str | None  # required for film sources, None for web sources
     note: str | None  # e.g. reliability caveats
 

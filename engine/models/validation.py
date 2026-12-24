@@ -238,8 +238,6 @@ def _parse_source(f: _Fields) -> Source:
     if kind is SourceKind.FILM:
         if f.is_null("film_id"):
             f.fail("film_id", "required for film sources")
-        if "url" in f.data and not f.is_null("url"):
-            f.fail("url", "must be null for film sources")
     elif kind is SourceKind.WEB:
         if f.is_null("url"):
             f.fail("url", "required for web sources")

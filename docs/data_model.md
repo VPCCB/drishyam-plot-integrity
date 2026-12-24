@@ -44,7 +44,7 @@ Every place a fact can come from is listed once in `sources.json`.
 | `id` | ID | For example `src_wiki_en_d1` |
 | `kind` | `film` / `web` | The film itself, or an online page |
 | `title` | text | Human-readable name |
-| `url` | URL or `null` | Required for `web` sources; must be `null` for `film` sources |
+| `url` | URL or `null` | For `web` sources: the page (required). For `film` sources: optionally, the specific version of the film that citation timestamps refer to, since cuts and intros shift timestamps between versions. |
 | `film_id` | film ID or `null` | Required for `film` sources; must be `null` for `web` sources (one page may describe several films) |
 | `note` | text or `null` | Reliability caveats, for example "based on Wikipedia, not independent" |
 
