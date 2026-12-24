@@ -9,6 +9,7 @@
     ],
     "preceded_by": [],
     "location": null,
+    "requires_beliefs": [],
     "sources": [
       {
         "source_id": "src_wiki_en_d1",
@@ -42,6 +43,7 @@
       "d1_ev_01"
     ],
     "location": null,
+    "requires_beliefs": [],
     "sources": [
       {
         "source_id": "src_wiki_en_d1",
@@ -72,6 +74,7 @@
       "d1_ev_02"
     ],
     "location": "Salgaonkar family home",
+    "requires_beliefs": [],
     "sources": [
       {
         "source_id": "src_film_drishyam_1",
@@ -110,6 +113,7 @@
       "d1_ev_03"
     ],
     "location": "Salgaonkar family home",
+    "requires_beliefs": [],
     "sources": [
       {
         "source_id": "src_film_drishyam_1",
@@ -156,6 +160,7 @@
       "d1_ev_04"
     ],
     "location": "Salgaonkar family home",
+    "requires_beliefs": [],
     "sources": [
       {
         "source_id": "src_wiki_en_d1",
@@ -189,6 +194,7 @@
       "d1_ev_05"
     ],
     "location": "Salgaonkar family home",
+    "requires_beliefs": [],
     "sources": [
       {
         "source_id": "src_wiki_en_d1",
@@ -221,6 +227,7 @@
       "d1_ev_06"
     ],
     "location": null,
+    "requires_beliefs": [],
     "sources": [
       {
         "source_id": "src_film_drishyam_1",
@@ -258,6 +265,7 @@
       "d1_ev_06"
     ],
     "location": null,
+    "requires_beliefs": [],
     "sources": [
       {
         "source_id": "src_wiki_en_d1",
@@ -286,6 +294,7 @@
       "d1_ev_06"
     ],
     "location": null,
+    "requires_beliefs": [],
     "sources": [
       {
         "source_id": "src_film_drishyam_1",
@@ -326,6 +335,7 @@
       "d1_ev_06"
     ],
     "location": null,
+    "requires_beliefs": [],
     "sources": [
       {
         "source_id": "src_wiki_en_d1",
@@ -365,6 +375,7 @@
       "d1_ev_06"
     ],
     "location": "Panaji",
+    "requires_beliefs": [],
     "sources": [
       {
         "source_id": "src_film_drishyam_1",
@@ -401,6 +412,7 @@
       "d1_ev_11"
     ],
     "location": "Panaji",
+    "requires_beliefs": [],
     "sources": [
       {
         "source_id": "src_toi_d1_plot",
@@ -434,6 +446,12 @@
       "d1_ev_06"
     ],
     "location": "Police station construction site",
+    "requires_beliefs": [
+      {
+        "character": "vijay_salgaonkar",
+        "proposition": "d1_p_body_in_pit"
+      }
+    ],
     "sources": [
       {
         "source_id": "src_toi_d1_plot",
@@ -466,6 +484,7 @@
       "d1_ev_04"
     ],
     "location": null,
+    "requires_beliefs": [],
     "sources": [
       {
         "source_id": "src_wiki_en_d1",
@@ -496,6 +515,7 @@
       "d1_ev_14"
     ],
     "location": null,
+    "requires_beliefs": [],
     "sources": [
       {
         "source_id": "src_wiki_en_d1",
@@ -521,6 +541,7 @@
       "d1_ev_14"
     ],
     "location": null,
+    "requires_beliefs": [],
     "sources": [
       {
         "source_id": "src_wiki_en_d1",
@@ -550,6 +571,7 @@
       "d1_ev_14"
     ],
     "location": null,
+    "requires_beliefs": [],
     "sources": [
       {
         "source_id": "src_wiki_en_d1",
@@ -578,6 +600,7 @@
       "d1_ev_16"
     ],
     "location": null,
+    "requires_beliefs": [],
     "sources": [
       {
         "source_id": "src_wiki_en_d1",
@@ -616,6 +639,12 @@
       "d1_ev_18"
     ],
     "location": null,
+    "requires_beliefs": [
+      {
+        "character": "anu_salgaonkar",
+        "proposition": "d1_p_body_in_pit"
+      }
+    ],
     "sources": [
       {
         "source_id": "src_wiki_en_d1",
@@ -650,6 +679,12 @@
       "d1_ev_19"
     ],
     "location": "Salgaonkar family home",
+    "requires_beliefs": [
+      {
+        "character": "laxmikant_gaitonde",
+        "proposition": "d1_p_body_in_pit"
+      }
+    ],
     "sources": [
       {
         "source_id": "src_film_drishyam_1",
@@ -691,6 +726,7 @@
       "d1_ev_20"
     ],
     "location": "Salgaonkar family home",
+    "requires_beliefs": [],
     "sources": [
       {
         "source_id": "src_wiki_en_d1",
@@ -724,6 +760,7 @@
       "d1_ev_21"
     ],
     "location": null,
+    "requires_beliefs": [],
     "sources": [
       {
         "source_id": "src_wiki_en_d1",
@@ -758,6 +795,7 @@
       "d1_ev_22"
     ],
     "location": null,
+    "requires_beliefs": [],
     "sources": [
       {
         "source_id": "src_wiki_en_d1",
@@ -794,6 +832,7 @@
       "d1_ev_13"
     ],
     "location": "New police station",
+    "requires_beliefs": [],
     "sources": [
       {
         "source_id": "src_wiki_en_d1",
@@ -818,6 +857,7 @@
       "d1_ev_06"
     ],
     "location": "Taligaon",
+    "requires_beliefs": [],
     "sources": [
       {
         "source_id": "src_film_drishyam_1",
@@ -847,6 +887,7 @@
       "d1_ev_25"
     ],
     "location": null,
+    "requires_beliefs": [],
     "sources": [
       {
         "source_id": "src_film_drishyam_1",
@@ -872,6 +913,7 @@
       "d1_ev_10"
     ],
     "location": null,
+    "requires_beliefs": [],
     "sources": [
       {
         "source_id": "src_film_drishyam_1",
@@ -892,6 +934,7 @@
       "d1_ev_21"
     ],
     "location": null,
+    "requires_beliefs": [],
     "sources": [
       {
         "source_id": "src_film_drishyam_1",

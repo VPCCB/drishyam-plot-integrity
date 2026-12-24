@@ -1,0 +1,42 @@
+[
+  {
+    "id": "d1_p_sam_dead",
+    "film_id": "drishyam_1",
+    "statement": "Sam is dead.",
+    "truth": "true",
+    "true_from": "d1_ev_04",
+    "true_until": null
+  },
+  {
+    "id": "d1_p_body_in_pit",
+    "film_id": "drishyam_1",
+    "statement": "Sam's body is in the compost pit at the Salgaonkar home.",
+    "truth": "true",
+    "true_from": "d1_ev_05",
+    "true_until": "d1_ev_13"
+  },
+  {
+    "id": "d1_p_body_under_station",
+    "film_id": "drishyam_1",
+    "statement": "Sam's body is buried at the police station construction site.",
+    "truth": "true",
+    "true_from": "d1_ev_13",
+    "true_until": null
+  },
+  {
+    "id": "d1_p_family_involved",
+    "film_id": "drishyam_1",
+    "statement": "The Salgaonkar family is involved in Sam's disappearance.",
+    "truth": "true",
+    "true_from": "d1_ev_04",
+    "true_until": null
+  },
+  {
+    "id": "d1_p_alibi_constructed",
+    "film_id": "drishyam_1",
+    "statement": "Vijay deliberately constructed the family's 2-3 October alibi.",
+    "truth": "true",
+    "true_from": "d1_ev_10",
+    "true_until": null
+  }
+]

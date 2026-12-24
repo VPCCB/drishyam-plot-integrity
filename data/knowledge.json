@@ -1,0 +1,218 @@
+[
+  {
+    "id": "d1_kn_01",
+    "film_id": "drishyam_1",
+    "character": "anju_salgaonkar",
+    "proposition": "d1_p_sam_dead",
+    "attitude": "believes",
+    "how": "participated",
+    "told_by": null,
+    "from_event": "d1_ev_04",
+    "conceals_from": [],
+    "sources": [
+      {
+        "source_id": "src_film_drishyam_1",
+        "timestamp": null
+      }
+    ],
+    "confidence": "high",
+    "review_status": "draft"
+  },
+  {
+    "id": "d1_kn_02",
+    "film_id": "drishyam_1",
+    "character": "nandini_salgaonkar",
+    "proposition": "d1_p_sam_dead",
+    "attitude": "believes",
+    "how": "witnessed",
+    "told_by": null,
+    "from_event": "d1_ev_04",
+    "conceals_from": [],
+    "sources": [
+      {
+        "source_id": "src_film_drishyam_1",
+        "timestamp": null
+      }
+    ],
+    "confidence": "high",
+    "review_status": "draft"
+  },
+  {
+    "id": "d1_kn_03",
+    "film_id": "drishyam_1",
+    "character": "nandini_salgaonkar",
+    "proposition": "d1_p_body_in_pit",
+    "attitude": "believes",
+    "how": "participated",
+    "told_by": null,
+    "from_event": "d1_ev_05",
+    "conceals_from": [],
+    "sources": [
+      {
+        "source_id": "src_wiki_en_d1",
+        "timestamp": null
+      }
+    ],
+    "confidence": "medium",
+    "review_status": "draft"
+  },
+  {
+    "id": "d1_kn_04",
+    "film_id": "drishyam_1",
+    "character": "anju_salgaonkar",
+    "proposition": "d1_p_body_in_pit",
+    "attitude": "believes",
+    "how": "participated",
+    "told_by": null,
+    "from_event": "d1_ev_05",
+    "conceals_from": [],
+    "sources": [
+      {
+        "source_id": "src_wiki_en_d1",
+        "timestamp": null
+      }
+    ],
+    "confidence": "medium",
+    "review_status": "draft"
+  },
+  {
+    "id": "d1_kn_05",
+    "film_id": "drishyam_1",
+    "character": "anu_salgaonkar",
+    "proposition": "d1_p_body_in_pit",
+    "attitude": "believes",
+    "how": "witnessed",
+    "told_by": null,
+    "from_event": "d1_ev_05",
+    "conceals_from": [],
+    "sources": [
+      {
+        "source_id": "src_wiki_en_d1",
+        "timestamp": null
+      }
+    ],
+    "confidence": "medium",
+    "review_status": "draft"
+  },
+  {
+    "id": "d1_kn_06",
+    "film_id": "drishyam_1",
+    "character": "vijay_salgaonkar",
+    "proposition": "d1_p_sam_dead",
+    "attitude": "believes",
+    "how": "told",
+    "told_by": "nandini_salgaonkar",
+    "from_event": "d1_ev_06",
+    "conceals_from": [],
+    "sources": [
+      {
+        "source_id": "src_wiki_en_d1",
+        "timestamp": null
+      }
+    ],
+    "confidence": "medium",
+    "review_status": "draft"
+  },
+  {
+    "id": "d1_kn_07",
+    "film_id": "drishyam_1",
+    "character": "vijay_salgaonkar",
+    "proposition": "d1_p_body_in_pit",
+    "attitude": "believes",
+    "how": "told",
+    "told_by": "nandini_salgaonkar",
+    "from_event": "d1_ev_06",
+    "conceals_from": [],
+    "sources": [
+      {
+        "source_id": "src_wiki_en_d1",
+        "timestamp": null
+      }
+    ],
+    "confidence": "medium",
+    "review_status": "draft"
+  },
+  {
+    "id": "d1_kn_08",
+    "film_id": "drishyam_1",
+    "character": "vijay_salgaonkar",
+    "proposition": "d1_p_body_under_station",
+    "attitude": "believes",
+    "how": "participated",
+    "told_by": null,
+    "from_event": "d1_ev_13",
+    "conceals_from": [
+      "meera_deshmukh",
+      "mahesh_deshmukh"
+    ],
+    "sources": [
+      {
+        "source_id": "src_wiki_de_d1",
+        "timestamp": null
+      },
+      {
+        "source_id": "src_toi_d1_plot",
+        "timestamp": null
+      }
+    ],
+    "confidence": "medium",
+    "review_status": "draft"
+  },
+  {
+    "id": "d1_kn_09",
+    "film_id": "drishyam_1",
+    "character": "meera_deshmukh",
+    "proposition": "d1_p_family_involved",
+    "attitude": "suspects",
+    "how": "inferred",
+    "told_by": null,
+    "from_event": "d1_ev_14",
+    "conceals_from": [],
+    "sources": [
+      {
+        "source_id": "src_wiki_en_d1",
+        "timestamp": null
+      }
+    ],
+    "confidence": "medium",
+    "review_status": "draft"
+  },
+  {
+    "id": "d1_kn_10",
+    "film_id": "drishyam_1",
+    "character": "meera_deshmukh",
+    "proposition": "d1_p_alibi_constructed",
+    "attitude": "suspects",
+    "how": "inferred",
+    "told_by": null,
+    "from_event": "d1_ev_26",
+    "conceals_from": [],
+    "sources": [
+      {
+        "source_id": "src_film_drishyam_1",
+        "timestamp": null
+      }
+    ],
+    "confidence": "high",
+    "review_status": "draft"
+  },
+  {
+    "id": "d1_kn_11",
+    "film_id": "drishyam_1",
+    "character": "laxmikant_gaitonde",
+    "proposition": "d1_p_body_in_pit",
+    "attitude": "believes",
+    "how": "told",
+    "told_by": "anu_salgaonkar",
+    "from_event": "d1_ev_19",
+    "conceals_from": [],
+    "sources": [
+      {
+        "source_id": "src_wiki_en_d1",
+        "timestamp": null
+      }
+    ],
+    "confidence": "medium",
+    "review_status": "draft"
+  }
+]
