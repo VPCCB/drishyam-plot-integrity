@@ -32,24 +32,28 @@ This is a **candidate** for the future consistency engine. It is **not** a
 published finding.
 
 - **Statement in the film:** 2 October was a Saturday (confirmed by the reviewer).
-- **Story year:** 2014 (confirmed by the reviewer). Sequel material agrees: the
-  *Drishyam 2* Wikipedia article and the promotional bills are dated 2014.
+- **Story year:** 2014. Newspapers shown in the 2015 film all carry the year
+  2014 (confirmed by the reviewer). Sequel material agrees: the *Drishyam 2*
+  Wikipedia article and the promotional bills are dated 2014.
 - **Calendar fact:** 2 October 2014 was a **Thursday**. This was computed with
-  Python's `datetime`. Between 2000 and 2015, 2 October fell on a Saturday only
-  in 2004 and 2010.
+  Python's `datetime` and is proved in Lean; see
+  [`lean/Drishyam/Calendar.lean`](../../lean/Drishyam/Calendar.lean). Between
+  2000 and 2015, 2 October fell on a Saturday only in 2004 and 2010.
 - **Formal rule involved:** a stated weekday must match the calendar weekday of
   the stated date in the story year.
-- **Possible alternative explanations, to check before any classification:**
-  1. The 2014 year may come only from *Drishyam 2* or marketing, not from the
-     2015 film itself. The mismatch would then be a **cross-film continuity**
-     issue rather than an inconsistency within one film.
-  2. The film's world may simply not follow the real calendar (a deliberate or
-     accidental artistic choice).
-  3. The Hindi remake may have kept the date details of the 2013 Malayalam
+- **Scope:** both the weekday and the year come from the 2015 film itself, so
+  this is an inconsistency **within one film**, not a cross-film issue.
+- **Proposed classification:** FORMAL VIOLATION, under the assumptions above.
+  It stays unpublished until screen timestamps for the weekday statement and a
+  newspaper are recorded, so that anyone can check it.
+- **Possible alternative explanations:**
+  1. The film's world may simply not follow the real calendar (a deliberate or
+     accidental artistic choice). This explains the mismatch but does not remove it.
+  2. The Hindi remake may have kept the date details of the 2013 Malayalam
      original. The Malayalam continuity is out of scope; this is noted only as a
      possible cause, not as evidence.
-- **Open question for the reviewer:** does the 2015 film itself show or say
-  "2014"? For example, on a ticket, a bill, a calendar or in dialogue.
+  3. The newspapers could be from a different time than 2 October. This is
+     unlikely to matter: any 2014 date still makes 2 October a Thursday.
 
 ## Claims previously kept out of the data
 
@@ -68,7 +72,6 @@ that film.
 
 ## Unknowns
 
-- Whether the 2015 film itself establishes the year 2014.
 - The exact time of Sam's death. If the alibi covers 2-3 October, the death was
   probably the night of 2 October, but no source states this outright.
 - When and how Vijay moved the body.
@@ -80,6 +83,7 @@ that film.
 |---|---|---|---|
 | 2026-12-24 | @VPCCB | Sam's threat and demand directed at Nandini; how and why Anju struck Sam; the animal skeleton (most likely a dog); the 2014 setting; car in the lake; SIM on a truck; ATM CCTV; Meera's reconstruction | `d1_ev_03`, `04`, `07`, `09`, `20`, `25`, `26` |
 | 2026-12-24 | @VPCCB | The film never states when the real Panaji trip happened; the film says 2 October was a Saturday; the ATM was in Taligaon | `d1_ev_11`, `25` |
+| 2026-12-24 | @VPCCB | Newspapers shown in the film all carry the year 2014 | Weekday candidate above |
 
 Screen timestamps were not provided, so these citations have `"timestamp": null`.
 
