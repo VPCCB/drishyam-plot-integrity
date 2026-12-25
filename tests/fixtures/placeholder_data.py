@@ -88,4 +88,16 @@ def valid_raw():
         "statements": [
             statement("a_s1", "film_a", "char_x", ["char_y"], "a_e2", "a_p1"),
         ],
+        "findings": [
+            finding("F-001", "film_a", events=["a_e1"], characters=["char_x"]),
+        ],
     }
+
+
+def finding(finding_id, film_id, *, events=(), characters=(), classification="formal violation"):
+    return {"id": finding_id, "film_id": film_id, "classification": classification,
+            "title": f"Placeholder finding {finding_id}", "description": "Placeholder description.",
+            "events": list(events), "characters": list(characters),
+            "sources": [{"source_id": "src_web", "timestamp": None}],
+            "formal_rule": "Placeholder rule.", "lean_theorems": [], "confidence": "medium",
+            "alternative_explanations": ["Placeholder alternative."], "review_status": "draft"}

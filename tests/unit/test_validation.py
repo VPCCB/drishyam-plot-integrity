@@ -155,6 +155,18 @@ INVALID_CASES = [
      "statements[0].audience", "at least one"),
     ("statement asserts unknown proposition", lambda d: d["statements"][0].update(asserts="a_p9"),
      "statements[0].asserts", "unknown proposition"),
+    # Curated findings
+    ("bad finding ID", lambda d: d["findings"][0].update(id="f_001"), "findings[0].id", "invalid finding ID"),
+    ("bad classification", lambda d: d["findings"][0].update(classification="plot hole"),
+     "findings[0].classification", "must be one of"),
+    ("finding cites unknown event", lambda d: d["findings"][0].update(events=["a_e9"]),
+     "findings[0].events", "unknown event"),
+    ("finding cites other film's event", lambda d: d["findings"][0].update(events=["b_e1"]),
+     "findings[0].events", "belongs to 'film_b'"),
+    ("finding with empty alternative", lambda d: d["findings"][0].update(alternative_explanations=[""]),
+     "findings[0].alternative_explanations[0]", "non-empty text"),
+    ("finding without sources", lambda d: d["findings"][0].update(sources=[]),
+     "findings[0].sources", "at least one"),
 ]
 
 

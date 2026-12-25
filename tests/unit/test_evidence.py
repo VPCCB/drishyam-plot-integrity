@@ -46,6 +46,7 @@ def story(*, knowledge=None, evidence_items=None, statements=None, extra_props=(
         statement("s_x", "film_a", "char_x", ["char_z"], "e3", "p_trip"),
         statement("s_y", "film_a", "char_y", ["char_z"], "e3", "p_trip"),
     ]
+    raw["findings"] = []
     return EvidenceAnalysis(parse_dataset(raw))
 
 

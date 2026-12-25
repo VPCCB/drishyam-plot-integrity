@@ -174,6 +174,33 @@ class Statement:
     review_status: ReviewStatus
 
 
+class Classification(str, Enum):
+    """The finding classes from the project specification."""
+
+    VERIFIED_CONSISTENCY = "verified consistency"
+    FORMAL_VIOLATION = "formal violation"
+    POTENTIAL_CONTRADICTION = "potential contradiction"
+    UNRESOLVED = "unresolved"
+    INSUFFICIENT_EVIDENCE = "insufficient evidence"
+
+
+@dataclass(frozen=True)
+class Finding:
+    id: str  # curated findings: "F-001"; automatic ones: "A:<topic>"
+    film_id: str
+    classification: Classification
+    title: str
+    description: str
+    events: tuple[str, ...]
+    characters: tuple[str, ...]
+    sources: tuple[Citation, ...]
+    formal_rule: str
+    lean_theorems: tuple[str, ...]  # fully qualified Lean names; may be empty
+    confidence: Confidence
+    alternative_explanations: tuple[str, ...]
+    review_status: ReviewStatus
+
+
 @dataclass(frozen=True)
 class Dataset:
     films: tuple[Film, ...]
@@ -184,3 +211,4 @@ class Dataset:
     knowledge: tuple[MentalState, ...]
     evidence: tuple[Evidence, ...]
     statements: tuple[Statement, ...]
+    findings: tuple[Finding, ...]  # curated by humans; automatic findings are computed

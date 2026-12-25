@@ -18,6 +18,7 @@ jobs:
       - run: python scripts/validate_data.py
       - run: python scripts/run_analysis.py
       - run: python scripts/generate_lean.py --check
+      - run: python scripts/generate_report.py
 
   lean-build:
     runs-on: ubuntu-latest

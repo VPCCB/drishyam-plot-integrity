@@ -1,8 +1,10 @@
 from pathlib import Path
 
+from engine.consistency import build_findings
 from engine.evidence import EvidenceAnalysis, Verdict
 from engine.knowledge import KnowledgeAnalysis, Status
-from engine.models import load_dataset
+from engine.models import Classification, load_dataset
+from scripts.generate_report import lean_declarations
 
 DATA_DIR = Path(__file__).resolve().parents[2] / "data"
 
@@ -32,3 +34,13 @@ def test_drishyam_1_statement_verdicts():
         assert verdicts[f"d1_st_alibi_{member}"] is Verdict.LIE
     assert verdicts["d1_st_anu_reveal"] is Verdict.HONEST_MISTAKE
     assert analysis.issues() == []
+
+
+def test_every_lean_theorem_named_by_a_finding_exists():
+    names = {name for finding in build_findings(load_dataset(DATA_DIR)) for name in finding.lean_theorems}
+    assert names and names <= lean_declarations()
+
+
+def test_drishyam_1_has_no_potential_contradictions():
+    findings = build_findings(load_dataset(DATA_DIR))
+    assert not [f.id for f in findings if f.classification is Classification.POTENTIAL_CONTRADICTION]

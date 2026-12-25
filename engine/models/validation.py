@@ -20,12 +20,14 @@ from engine.models.records import (
     BeliefRequirement,
     Character,
     Citation,
+    Classification,
     Confidence,
     Dataset,
     Event,
     Evidence,
     EvidenceKind,
     Film,
+    Finding,
     MentalState,
     Proposition,
     ReviewStatus,
@@ -38,7 +40,10 @@ from engine.timeline import ImpossibleOrderingError, Timeline
 
 ID_PATTERN = re.compile(r"^[a-z0-9]+(_[a-z0-9]+)*$")
 TIMESTAMP_PATTERN = re.compile(r"^\d{1,2}:[0-5]\d:[0-5]\d$")
-COLLECTIONS = ("films", "sources", "characters", "events", "propositions", "knowledge", "evidence", "statements")
+COLLECTIONS = (
+    "films", "sources", "characters", "events", "propositions", "knowledge", "evidence", "statements", "findings",
+)
+FINDING_ID_PATTERN = re.compile(r"^F-\d{3}$")
 
 R = TypeVar("R")
 E = TypeVar("E", bound=Enum)
@@ -90,6 +95,7 @@ def parse_dataset(raw: dict[str, Any]) -> Dataset:
         knowledge=tuple(_parse_collection(raw, "knowledge", _parse_mental_state, problems)),
         evidence=tuple(_parse_collection(raw, "evidence", _parse_evidence, problems)),
         statements=tuple(_parse_collection(raw, "statements", _parse_statement, problems)),
+        findings=tuple(_parse_collection(raw, "findings", _parse_finding, problems)),
     )
 
     # Later checks assume each record is individually well-formed.
@@ -157,6 +163,17 @@ class _Fields:
         for i, value in enumerate(values):
             if not isinstance(value, str) or not ID_PATTERN.match(value):
                 self.fail(f"{key}[{i}]", f"invalid ID {value!r}")
+        return tuple(values)
+
+    def text_list(self, key: str, *, non_empty: bool = False) -> tuple[str, ...] | None:
+        values = self.get(key, list)
+        if values is None:
+            return None
+        if non_empty and not values:
+            self.fail(key, "must list at least one entry")
+        for i, value in enumerate(values):
+            if not isinstance(value, str) or not value.strip():
+                self.fail(f"{key}[{i}]", "expected non-empty text")
         return tuple(values)
 
     def object_list(self, key: str, *, non_empty: bool = False) -> "list[_Fields] | None":
@@ -384,6 +401,29 @@ def _parse_statement(f: _Fields) -> Statement:
     return statement
 
 
+def _parse_finding(f: _Fields) -> Finding:
+    finding_id = f.text("id")
+    if finding_id is not None and not FINDING_ID_PATTERN.match(finding_id):
+        f.fail("id", f"invalid finding ID {finding_id!r}: use F- followed by three digits, e.g. F-001")
+    finding = Finding(
+        id=finding_id,
+        film_id=f.id("film_id"),
+        classification=f.choice("classification", Classification),
+        title=f.text("title"),
+        description=f.text("description"),
+        events=f.id_list("events"),
+        characters=f.id_list("characters"),
+        sources=_parse_citations(f),
+        formal_rule=f.text("formal_rule"),
+        lean_theorems=f.text_list("lean_theorems"),
+        confidence=f.choice("confidence", Confidence),
+        alternative_explanations=f.text_list("alternative_explanations"),
+        review_status=f.choice("review_status", ReviewStatus),
+    )
+    f.reject_unknown_fields()
+    return finding
+
+
 def _check_references(dataset: Dataset, problems: list[Problem]) -> None:
     first_use: dict[str, str] = {}
     collections = (
@@ -395,6 +435,7 @@ def _check_references(dataset: Dataset, problems: list[Problem]) -> None:
         ("knowledge", dataset.knowledge),
         ("evidence", dataset.evidence),
         ("statements", dataset.statements),
+        ("findings", dataset.findings),
     )
     for name, records in collections:
         for i, record in enumerate(records):
@@ -543,6 +584,15 @@ def _check_references(dataset: Dataset, problems: list[Problem]) -> None:
         if statement.speaker in statement.audience:
             problems.append(Problem(f"{path}.audience", "the speaker cannot also be the audience"))
         check_citations(path, statement.film_id, statement.sources)
+
+    for i, finding in enumerate(dataset.findings):
+        path = f"findings[{i}]"
+        check_film(f"{path}.film_id", finding.film_id)
+        for event_id in finding.events:
+            check_same_film(f"{path}.events", "event", event_id, film_of_event, finding.film_id)
+        for character_id in finding.characters:
+            check_character(f"{path}.characters", character_id, finding.film_id)
+        check_citations(path, finding.film_id, finding.sources)
 
 
 def _ordering_facts(dataset: Dataset) -> dict[str, tuple[list[str], list[tuple[str, str]]]]:
