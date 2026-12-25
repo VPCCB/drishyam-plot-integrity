@@ -1,9 +1,9 @@
 # Data model
 
-The knowledge base is stored as six JSON files in [`data/`](../data):
+The knowledge base is stored as eight JSON files in [`data/`](../data):
 `films.json`, `sources.json`, `characters.json`, `events.json`,
-`propositions.json` and `knowledge.json`. Each file holds a JSON list of
-records.
+`propositions.json`, `knowledge.json`, `evidence.json` and `statements.json`.
+Each file holds a JSON list of records.
 
 Run the checker from the repository root:
 
@@ -92,6 +92,7 @@ audience is shown. This is kept separate from what any character thinks.
 | `truth` | `true` / `false` / `unknown` | `false`: never true in the story. `unknown`: the story does not settle it. |
 | `true_from` | event ID or `null` | Only for `truth: true`. The event that makes it true; `null` = from the start. |
 | `true_until` | event ID or `null` | Only for `truth: true`. The event that ends it; `null` = never ends. Must come after `true_from`. |
+| `incompatible_with` | list of proposition IDs | Propositions that cannot be true at the same time as this one. Record it on either side; the engine treats it as two-way. Used to detect lies (rule E2). |
 
 ## Mental state (`knowledge.json`)
 
@@ -136,6 +137,45 @@ For a character, a proposition and an event, the engine derives one of:
 Beliefs are never forgotten, so a belief can silently become false when the
 world changes. This is exactly how a character ends up acting on outdated
 information.
+
+## Evidence (`evidence.json`)
+
+Physical, documentary or recorded evidence. Whether an item is **genuine** is
+recorded separately from **what it is used to prove**: a genuine bill can still
+support a false alibi.
+
+| Field | Type | Meaning |
+|---|---|---|
+| `id` | ID | For example `d1_evd_bills` |
+| `film_id` | film ID | |
+| `kind` | `physical` / `documentary` / `recording` | |
+| `description` | text | What the item is |
+| `created_at` | event ID or `null` | When it came into existence; `null` = unknown |
+| `discovered_at` | event ID or `null` | When investigators found it; `null` = never or unknown |
+| `discovered_by` | list of character IDs | Must be empty when `discovered_at` is `null` |
+| `authentic` | `genuine` / `fabricated` / `unknown` | Is the item what it appears to be? |
+| `presented_as_supporting` | list of proposition IDs | What the item is used to support |
+| `sources`, `confidence`, `review_status` | | As for events |
+
+## Statement (`statements.json`)
+
+A character asserting a proposition to others at an event, for example
+testimony or a claim under questioning.
+
+| Field | Type | Meaning |
+|---|---|---|
+| `id` | ID | For example `d1_st_alibi_vijay` |
+| `film_id` | film ID | |
+| `speaker` | character ID | Must be listed in the event |
+| `audience` | list of character IDs | At least one; must be listed in the event; must not include the speaker |
+| `at_event` | event ID | When it was said |
+| `asserts` | proposition ID | What was claimed |
+| `sources`, `confidence`, `review_status` | | As for events |
+
+The engine gives each statement a verdict, judged at the start of its event:
+`true`, `lie`, `honest mistake`, `false; speaker's belief not recorded`, or
+`truth not settled by the recorded story order`. See rule E2 in
+[formal_rules.md](formal_rules.md).
 
 ## Story time vs screen time
 

@@ -101,6 +101,7 @@ that film.
 | 2026-12-24 | @VPCCB | The body was moved before the family was taken into custody; Vijay's family does not know the new burial place | `d1_ev_18` (story order), `d1_kn_08` |
 | 2026-12-24 | @VPCCB | Bulk review: all remaining draft events confirmed as described. Correction: Gaitonde sees Vijay in Sam's **yellow** car. | `d1_ev_01`, `02`, `05`, `06`, `08`, `10`, `12`-`19`, `21`-`24` |
 | 2026-12-24 | @VPCCB | Bulk review: all remaining draft mental states confirmed, including Vijay learning from Nandini and Gaitonde learning from Anu | `d1_kn_01`-`07`, `09`-`11` |
+| 2026-12-24 | @VPCCB | Sam died on the night of 2 October | `d1_ev_03` (description) |
 
 All 28 events are now reviewed. Most film citations still have
 `"timestamp": null`; adding timestamps remains useful so that others can check
@@ -132,6 +133,40 @@ Other choices to review:
 - Vijay conceals the new burial place from everyone: Nandini, Anju, Anu, Meera
   and Mahesh (`d1_kn_08`, reviewed). His family does not know where the body is.
 - Meera's suspicions (`d1_kn_09`, `d1_kn_10`) are recorded as `inferred`.
+## Evidence and statements (draft)
+
+[`data/evidence.json`](../../data/evidence.json) and
+[`data/statements.json`](../../data/statements.json) are drafts built from the
+reviewed events. What the engine derives (`scripts/run_analysis.py`):
+
+| Statement | Verdict | Why |
+|---|---|---|
+| Vijay, Nandini, Anju and Anu each give the Panaji alibi (`d1_ev_16`) | **lie** | Each already believes Nandini, Anju and Anu were at home on the night of 2 October |
+| Panaji witnesses support the alibi (`d1_ev_17`) | false; belief not recorded | Whether they knowingly lied is unknown, so the engine does not guess |
+| Anju: "the next day was a Sunday" (`d1_ev_27`) | false; belief not recorded | See finding F-001 |
+| Anu reveals the burial place (`d1_ev_19`) | **honest mistake** | She believes it, but the body has already been moved |
+
+Anu **lies** at the questioning but makes an **honest mistake** at the reveal.
+The engine reaches both verdicts from what she believed at each moment.
+
+| Evidence | Genuine? | Misleading? |
+|---|---|---|
+| Bus tickets, cinema ticket and restaurant bill dated 2-3 October | genuine | Yes: supports the false family alibi |
+| ATM CCTV of Vijay in Taligaon on 3 October | genuine | True about Vijay; misleading about the whole family |
+| Phone with Sam's SIM on a truck | fabricated (a staged trail) | Yes: suggests Sam left alive |
+| Sam's yellow car in the lake | genuine | Never presented; concealed |
+| Animal skeleton in the compost pit | genuine | Not presented as supporting anything |
+
+The false claim "the whole family was in Panaji on 2-3 October" is supported by
+**7 items**: 2 pieces of genuine evidence, 4 lies and the witnesses' statements.
+
+Points to review:
+
+- The ATM CCTV has no recorded discovery event. When does Meera obtain it?
+- Who put the animal in the compost pit, and when? This is not yet recorded
+  (`created_at` is null).
+- Is "a phone with Sam's SIM on a truck" best described as *fabricated*? The
+  phone and SIM are real, but the trail they create is staged.
 ## Characters not yet added
 
 - **Jose**, Vijay's assistant, appears in only one source. He has no event in the data yet.

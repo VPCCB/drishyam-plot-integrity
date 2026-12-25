@@ -57,7 +57,32 @@ checked in Python by
   `scripts/run_analysis.py` as **issues to review**, not rejected as invalid
   data, because a violation might be a genuine plot hole.
 
-## R3: A stated weekday must match the calendar
+## R3: Evidence and testimony (rules E1-E4)
+
+**Files:** [`lean/Drishyam/Evidence.lean`](../lean/Drishyam/Evidence.lean),
+checked in Python by
+[`engine/evidence/analysis.py`](../engine/evidence/analysis.py).
+
+- **E1 (false statement):** a statement is false if what it asserts is false
+  at the start of its event.
+- **E2 (lie vs honest mistake):** a false statement is a *lie* if the speaker
+  already believes a proposition incompatible with it, and an *honest mistake*
+  if the speaker believes what they say. Otherwise the speaker's belief is not
+  recorded and the engine does not guess.
+- **E3 (misleading evidence):** evidence presented as supporting a false
+  proposition is misleading, whether the item is genuine or fabricated.
+- **E4 (evidence timing):** evidence cannot be discovered before it was created.
+- **Theorems:**
+  - `knower_lie_is_false`: a lie told by a speaker who *knows* the
+    incompatible fact always asserts something false.
+  - `honest_mistake_is_false_belief`: an honest mistake is never knowledge.
+  - `no_knowing_incompatible`: nobody can know two incompatible propositions.
+- **Trust:** none of these theorems depends on any axioms.
+- **Python behaviour:** E1-E3 describe the story (characters lie, evidence
+  misleads) and are printed as a report. Only E4 violations are reported as
+  issues, because they may be genuine plot holes.
+
+## R4: A stated weekday must match the calendar
 
 **File:** [`lean/Drishyam/Calendar.lean`](../lean/Drishyam/Calendar.lean)
 
