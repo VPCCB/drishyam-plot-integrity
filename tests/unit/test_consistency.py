@@ -91,3 +91,12 @@ def test_report_flags_missing_lean_theorems():
     report = render_report(data, build_findings(data), "film_a", lean_status={}, lean_file_current=False)
     assert "out of date" in report
     assert "# Consistency report: Film A (2000)" in report
+
+
+def test_report_uses_names_not_ids():
+    data = dataset()
+    report = render_report(data, build_findings(data), "film_a", lean_status={}, lean_file_current=True)
+    summary = report.split("## Summary")[0]
+    assert "## In plain English" in summary
+    assert "Character Y" in summary and "char_y" not in summary
+    assert '"Placeholder proposition p_trip"' in report

@@ -10,7 +10,7 @@ Findings come from two places:
 from collections.abc import Iterable
 
 from engine.evidence import EvidenceAnalysis, Verdict
-from engine.knowledge import KnowledgeAnalysis
+from engine.knowledge import KnowledgeAnalysis, Status
 from engine.models import (
     Authenticity,
     Citation,
@@ -32,6 +32,13 @@ CLASSIFICATION_ORDER = [
     Classification.INSUFFICIENT_EVIDENCE,
     Classification.VERIFIED_CONSISTENCY,
 ]
+STATUS_IN_WORDS = {
+    Status.KNOWS: "true, so it counts as knowledge",
+    Status.FALSE_BELIEF: "false: the facts have changed without them knowing",
+    Status.UNSETTLED_BELIEF: "of unsettled truth, because the story order does not settle it",
+    Status.SUSPECTS: "only a suspicion",
+    Status.NO_STATE: "not held",
+}
 _CONFIDENCE_RANK = {Confidence.LOW: 0, Confidence.MEDIUM: 1, Confidence.HIGH: 2}
 
 
@@ -43,7 +50,19 @@ class _Builder:
             r.id: r
             for r in (*dataset.events, *dataset.knowledge, *dataset.evidence, *dataset.statements)
         }
+        self.names = {c.id: c.name for c in dataset.characters}
+        self.claims = {p.id: p.statement for p in dataset.propositions}
+        self.event_text = {e.id: e.description for e in dataset.events}
         self.findings: list[Finding] = []
+
+    def name(self, character_id: str) -> str:
+        return self.names.get(character_id, character_id)
+
+    def event(self, event_id: str) -> str:
+        return self.event_text.get(event_id, event_id)
+
+    def claim(self, proposition_id: str) -> str:
+        return f'"{self.claims.get(proposition_id, proposition_id).rstrip(".")}"'
 
     def add(self, finding_id: str, classification: Classification, title: str, description: str, *,
             records: Iterable[str], rule: str, lean: Iterable[str] = (),
@@ -121,9 +140,13 @@ def build_findings(dataset: Dataset) -> list[Finding]:
                   "someone who held it earlier, so every belief traces back to a first-hand origin.",
                   records=[s.id for s in states], rule="R2, rule K3: knowledge must have an origin.",
                   lean=theorem("all_explained") + theorem("every_belief_has_origin"))
+        state_by_id = {s.id: s for s in states}
         for issue in k3_issues:
+            state = state_by_id[issue.record_id]
             b.add(f"A:k3-{issue.record_id}", Classification.POTENTIAL_CONTRADICTION,
-                  "Belief with no explained origin", issue.message,
+                  f"{b.name(state.character)}'s belief has no explained origin",
+                  f"{b.name(state.character)} believes {b.claim(state.proposition)}, but the recorded way they "
+                  f"learned it does not hold up: {issue.message}.",
                   records=[issue.record_id], rule="R2, rule K3: knowledge must have an origin.",
                   alternatives=["A scene showing how the character learned this is missing from the data."])
 
@@ -134,16 +157,17 @@ def build_findings(dataset: Dataset) -> list[Finding]:
                 status = knowledge.status(requirement.character, requirement.proposition, event.id)
                 if event.id in k2_issues and not held:
                     b.add(f"A:k2-{event.id}-{requirement.character}", Classification.POTENTIAL_CONTRADICTION,
-                          f"{requirement.character} acts without the required belief",
-                          f"{event.id} needs {requirement.character} to hold a belief about "
-                          f"{requirement.proposition}, but none was acquired earlier.",
+                          f"{b.name(requirement.character)} acts on something they have not yet learned",
+                          f"Event: {b.event(event.id)} Here {b.name(requirement.character)} must believe "
+                          f"{b.claim(requirement.proposition)}, but no earlier event gives them that belief.",
                           records=[event.id], rule="R2, rule K2: no acting on information before learning it.",
                           alternatives=["A scene showing how the character learned this is missing from the data."])
                     continue
                 b.add(f"A:k2-{event.id}-{requirement.character}", Classification.VERIFIED_CONSISTENCY,
-                      f"{requirement.character} acts on a belief acquired earlier",
-                      f"At {event.id}, {requirement.character} relies on a belief about {requirement.proposition} "
-                      f"acquired earlier. Derived status at that moment: {status.value}.",
+                      f"{b.name(requirement.character)} acts on a belief learned earlier",
+                      f"Event: {b.event(event.id)} Here {b.name(requirement.character)} relies on believing "
+                      f"{b.claim(requirement.proposition)}, learned earlier. At that moment the belief is: "
+                      f"{STATUS_IN_WORDS[status]}.",
                       records=[event.id, *(s.id for s in held)],
                       rule="R2, rule K2: no acting on information before learning it.",
                       lean=theorem(f"k2_{event.id}_{requirement.character}"))
@@ -166,13 +190,13 @@ def build_findings(dataset: Dataset) -> list[Finding]:
         for item in items:
             if item.created_at is None:
                 b.add(f"A:origin-{item.id}", Classification.UNRESOLVED,
-                      "Origin of a piece of evidence is not established",
+                      f"Origin not established: {item.description.split(';')[0].rstrip('.')}",
                       f"{item.description} The film does not establish when or by whom it was created.",
                       records=[item.id], rule="R3: evidence should have a known origin to be checked by rule E4.",
                       alternatives=["The film leaves this to the audience's inference."])
             if item.authentic is Authenticity.UNKNOWN:
                 b.add(f"A:authenticity-{item.id}", Classification.UNRESOLVED,
-                      "Authenticity of a piece of evidence is not established",
+                      f"Authenticity not established: {item.description.split(';')[0].rstrip('.')}",
                       f"{item.description} The film does not settle whether it is genuine. "
                       "It is misleading either way, because it supports a false claim."
                       if evidence.misleading_for(item) else f"{item.description} Authenticity is not settled.",
@@ -184,16 +208,19 @@ def build_findings(dataset: Dataset) -> list[Finding]:
             verdict = evidence.verdict(statement)
             if verdict is Verdict.FALSE_UNEXPLAINED:
                 b.add(f"A:sincerity-{statement.id}", Classification.INSUFFICIENT_EVIDENCE,
-                      "False statement: lie or honest mistake cannot be decided",
-                      f"{statement.speaker} asserts {statement.asserts}, which is false at {statement.at_event}, "
-                      "but the speaker's own belief is not recorded.",
+                      f"{b.name(statement.speaker)}: lie or honest mistake cannot be decided",
+                      f"{b.name(statement.speaker)} says {b.claim(statement.asserts)} "
+                      f"(event: {b.event(statement.at_event)}). This is false, but the data does not record what "
+                      f"{b.name(statement.speaker)} believed, so it cannot be decided whether it was a lie or an "
+                      "honest mistake.",
                       records=[statement.id], rule="R3, rules E1 and E2: lie versus honest mistake.",
                       alternatives=["The speaker lied knowingly.", "The speaker was honestly mistaken."])
             elif verdict is Verdict.UNSETTLED:
                 b.add(f"A:unsettled-{statement.id}", Classification.UNRESOLVED,
-                      "Truth of a statement is not settled by the story order",
-                      f"Whether {statement.asserts} holds at {statement.at_event} depends on story order "
-                      "that is not recorded.",
+                      f"{b.name(statement.speaker)}: truth of the statement is not settled",
+                      f"{b.name(statement.speaker)} says {b.claim(statement.asserts)} "
+                      f"(event: {b.event(statement.at_event)}). Whether this is true at that moment depends on "
+                      "story order that is not recorded.",
                       records=[statement.id], rule="R3, rule E1: false statements.")
         findings.extend(b.findings)
 
