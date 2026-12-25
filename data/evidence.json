@@ -36,8 +36,10 @@
     "kind": "recording",
     "description": "ATM CCTV footage showing Vijay in Taligaon on 3 October.",
     "created_at": "d1_ev_25",
-    "discovered_at": null,
-    "discovered_by": [],
+    "discovered_at": "d1_ev_29",
+    "discovered_by": [
+      "meera_deshmukh"
+    ],
     "authentic": "genuine",
     "presented_as_supporting": [
       "d1_p_vijay_atm_oct3",

@@ -102,6 +102,7 @@ that film.
 | 2026-12-24 | @VPCCB | Bulk review: all remaining draft events confirmed as described. Correction: Gaitonde sees Vijay in Sam's **yellow** car. | `d1_ev_01`, `02`, `05`, `06`, `08`, `10`, `12`-`19`, `21`-`24` |
 | 2026-12-24 | @VPCCB | Bulk review: all remaining draft mental states confirmed, including Vijay learning from Nandini and Gaitonde learning from Anu | `d1_kn_01`-`07`, `09`-`11` |
 | 2026-12-24 | @VPCCB | Sam died on the night of 2 October | `d1_ev_03` (description) |
+| 2026-12-24 | @VPCCB | Meera talks to the bus conductor, then asks for the ATM CCTV footage; the animal's origin is not shown; the SIM-on-truck trail is fabricated | `d1_ev_29`, `d1_evd_atm_cctv`, `d1_evd_skeleton`, `d1_evd_sim_truck` |
 
 All 28 events are now reviewed. Most film citations still have
 `"timestamp": null`; adding timestamps remains useful so that others can check
@@ -160,13 +161,15 @@ The engine reaches both verdicts from what she believed at each moment.
 The false claim "the whole family was in Panaji on 2-3 October" is supported by
 **7 items**: 2 pieces of genuine evidence, 4 lies and the witnesses' statements.
 
-Points to review:
+Resolved by the reviewer:
 
-- The ATM CCTV has no recorded discovery event. When does Meera obtain it?
-- Who put the animal in the compost pit, and when? This is not yet recorded
-  (`created_at` is null).
-- Is "a phone with Sam's SIM on a truck" best described as *fabricated*? The
-  phone and SIM are real, but the trail they create is staged.
+- Meera obtains the ATM CCTV after talking to the bus conductor (`d1_ev_29`).
+  Her reconstruction (`d1_ev_26`) now comes after this in story order.
+- Who put the animal in the compost pit, and when, is **unknown**: the film
+  does not establish it (`created_at` stays null).
+- The phone with Sam's SIM on a truck is recorded as *fabricated*: the trail it
+  creates is staged, even though the phone and SIM are real.
+
 ## Characters not yet added
 
 - **Jose**, Vijay's assistant, appears in only one source. He has no event in the data yet.
