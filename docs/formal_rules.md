@@ -82,7 +82,35 @@ checked in Python by
   misleads) and are printed as a report. Only E4 violations are reported as
   issues, because they may be genuine plot holes.
 
-## R4: A stated weekday must match the calendar
+## R4: Checks on the real Drishyam (2015) data
+
+**File:** [`lean/Drishyam/Data/Drishyam1.lean`](../lean/Drishyam/Data/Drishyam1.lean),
+**generated** by [`scripts/generate_lean.py`](../scripts/generate_lean.py) from
+the reviewed data. Do not edit it by hand.
+
+The rules above are general. This file applies them to the actual dataset.
+Python *finds* each justification (a chain of `preceded_by` facts), and Lean
+*re-checks* it. A forged step, such as a story-order fact that is not in the
+data, makes the build fail.
+
+- `story_order_consistent`: some story-time assignment satisfies every recorded
+  fact. With `cycle_means_inconsistent` (R1) this gives
+  `no_event_before_itself`.
+- `all_explained`: rule K3 holds for every recorded belief **in every timeline
+  consistent with the facts**, not just in one chosen timeline. Each "told" link
+  carries an explicit chain showing the teller held the belief earlier.
+- `every_belief_has_origin`: by `origin_exists` (R2), every belief traces back
+  to a first-hand one.
+- `k2_<event>_<character>`: each belief an event requires was acquired strictly
+  before that event (rule K2).
+- **Trust:** `no_event_before_itself` uses no axioms. The others use Lean's
+  standard axioms `propext`, `Classical.choice` and `Quot.sound`, introduced by
+  the `simp` tactic. These add no assumptions of our own.
+- **Keeping it current:** after any change to `data/`, run
+  `python scripts/generate_lean.py`. GitHub's automatic checks run
+  `generate_lean.py --check` and fail if the file is out of date.
+
+## R5: A stated weekday must match the calendar
 
 **File:** [`lean/Drishyam/Calendar.lean`](../lean/Drishyam/Calendar.lean)
 

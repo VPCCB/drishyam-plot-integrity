@@ -72,9 +72,10 @@ Run the analysis (character knowledge and evidence rules):
 
 This prints any rule issues (expected: `0 issue(s)`); what each character knows, falsely believes or only suspects when an event depends on it; whether each statement is true, a lie or an honest mistake; which evidence is misleading; and how much support each false claim has.
 
-Check the Lean proofs:
+Check the Lean proofs. After changing anything in `data/`, first regenerate the Lean file that encodes the data:
 
 ```powershell
+.\.venv\Scripts\python.exe scripts\generate_lean.py
 cd lean
 lake build
 ```
@@ -92,6 +93,9 @@ lake build
 | `false_belief_not_knowledge` | A false belief is never knowledge (rule K1). |
 | `knower_lie_is_false` | A lie told by someone who knows the incompatible truth always asserts something false (rule E2). |
 | `no_knowing_incompatible` | Nobody can know two incompatible propositions. |
+| `Data.Drishyam1.no_event_before_itself` | **On the real data:** the reviewed Drishyam (2015) story order contains no loops. |
+| `Data.Drishyam1.all_explained` | **On the real data:** every "told" belief was told by someone who knew earlier, in every timeline consistent with the data. |
+| `Data.Drishyam1.k2_*` | **On the real data:** every belief an event depends on was acquired before that event. |
 | `drishyam_1_weekday_claim_inconsistent` | **Finding F-001 (formal violation).** In the film, Anju says the day after 2 October was a Sunday (1:24:00), and a TV broadcast is dated 6 December 2014 (2:20:55). But 3 October 2014 was a Friday. A companion theorem shows the claim also fails for 2013. Reviewed by one person; see [research notes](docs/research/drishyam_1.md). |
 
 See [docs/formal_rules.md](docs/formal_rules.md) for each rule's definitions, assumptions and trust level.
@@ -100,7 +104,7 @@ See [docs/formal_rules.md](docs/formal_rules.md) for each rule's definitions, as
 
 - Drishyam (2015) has 30 events, 15 character mental states, 5 pieces of evidence and 7 statements, all reviewed against the film by one reviewer (most without screen timestamps yet); see [docs/research/drishyam_1.md](docs/research/drishyam_1.md). The other films have no data yet.
 - Story time is modelled as natural numbers; only relative order matters.
-- Python and Lean are not yet connected: Lean proves the rule, Python applies it.
+- Python and Lean are connected for story order and character knowledge: Lean re-checks the real data. Evidence verdicts and the weekday finding are not yet generated from the data.
 
 ## Roadmap
 
