@@ -167,6 +167,15 @@ INVALID_CASES = [
      "findings[0].alternative_explanations[0]", "non-empty text"),
     ("finding without sources", lambda d: d["findings"][0].update(sources=[]),
      "findings[0].sources", "at least one"),
+    # Claimed plot holes
+    ("bad claim ID", lambda d: d["claims"][0].update(id="C-1"), "claims[0].id", "invalid claim ID"),
+    ("bad claim verdict", lambda d: d["claims"][0].update(verdict="plot hole"),
+     "claims[0].verdict", "must be one of"),
+    ("bad claim check", lambda d: d["claims"][0].update(check="vibes"), "claims[0].check", "must be one of"),
+    ("claim cites unknown record", lambda d: d["claims"][0].update(related_records=["a_zz"]),
+     "claims[0].related_records", "unknown record"),
+    ("claim cites other film's record", lambda d: d["claims"][0].update(related_records=["b_e1"]),
+     "claims[0].related_records", "belongs to 'film_b'"),
 ]
 
 

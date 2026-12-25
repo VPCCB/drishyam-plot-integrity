@@ -67,6 +67,14 @@ def find_path(facts: list[tuple[str, str]], start: str, goal: str) -> list[str]:
     raise ValueError(f"no story-order chain from {start!r} to {goal!r}")
 
 
+def _has_path(facts: list[tuple[str, str]], start: str, goal: str) -> bool:
+    try:
+        find_path(facts, start, goal)
+    except ValueError:
+        return False
+    return True
+
+
 def before_proof(path: list[str]) -> str:
     """A Lean term of type `Before facts path[0] path[-1]`, one `.fact` per step."""
     steps = [f"(.fact (a := {lean_string(a)}) (b := {lean_string(b)}) (by decide))" for a, b in zip(path, path[1:])]
@@ -160,10 +168,17 @@ def generate(dataset: Dataset) -> str:
     w("")
     for event in sorted((e for e in dataset.events if e.film_id == FILM_ID), key=lambda e: e.id):
         for requirement in event.requires_beliefs:
-            held = [s for s in by_character_prop.get((requirement.character, requirement.proposition), [])]
+            held = [s for s in by_character_prop.get((requirement.character, requirement.proposition), [])
+                    if s.from_event != event.id and _has_path(facts, s.from_event, event.id)]
+            name = f"k2_{event.id}_{requirement.character}"
+            if not held:
+                # A genuine K2 violation: nothing to prove. The consistency report lists it.
+                w(f"-- {name}: NOT PROVABLE. No belief about {requirement.proposition} is acquired before "
+                  f"{event.id}; see the consistency report.")
+                w("")
+                continue
             source = min(held, key=lambda s: len(find_path(facts, s.from_event, event.id)))
             path = find_path(facts, source.from_event, event.id)
-            name = f"k2_{event.id}_{requirement.character}"
             w(f"/-- {event.id} requires {requirement.character} to hold a belief about {requirement.proposition}. -/")
             w(f"theorem {name} : ∃ b ∈ beliefs, b.who = {lean_string(requirement.character)} ∧ "
               f"b.what = {lean_string(requirement.proposition)} ∧ Before facts b.since {lean_string(event.id)} :=")

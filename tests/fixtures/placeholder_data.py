@@ -91,6 +91,12 @@ def valid_raw():
         "findings": [
             finding("F-001", "film_a", events=["a_e1"], characters=["char_x"]),
         ],
+        "claims": [
+            {"id": "C-01", "film_id": "film_a", "title": "Placeholder claim", "claim": "Something seems wrong.",
+             "sources": [{"source_id": "src_web", "timestamp": None}], "check": "knowledge",
+             "verdict": "refuted", "explanation": "Placeholder explanation.", "related_records": ["a_e1"],
+             "related_findings": [], "review_status": "draft"},
+        ],
     }
 
 

@@ -20,6 +20,9 @@ from engine.models.records import (
     BeliefRequirement,
     Character,
     Citation,
+    Claim,
+    ClaimCheck,
+    ClaimVerdict,
     Classification,
     Confidence,
     Dataset,
@@ -42,8 +45,10 @@ ID_PATTERN = re.compile(r"^[a-z0-9]+(_[a-z0-9]+)*$")
 TIMESTAMP_PATTERN = re.compile(r"^\d{1,2}:[0-5]\d:[0-5]\d$")
 COLLECTIONS = (
     "films", "sources", "characters", "events", "propositions", "knowledge", "evidence", "statements", "findings",
+    "claims",
 )
 FINDING_ID_PATTERN = re.compile(r"^F-\d{3}$")
+CLAIM_ID_PATTERN = re.compile(r"^C-\d{2}$")
 
 R = TypeVar("R")
 E = TypeVar("E", bound=Enum)
@@ -96,6 +101,7 @@ def parse_dataset(raw: dict[str, Any]) -> Dataset:
         evidence=tuple(_parse_collection(raw, "evidence", _parse_evidence, problems)),
         statements=tuple(_parse_collection(raw, "statements", _parse_statement, problems)),
         findings=tuple(_parse_collection(raw, "findings", _parse_finding, problems)),
+        claims=tuple(_parse_collection(raw, "claims", _parse_claim, problems)),
     )
 
     # Later checks assume each record is individually well-formed.
@@ -424,6 +430,27 @@ def _parse_finding(f: _Fields) -> Finding:
     return finding
 
 
+def _parse_claim(f: _Fields) -> Claim:
+    claim_id = f.text("id")
+    if claim_id is not None and not CLAIM_ID_PATTERN.match(claim_id):
+        f.fail("id", f"invalid claim ID {claim_id!r}: use C- followed by two digits, e.g. C-01")
+    claim = Claim(
+        id=claim_id,
+        film_id=f.id("film_id"),
+        title=f.text("title"),
+        claim=f.text("claim"),
+        sources=_parse_citations(f),
+        check=f.choice("check", ClaimCheck),
+        verdict=f.choice("verdict", ClaimVerdict),
+        explanation=f.text("explanation"),
+        related_records=f.id_list("related_records"),
+        related_findings=f.text_list("related_findings"),
+        review_status=f.choice("review_status", ReviewStatus),
+    )
+    f.reject_unknown_fields()
+    return claim
+
+
 def _check_references(dataset: Dataset, problems: list[Problem]) -> None:
     first_use: dict[str, str] = {}
     collections = (
@@ -436,6 +463,7 @@ def _check_references(dataset: Dataset, problems: list[Problem]) -> None:
         ("evidence", dataset.evidence),
         ("statements", dataset.statements),
         ("findings", dataset.findings),
+        ("claims", dataset.claims),
     )
     for name, records in collections:
         for i, record in enumerate(records):
@@ -593,6 +621,16 @@ def _check_references(dataset: Dataset, problems: list[Problem]) -> None:
         for character_id in finding.characters:
             check_character(f"{path}.characters", character_id, finding.film_id)
         check_citations(path, finding.film_id, finding.sources)
+
+    film_of_record = {
+        r.id: r.film_id for r in (*dataset.events, *dataset.knowledge, *dataset.evidence, *dataset.statements)
+    }
+    for i, claim in enumerate(dataset.claims):
+        path = f"claims[{i}]"
+        check_film(f"{path}.film_id", claim.film_id)
+        for record_id in claim.related_records:
+            check_same_film(f"{path}.related_records", "record", record_id, film_of_record, claim.film_id)
+        check_citations(path, claim.film_id, claim.sources)
 
 
 def _ordering_facts(dataset: Dataset) -> dict[str, tuple[list[str], list[tuple[str, str]]]]:

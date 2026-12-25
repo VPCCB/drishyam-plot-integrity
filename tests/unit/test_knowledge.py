@@ -39,6 +39,7 @@ def story(*, knowledge=DEFAULT_KNOWLEDGE, e4_after=("e2",), e4_requires=(("char_
     raw["evidence"] = []
     raw["statements"] = []
     raw["findings"] = []
+    raw["claims"] = []
     return KnowledgeAnalysis(parse_dataset(raw))
 
 

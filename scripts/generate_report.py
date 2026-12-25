@@ -59,9 +59,13 @@ def main() -> int:
     missing = sorted(name for name, ok in lean_status.items() if not ok)
     for name in missing:
         print(f"MISSING Lean theorem: {name}")
+    finding_ids = {f.id for f in findings}
+    dangling = [(c.id, f) for c in dataset.claims for f in c.related_findings if f not in finding_ids]
+    for claim_id, finding_id in dangling:
+        print(f"MISSING finding {finding_id} referenced by claim {claim_id}")
     if not lean_current:
         print("OUT OF DATE: generated Lean file. Run: python scripts/generate_lean.py")
-    return 1 if missing or not lean_current else 0
+    return 1 if missing or dangling or not lean_current else 0
 
 
 if __name__ == "__main__":

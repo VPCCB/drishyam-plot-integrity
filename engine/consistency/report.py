@@ -40,6 +40,10 @@ def _number(event_id: str) -> str:
     return event_id.rsplit("_", 1)[-1]
 
 
+def _join_ids(ids) -> str:
+    return ", ".join(f"`{i}`" for i in ids)
+
+
 def render_report(dataset: Dataset, findings: list[Finding], film_id: str, *,
                   lean_status: dict[str, bool], lean_file_current: bool) -> str:
     """`lean_status` maps each Lean theorem name to whether it exists in the Lean sources."""
@@ -100,6 +104,12 @@ def render_report(dataset: Dataset, findings: list[Finding], film_id: str, *,
         w(f"- **Open questions: {len(open_questions)}.** " + " ".join(f"{f.title}." for f in open_questions))
     verified = counts[Classification.VERIFIED_CONSISTENCY]
     w(f"- **Checks passed: {verified}.** See *Verified consistency* below.")
+    claims = [c for c in dataset.claims if c.film_id == film_id]
+    if claims:
+        tally = Counter(c.verdict.value for c in claims)
+        w(f"- **Claimed plot holes checked: {len(claims)}.** "
+          + ", ".join(f"{count} {verdict}" for verdict, count in sorted(tally.items()))
+          + ". See *Claimed plot holes* below.")
     w("")
     w("Lean theorems named below are checked by `lake build`. "
       + ("The Lean file generated from the data is **up to date**."
@@ -158,6 +168,30 @@ def render_report(dataset: Dataset, findings: list[Finding], film_id: str, *,
                 w("")
                 for alternative in finding.alternative_explanations:
                     w(f"- {alternative}")
+
+    if claims:
+        w("")
+        w("## Claimed plot holes")
+        w("")
+        w("Plot holes claimed by critics and viewers, and how this project assesses each one. "
+          "*Outside formal scope* means a logic model of the story cannot settle the question "
+          "(for example real-world police practice or filming continuity); it is not a judgement either way.")
+        w("")
+        w("| ID | Claim | Kind of check | Verdict |")
+        w("|---|---|---|---|")
+        for claim in claims:
+            w(f"| `{claim.id}` | {claim.title} | {claim.check.value} | **{claim.verdict.value}** |")
+        for claim in claims:
+            w("")
+            w(f"#### {claim.id}: {claim.title}")
+            w("")
+            w(f"**Claim:** {claim.claim}")
+            w("")
+            w(f"**Verdict: {claim.verdict.value}.** {claim.explanation}")
+            w("")
+            claimed_by = ", ".join(dict.fromkeys(names.sources.get(c.source_id, c.source_id) for c in claim.sources))
+            w(f"Claimed by: {claimed_by}. Review status: {claim.review_status.value}."
+              + (f" Related findings: {_join_ids(claim.related_findings)}." if claim.related_findings else ""))
 
     w("")
     w("## Derived analysis")

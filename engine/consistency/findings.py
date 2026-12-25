@@ -161,7 +161,10 @@ def build_findings(dataset: Dataset) -> list[Finding]:
                           f"Event: {b.event(event.id)} Here {b.name(requirement.character)} must believe "
                           f"{b.claim(requirement.proposition)}, but no earlier event gives them that belief.",
                           records=[event.id], rule="R2, rule K2: no acting on information before learning it.",
-                          alternatives=["A scene showing how the character learned this is missing from the data."])
+                          alternatives=["The character learned it off-screen (for example from records or a "
+                                        "briefing) and the film does not show it.",
+                                        "A scene showing how the character learned it exists but is missing "
+                                        "from the data."])
                     continue
                 b.add(f"A:k2-{event.id}-{requirement.character}", Classification.VERIFIED_CONSISTENCY,
                       f"{b.name(requirement.character)} acts on a belief learned earlier",

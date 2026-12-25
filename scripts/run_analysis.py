@@ -4,7 +4,9 @@ Usage, from the repository root:
     python scripts/run_analysis.py              # analyses data/
     python scripts/run_analysis.py path/to/dir  # analyses another directory
 
-Exit code 0 means no issues; 1 means the data is invalid or issues were found.
+Exit code 1 means the data is invalid. Rule issues are reported but do not fail
+the run, because they may be genuine plot holes for review. Add --strict to fail
+on issues as well.
 """
 
 import sys
@@ -62,7 +64,7 @@ def main(argv: list[str]) -> int:
             print(f"  {proposition_id}: {len(supports)} supporting item(s)")
             for support in supports:
                 print(f"    - {support.kind} {support.record_id}: {support.detail}")
-    return 1 if issues or evidence_issues else 0
+    return 1 if "--strict" in argv and (issues or evidence_issues) else 0
 
 
 if __name__ == "__main__":

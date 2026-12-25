@@ -201,6 +201,42 @@ class Finding:
     review_status: ReviewStatus
 
 
+class ClaimCheck(str, Enum):
+    """What kind of check a claimed plot hole needs."""
+
+    TIMELINE = "timeline"
+    KNOWLEDGE = "knowledge"
+    EVIDENCE = "evidence"
+    CALENDAR = "calendar"
+    PLAUSIBILITY = "plausibility"  # real-world police, forensic or physical practice
+    MOTIVATION = "motivation"
+    VISUAL_CONTINUITY = "visual continuity"  # filming continuity between shots
+
+
+class ClaimVerdict(str, Enum):
+    SUPPORTED = "supported"  # the engines flag the same problem
+    REFUTED = "refuted"  # the data or the film contradicts the claim
+    UNRESOLVED = "unresolved"
+    OUTSIDE_FORMAL_SCOPE = "outside formal scope"  # a logic model of the story cannot settle it
+
+
+@dataclass(frozen=True)
+class Claim:
+    """A plot hole claimed by critics or viewers, and how the project assesses it."""
+
+    id: str  # "C-01"
+    film_id: str
+    title: str
+    claim: str
+    sources: tuple[Citation, ...]  # where the claim was made
+    check: ClaimCheck
+    verdict: ClaimVerdict
+    explanation: str
+    related_records: tuple[str, ...]  # events, beliefs, evidence or statements
+    related_findings: tuple[str, ...]  # finding IDs, including automatic ones such as "A:..."
+    review_status: ReviewStatus
+
+
 @dataclass(frozen=True)
 class Dataset:
     films: tuple[Film, ...]
@@ -212,3 +248,4 @@ class Dataset:
     evidence: tuple[Evidence, ...]
     statements: tuple[Statement, ...]
     findings: tuple[Finding, ...]  # curated by humans; automatic findings are computed
+    claims: tuple[Claim, ...]

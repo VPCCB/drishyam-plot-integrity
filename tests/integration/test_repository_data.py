@@ -14,8 +14,9 @@ def test_repository_data_is_valid():
     assert {film.id for film in dataset.films} == {"drishyam_1", "drishyam_2", "drishyam_3"}
 
 
-def test_repository_data_has_no_knowledge_issues():
-    assert KnowledgeAnalysis(load_dataset(DATA_DIR)).issues() == []
+def test_repository_knowledge_issues_are_only_claim_c12():
+    issues = KnowledgeAnalysis(load_dataset(DATA_DIR)).issues()
+    assert [(i.rule, i.record_id) for i in issues] == [("K2", "d1_ev_32")]
 
 
 def test_drishyam_1_body_location_beliefs():
@@ -41,6 +42,14 @@ def test_every_lean_theorem_named_by_a_finding_exists():
     assert names and names <= lean_declarations()
 
 
-def test_drishyam_1_has_no_potential_contradictions():
+def test_drishyam_1_potential_contradictions():
+    """Only claimed plot hole C-12 (Meera knows Vijay's schooling without being told) is flagged."""
     findings = build_findings(load_dataset(DATA_DIR))
-    assert not [f.id for f in findings if f.classification is Classification.POTENTIAL_CONTRADICTION]
+    flagged = [f.id for f in findings if f.classification is Classification.POTENTIAL_CONTRADICTION]
+    assert flagged == ["A:k2-d1_ev_32-meera_deshmukh"]
+
+
+def test_every_claim_points_to_existing_findings():
+    data = load_dataset(DATA_DIR)
+    finding_ids = {f.id for f in build_findings(data)}
+    assert all(f in finding_ids for claim in data.claims for f in claim.related_findings)

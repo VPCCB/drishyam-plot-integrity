@@ -22,6 +22,7 @@ def dataset(**overrides):
                                 supports=["p_trip"])]
     raw["statements"] = [statement("s_y", "film_a", "char_y", ["char_z"], "e3", "p_trip")]
     raw["findings"] = []
+    raw["claims"] = []
     raw.update(overrides)
     return parse_dataset(raw)
 
