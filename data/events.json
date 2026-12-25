@@ -72,7 +72,7 @@
   {
     "id": "d1_ev_03",
     "film_id": "drishyam_1",
-    "description": "Sam comes to the Salgaonkar home at night. Using the video on his phone as leverage, and threatening to upload it online, he demands sexual favours from Nandini.",
+    "description": "Sam comes to the Salgaonkar home on the night of 2 October. Using the video on his phone as leverage, and threatening to upload it online, he demands sexual favours from Nandini.",
     "characters": [
       "sam_deshmukh",
       "nandini_salgaonkar",
@@ -430,7 +430,8 @@
     "film_id": "drishyam_1",
     "description": "Vijay leads witnesses from the Panaji trip to associate the family's visit with 2-3 October.",
     "characters": [
-      "vijay_salgaonkar"
+      "vijay_salgaonkar",
+      "panaji_witnesses"
     ],
     "preceded_by": [
       "d1_ev_11"
@@ -608,7 +609,8 @@
     "film_id": "drishyam_1",
     "description": "Meera questions witnesses from Panaji, whose statements support the family's account.",
     "characters": [
-      "meera_deshmukh"
+      "meera_deshmukh",
+      "panaji_witnesses"
     ],
     "preceded_by": [
       "d1_ev_12",

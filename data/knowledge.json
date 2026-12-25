@@ -249,5 +249,89 @@
     ],
     "confidence": "high",
     "review_status": "reviewed"
+  },
+  {
+    "id": "d1_kn_12",
+    "film_id": "drishyam_1",
+    "character": "nandini_salgaonkar",
+    "proposition": "d1_p_women_home_oct2",
+    "attitude": "believes",
+    "how": "participated",
+    "told_by": null,
+    "from_event": "d1_ev_04",
+    "conceals_from": [
+      "meera_deshmukh"
+    ],
+    "sources": [
+      {
+        "source_id": "src_film_drishyam_1",
+        "timestamp": null
+      }
+    ],
+    "confidence": "medium",
+    "review_status": "draft"
+  },
+  {
+    "id": "d1_kn_13",
+    "film_id": "drishyam_1",
+    "character": "anju_salgaonkar",
+    "proposition": "d1_p_women_home_oct2",
+    "attitude": "believes",
+    "how": "participated",
+    "told_by": null,
+    "from_event": "d1_ev_04",
+    "conceals_from": [
+      "meera_deshmukh"
+    ],
+    "sources": [
+      {
+        "source_id": "src_film_drishyam_1",
+        "timestamp": null
+      }
+    ],
+    "confidence": "medium",
+    "review_status": "draft"
+  },
+  {
+    "id": "d1_kn_14",
+    "film_id": "drishyam_1",
+    "character": "anu_salgaonkar",
+    "proposition": "d1_p_women_home_oct2",
+    "attitude": "believes",
+    "how": "witnessed",
+    "told_by": null,
+    "from_event": "d1_ev_05",
+    "conceals_from": [
+      "meera_deshmukh"
+    ],
+    "sources": [
+      {
+        "source_id": "src_film_drishyam_1",
+        "timestamp": null
+      }
+    ],
+    "confidence": "medium",
+    "review_status": "draft"
+  },
+  {
+    "id": "d1_kn_15",
+    "film_id": "drishyam_1",
+    "character": "vijay_salgaonkar",
+    "proposition": "d1_p_women_home_oct2",
+    "attitude": "believes",
+    "how": "told",
+    "told_by": "nandini_salgaonkar",
+    "from_event": "d1_ev_06",
+    "conceals_from": [
+      "meera_deshmukh"
+    ],
+    "sources": [
+      {
+        "source_id": "src_film_drishyam_1",
+        "timestamp": null
+      }
+    ],
+    "confidence": "medium",
+    "review_status": "draft"
   }
 ]

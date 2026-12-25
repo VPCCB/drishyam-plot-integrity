@@ -1,0 +1,148 @@
+[
+  {
+    "id": "d1_st_alibi_vijay",
+    "film_id": "drishyam_1",
+    "speaker": "vijay_salgaonkar",
+    "audience": [
+      "meera_deshmukh"
+    ],
+    "at_event": "d1_ev_16",
+    "asserts": "d1_p_family_in_panaji",
+    "sources": [
+      {
+        "source_id": "src_film_drishyam_1",
+        "timestamp": null
+      },
+      {
+        "source_id": "src_wiki_en_d1",
+        "timestamp": null
+      }
+    ],
+    "confidence": "medium",
+    "review_status": "draft"
+  },
+  {
+    "id": "d1_st_alibi_nandini",
+    "film_id": "drishyam_1",
+    "speaker": "nandini_salgaonkar",
+    "audience": [
+      "meera_deshmukh"
+    ],
+    "at_event": "d1_ev_16",
+    "asserts": "d1_p_family_in_panaji",
+    "sources": [
+      {
+        "source_id": "src_film_drishyam_1",
+        "timestamp": null
+      },
+      {
+        "source_id": "src_wiki_en_d1",
+        "timestamp": null
+      }
+    ],
+    "confidence": "medium",
+    "review_status": "draft"
+  },
+  {
+    "id": "d1_st_alibi_anju",
+    "film_id": "drishyam_1",
+    "speaker": "anju_salgaonkar",
+    "audience": [
+      "meera_deshmukh"
+    ],
+    "at_event": "d1_ev_16",
+    "asserts": "d1_p_family_in_panaji",
+    "sources": [
+      {
+        "source_id": "src_film_drishyam_1",
+        "timestamp": null
+      },
+      {
+        "source_id": "src_wiki_en_d1",
+        "timestamp": null
+      }
+    ],
+    "confidence": "medium",
+    "review_status": "draft"
+  },
+  {
+    "id": "d1_st_alibi_anu",
+    "film_id": "drishyam_1",
+    "speaker": "anu_salgaonkar",
+    "audience": [
+      "meera_deshmukh"
+    ],
+    "at_event": "d1_ev_16",
+    "asserts": "d1_p_family_in_panaji",
+    "sources": [
+      {
+        "source_id": "src_film_drishyam_1",
+        "timestamp": null
+      },
+      {
+        "source_id": "src_wiki_en_d1",
+        "timestamp": null
+      }
+    ],
+    "confidence": "medium",
+    "review_status": "draft"
+  },
+  {
+    "id": "d1_st_witnesses",
+    "film_id": "drishyam_1",
+    "speaker": "panaji_witnesses",
+    "audience": [
+      "meera_deshmukh"
+    ],
+    "at_event": "d1_ev_17",
+    "asserts": "d1_p_family_in_panaji",
+    "sources": [
+      {
+        "source_id": "src_film_drishyam_1",
+        "timestamp": null
+      },
+      {
+        "source_id": "src_wiki_en_d1",
+        "timestamp": null
+      }
+    ],
+    "confidence": "medium",
+    "review_status": "draft"
+  },
+  {
+    "id": "d1_st_anju_sunday",
+    "film_id": "drishyam_1",
+    "speaker": "anju_salgaonkar",
+    "audience": [
+      "principal"
+    ],
+    "at_event": "d1_ev_27",
+    "asserts": "d1_p_oct3_sunday",
+    "sources": [
+      {
+        "source_id": "src_film_drishyam_1",
+        "timestamp": "1:24:00"
+      }
+    ],
+    "confidence": "high",
+    "review_status": "draft"
+  },
+  {
+    "id": "d1_st_anu_reveal",
+    "film_id": "drishyam_1",
+    "speaker": "anu_salgaonkar",
+    "audience": [
+      "laxmikant_gaitonde"
+    ],
+    "at_event": "d1_ev_19",
+    "asserts": "d1_p_body_in_pit",
+    "sources": [
+      {
+        "source_id": "src_film_drishyam_1",
+        "timestamp": null
+      }
+    ],
+    "confidence": "medium",
+    "review_status": "draft"
+  }
+]

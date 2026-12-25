@@ -5,7 +5,8 @@
     "statement": "Sam is dead.",
     "truth": "true",
     "true_from": "d1_ev_04",
-    "true_until": null
+    "true_until": null,
+    "incompatible_with": []
   },
   {
     "id": "d1_p_body_in_pit",
@@ -13,7 +14,8 @@
     "statement": "Sam's body is in the compost pit at the Salgaonkar home.",
     "truth": "true",
     "true_from": "d1_ev_05",
-    "true_until": "d1_ev_13"
+    "true_until": "d1_ev_13",
+    "incompatible_with": []
   },
   {
     "id": "d1_p_body_under_station",
@@ -21,7 +23,8 @@
     "statement": "Sam's body is buried at the police station construction site.",
     "truth": "true",
     "true_from": "d1_ev_13",
-    "true_until": null
+    "true_until": null,
+    "incompatible_with": []
   },
   {
     "id": "d1_p_family_involved",
@@ -29,7 +32,8 @@
     "statement": "The Salgaonkar family is involved in Sam's disappearance.",
     "truth": "true",
     "true_from": "d1_ev_04",
-    "true_until": null
+    "true_until": null,
+    "incompatible_with": []
   },
   {
     "id": "d1_p_alibi_constructed",
@@ -37,6 +41,56 @@
     "statement": "Vijay deliberately constructed the family's 2-3 October alibi.",
     "truth": "true",
     "true_from": "d1_ev_10",
-    "true_until": null
+    "true_until": null,
+    "incompatible_with": []
+  },
+  {
+    "id": "d1_p_family_in_panaji",
+    "film_id": "drishyam_1",
+    "statement": "The whole Salgaonkar family was in Panaji on 2-3 October.",
+    "truth": "false",
+    "true_from": null,
+    "true_until": null,
+    "incompatible_with": []
+  },
+  {
+    "id": "d1_p_women_home_oct2",
+    "film_id": "drishyam_1",
+    "statement": "Nandini, Anju and Anu were at the Salgaonkar home on the night of 2 October.",
+    "truth": "true",
+    "true_from": null,
+    "true_until": null,
+    "incompatible_with": [
+      "d1_p_family_in_panaji"
+    ]
+  },
+  {
+    "id": "d1_p_vijay_atm_oct3",
+    "film_id": "drishyam_1",
+    "statement": "Vijay was at an ATM in Taligaon on 3 October.",
+    "truth": "true",
+    "true_from": null,
+    "true_until": null,
+    "incompatible_with": []
+  },
+  {
+    "id": "d1_p_oct3_sunday",
+    "film_id": "drishyam_1",
+    "statement": "3 October was a Sunday.",
+    "truth": "false",
+    "true_from": null,
+    "true_until": null,
+    "incompatible_with": []
+  },
+  {
+    "id": "d1_p_sam_left_alive",
+    "film_id": "drishyam_1",
+    "statement": "Sam left the area alive.",
+    "truth": "false",
+    "true_from": null,
+    "true_until": null,
+    "incompatible_with": [
+      "d1_p_sam_dead"
+    ]
   }
 ]
