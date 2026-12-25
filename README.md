@@ -29,6 +29,7 @@ weekdays must match the calendar. See [docs/formal_rules.md](docs/formal_rules.m
 data/              The knowledge base (JSON); see docs/data_model.md
 docs/              Design documentation
 engine/models/     Python: typed records and dataset validation
+engine/consistency/ Python: findings and the consistency report (Module E)
 engine/evidence/   Python: evidence and testimony rules (E1-E4)
 engine/knowledge/  Python: character knowledge rules (K1-K3)
 engine/timeline/   Python: story-time "happens before" reasoning
@@ -71,6 +72,14 @@ Run the analysis (character knowledge and evidence rules):
 ```
 
 This prints any rule issues (expected: `0 issue(s)`); what each character knows, falsely believes or only suspects when an event depends on it; whether each statement is true, a lie or an honest mistake; which evidence is misleading; and how much support each false claim has.
+
+Generate the consistency report:
+
+```powershell
+.\.venv\Scripts\python.exe scripts\generate_report.py
+```
+
+This writes `reports/drishyam_1_consistency.md`. It lists every finding with its classification, formal rule, Lean theorems, events, characters, sources, confidence, alternative explanations and review status, followed by the derived analysis. It fails if a finding names a Lean theorem that does not exist, or if the Lean file generated from the data is out of date.
 
 Check the Lean proofs. After changing anything in `data/`, first regenerate the Lean file that encodes the data:
 

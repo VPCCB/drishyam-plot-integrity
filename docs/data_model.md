@@ -1,9 +1,9 @@
 # Data model
 
-The knowledge base is stored as eight JSON files in [`data/`](../data):
+The knowledge base is stored as nine JSON files in [`data/`](../data):
 `films.json`, `sources.json`, `characters.json`, `events.json`,
-`propositions.json`, `knowledge.json`, `evidence.json` and `statements.json`.
-Each file holds a JSON list of records.
+`propositions.json`, `knowledge.json`, `evidence.json`, `statements.json` and
+`findings.json`. Each file holds a JSON list of records.
 
 Run the checker from the repository root:
 
@@ -176,6 +176,25 @@ The engine gives each statement a verdict, judged at the start of its event:
 `true`, `lie`, `honest mistake`, `false; speaker's belief not recorded`, or
 `truth not settled by the recorded story order`. See rule E2 in
 [formal_rules.md](formal_rules.md).
+
+## Finding (`findings.json`)
+
+**Curated** findings, written and reviewed by a human. Automatic findings are
+computed by the consistency engine and are not stored. See
+`scripts/generate_report.py`.
+
+| Field | Type | Meaning |
+|---|---|---|
+| `id` | `F-` + three digits | For example `F-001` |
+| `film_id` | film ID | |
+| `classification` | `verified consistency` / `formal violation` / `potential contradiction` / `unresolved` / `insufficient evidence` | The classes from the project specification |
+| `title`, `description` | text | What was found, stated neutrally |
+| `events`, `characters` | lists of IDs | What the finding involves (same film) |
+| `sources` | list of citations | At least one; screen timestamps strongly preferred |
+| `formal_rule` | text | The rule that holds or fails, for example `R5: ...` |
+| `lean_theorems` | list of text | Fully qualified Lean names; the report generator fails if any does not exist |
+| `confidence`, `review_status` | | As for events |
+| `alternative_explanations` | list of text | Other ways to read the finding. A finding is never a "plot hole" by itself. |
 
 ## Story time vs screen time
 

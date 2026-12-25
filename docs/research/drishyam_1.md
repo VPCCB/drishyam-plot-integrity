@@ -28,6 +28,9 @@ Sources that copy another source do not count as independent. For example,
 
 ## Finding F-001: the weekday of 3 October
 
+This finding is recorded in [`data/findings.json`](../../data/findings.json)
+and appears in the consistency report (`scripts/generate_report.py`).
+
 - **Classification:** FORMAL VIOLATION, under the assumptions below.
 - **Review status:** both preconditions were checked against the film by one
   reviewer, with screen timestamps. A second independent review is recommended
