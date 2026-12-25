@@ -1,0 +1,27 @@
+[
+  {
+    "id": "F-001",
+    "film_id": "drishyam_1",
+    "classification": "formal violation",
+    "title": "The weekday of 3 October does not match the 2014 calendar",
+    "description": "Anju tells the principal that the day after 2 October (the Gandhi Jayanti holiday) was a Sunday. A TV news broadcast in the film is dated 6 December 2014, placing the story in 2014. But 3 October 2014 was a Friday. The claim also fails for 2013, when 3 October was a Thursday.",
+    "events": ["d1_ev_27", "d1_ev_28"],
+    "characters": ["anju_salgaonkar", "principal"],
+    "sources": [
+      {"source_id": "src_film_drishyam_1", "timestamp": "1:24:00"},
+      {"source_id": "src_film_drishyam_1", "timestamp": "2:20:55"}
+    ],
+    "formal_rule": "R5: a stated weekday must match the calendar weekday of the stated date in the story year.",
+    "lean_theorems": [
+      "Drishyam.drishyam_1_weekday_claim_inconsistent",
+      "Drishyam.drishyam_1_weekday_claim_inconsistent_2013_or_2014"
+    ],
+    "confidence": "high",
+    "alternative_explanations": [
+      "Anju states the weekday while giving the family's coached alibi, so in-world she could be mistaken or lying. This seems unlikely to be intended: the weekday is easy to check and nobody in the film challenges it.",
+      "The film's world may simply not follow the real calendar, as a deliberate or accidental artistic choice. This explains the mismatch but does not remove it.",
+      "The Hindi remake may have kept date details from the 2013 Malayalam original. The Malayalam continuity is out of scope; this is a possible cause, not evidence."
+    ],
+    "review_status": "reviewed"
+  }
+]
