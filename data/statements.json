@@ -18,8 +18,8 @@
         "timestamp": null
       }
     ],
-    "confidence": "medium",
-    "review_status": "draft"
+    "confidence": "high",
+    "review_status": "reviewed"
   },
   {
     "id": "d1_st_alibi_nandini",
@@ -40,8 +40,8 @@
         "timestamp": null
       }
     ],
-    "confidence": "medium",
-    "review_status": "draft"
+    "confidence": "high",
+    "review_status": "reviewed"
   },
   {
     "id": "d1_st_alibi_anju",
@@ -62,8 +62,8 @@
         "timestamp": null
       }
     ],
-    "confidence": "medium",
-    "review_status": "draft"
+    "confidence": "high",
+    "review_status": "reviewed"
   },
   {
     "id": "d1_st_alibi_anu",
@@ -84,8 +84,8 @@
         "timestamp": null
       }
     ],
-    "confidence": "medium",
-    "review_status": "draft"
+    "confidence": "high",
+    "review_status": "reviewed"
   },
   {
     "id": "d1_st_witnesses",
@@ -106,8 +106,8 @@
         "timestamp": null
       }
     ],
-    "confidence": "medium",
-    "review_status": "draft"
+    "confidence": "high",
+    "review_status": "reviewed"
   },
   {
     "id": "d1_st_anju_sunday",
@@ -125,7 +125,7 @@
       }
     ],
     "confidence": "high",
-    "review_status": "draft"
+    "review_status": "reviewed"
   },
   {
     "id": "d1_st_anu_reveal",
@@ -142,7 +142,7 @@
         "timestamp": null
       }
     ],
-    "confidence": "medium",
-    "review_status": "draft"
+    "confidence": "high",
+    "review_status": "reviewed"
   }
 ]

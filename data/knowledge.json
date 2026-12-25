@@ -268,8 +268,8 @@
         "timestamp": null
       }
     ],
-    "confidence": "medium",
-    "review_status": "draft"
+    "confidence": "high",
+    "review_status": "reviewed"
   },
   {
     "id": "d1_kn_13",
@@ -289,8 +289,8 @@
         "timestamp": null
       }
     ],
-    "confidence": "medium",
-    "review_status": "draft"
+    "confidence": "high",
+    "review_status": "reviewed"
   },
   {
     "id": "d1_kn_14",
@@ -310,8 +310,8 @@
         "timestamp": null
       }
     ],
-    "confidence": "medium",
-    "review_status": "draft"
+    "confidence": "high",
+    "review_status": "reviewed"
   },
   {
     "id": "d1_kn_15",
@@ -331,7 +331,7 @@
         "timestamp": null
       }
     ],
-    "confidence": "medium",
-    "review_status": "draft"
+    "confidence": "high",
+    "review_status": "reviewed"
   }
 ]

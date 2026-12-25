@@ -95,7 +95,7 @@ See [docs/formal_rules.md](docs/formal_rules.md) for each rule's definitions, as
 
 ## Limitations
 
-- Drishyam (2015) has 28 events and 11 character mental states, all reviewed against the film by one reviewer (most without screen timestamps yet). Evidence, statements and 4 further mental states are drafts; see [docs/research/drishyam_1.md](docs/research/drishyam_1.md). The other films have no data yet.
+- Drishyam (2015) has 30 events, 15 character mental states, 5 pieces of evidence and 7 statements, all reviewed against the film by one reviewer (most without screen timestamps yet); see [docs/research/drishyam_1.md](docs/research/drishyam_1.md). The other films have no data yet.
 - Story time is modelled as natural numbers; only relative order matters.
 - Python and Lean are not yet connected: Lean proves the rule, Python applies it.
 

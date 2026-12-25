@@ -1,7 +1,7 @@
 # Research notes: Drishyam (2015)
 
 These notes support the records in [`data/`](../../data). They began as online
-research. All events and mental states have since been confirmed by a human who
+research. All events, mental states, evidence and statements have since been confirmed by a human who
 has watched the film (see the review log).
 
 ## How confidence was assigned
@@ -103,6 +103,7 @@ that film.
 | 2026-12-24 | @VPCCB | Bulk review: all remaining draft mental states confirmed, including Vijay learning from Nandini and Gaitonde learning from Anu | `d1_kn_01`-`07`, `09`-`11` |
 | 2026-12-24 | @VPCCB | Sam died on the night of 2 October | `d1_ev_03` (description) |
 | 2026-12-24 | @VPCCB | Meera talks to the bus conductor, then asks for the ATM CCTV footage; the animal's origin is not shown; the SIM-on-truck trail is fabricated | `d1_ev_29`, `d1_evd_atm_cctv`, `d1_evd_skeleton`, `d1_evd_sim_truck` |
+| 2026-12-24 | @VPCCB | Bulk review of beliefs, evidence and statements. Corrections: the bills were shown to Meera, but whether they are genuine is not settled; Sam's car was found by local children swimming and pulled out of the lake by the police. | `d1_kn_12`-`15`, all 5 evidence items, all 7 statements, `d1_ev_30` |
 
 All 28 events are now reviewed. Most film citations still have
 `"timestamp": null`; adding timestamps remains useful so that others can check
@@ -134,11 +135,12 @@ Other choices to review:
 - Vijay conceals the new burial place from everyone: Nandini, Anju, Anu, Meera
   and Mahesh (`d1_kn_08`, reviewed). His family does not know where the body is.
 - Meera's suspicions (`d1_kn_09`, `d1_kn_10`) are recorded as `inferred`.
-## Evidence and statements (draft)
+## Evidence and statements
 
 [`data/evidence.json`](../../data/evidence.json) and
-[`data/statements.json`](../../data/statements.json) are drafts built from the
-reviewed events. What the engine derives (`scripts/run_analysis.py`):
+[`data/statements.json`](../../data/statements.json) are built from the
+reviewed events, and all of them have been reviewed. What the engine derives
+(`scripts/run_analysis.py`):
 
 | Statement | Verdict | Why |
 |---|---|---|
@@ -152,14 +154,15 @@ The engine reaches both verdicts from what she believed at each moment.
 
 | Evidence | Genuine? | Misleading? |
 |---|---|---|
-| Bus tickets, cinema ticket and restaurant bill dated 2-3 October | genuine | Yes: supports the false family alibi |
+| Bus tickets, cinema ticket and restaurant bill dated 2-3 October | unknown: the film does not settle it | Yes: supports the false family alibi either way |
 | ATM CCTV of Vijay in Taligaon on 3 October | genuine | True about Vijay; misleading about the whole family |
 | Phone with Sam's SIM on a truck | fabricated (a staged trail) | Yes: suggests Sam left alive |
-| Sam's yellow car in the lake | genuine | Never presented; concealed |
+| Sam's yellow car in the lake | genuine | Not presented as supporting anything. Found by local children swimming; the police pull it out (`d1_ev_30`). |
 | Animal skeleton in the compost pit | genuine | Not presented as supporting anything |
 
 The false claim "the whole family was in Panaji on 2-3 October" is supported by
-**7 items**: 2 pieces of genuine evidence, 4 lies and the witnesses' statements.
+**7 items**: the bills (authenticity unknown), the genuine ATM footage, 4 lies
+and the witnesses' statements.
 
 Resolved by the reviewer:
 

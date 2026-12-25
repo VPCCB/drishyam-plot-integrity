@@ -1042,5 +1042,26 @@
     ],
     "confidence": "high",
     "review_status": "reviewed"
+  },
+  {
+    "id": "d1_ev_30",
+    "film_id": "drishyam_1",
+    "description": "Local children swimming in the lake find Sam's yellow car, and the police pull it out.",
+    "characters": [
+      "local_children"
+    ],
+    "preceded_by": [
+      "d1_ev_07"
+    ],
+    "location": null,
+    "requires_beliefs": [],
+    "sources": [
+      {
+        "source_id": "src_film_drishyam_1",
+        "timestamp": null
+      }
+    ],
+    "confidence": "high",
+    "review_status": "reviewed"
   }
 ]

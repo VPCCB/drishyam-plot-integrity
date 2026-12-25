@@ -3,13 +3,13 @@
     "id": "d1_evd_bills",
     "film_id": "drishyam_1",
     "kind": "documentary",
-    "description": "Bus tickets, a cinema ticket and a restaurant bill dated 2-3 October.",
+    "description": "Bus tickets, a cinema ticket and a restaurant bill dated 2-3 October, shown to Meera.",
     "created_at": "d1_ev_10",
     "discovered_at": "d1_ev_16",
     "discovered_by": [
       "meera_deshmukh"
     ],
-    "authentic": "genuine",
+    "authentic": "unknown",
     "presented_as_supporting": [
       "d1_p_family_in_panaji"
     ],
@@ -27,8 +27,8 @@
         "timestamp": null
       }
     ],
-    "confidence": "medium",
-    "review_status": "draft"
+    "confidence": "high",
+    "review_status": "reviewed"
   },
   {
     "id": "d1_evd_atm_cctv",
@@ -55,8 +55,8 @@
         "timestamp": null
       }
     ],
-    "confidence": "medium",
-    "review_status": "draft"
+    "confidence": "high",
+    "review_status": "reviewed"
   },
   {
     "id": "d1_evd_sim_truck",
@@ -76,17 +76,19 @@
         "timestamp": null
       }
     ],
-    "confidence": "medium",
-    "review_status": "draft"
+    "confidence": "high",
+    "review_status": "reviewed"
   },
   {
     "id": "d1_evd_car",
     "film_id": "drishyam_1",
     "kind": "physical",
-    "description": "Sam's yellow car, sunk in a lake.",
+    "description": "Sam's yellow car, sunk in a lake; later found by local children and pulled out by the police.",
     "created_at": "d1_ev_07",
-    "discovered_at": null,
-    "discovered_by": [],
+    "discovered_at": "d1_ev_30",
+    "discovered_by": [
+      "local_children"
+    ],
     "authentic": "genuine",
     "presented_as_supporting": [],
     "sources": [
@@ -95,8 +97,8 @@
         "timestamp": null
       }
     ],
-    "confidence": "medium",
-    "review_status": "draft"
+    "confidence": "high",
+    "review_status": "reviewed"
   },
   {
     "id": "d1_evd_skeleton",
@@ -117,7 +119,7 @@
         "timestamp": null
       }
     ],
-    "confidence": "medium",
-    "review_status": "draft"
+    "confidence": "high",
+    "review_status": "reviewed"
   }
 ]
