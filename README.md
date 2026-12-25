@@ -6,8 +6,10 @@ An open-source research project asking:
 > of complex fictional narratives, and how can AI help construct the formal
 > representation?**
 
-The case study is the **Hindi** *Drishyam* film series (2015, 2022, 2026). The Malayalam
-originals are deliberately out of scope.
+The case study is the **Hindi** *Drishyam* (2015). The Malayalam originals are
+deliberately out of scope. The Hindi sequels, *Drishyam 2* (2022) and *Drishyam:
+The Conclusion* (2026), are **deferred**: they remain in the film registry as
+placeholders but have no data, and may be added later.
 
 > ⚠️ **Status: Phase 2 (first film).** All Drishyam (2015) events are reviewed
 > against the film. The project has one finding (F-001, below), checked against the film by a
@@ -17,8 +19,9 @@ originals are deliberately out of scope.
 
 Python handles data, validation and orchestration. [Lean 4](https://lean-lang.org/)
 is a proof assistant: a computer program checks every logical step of a proof. We use it
-to *prove* the rules the Python engine relies on. Today that means one rule: a timeline
-whose facts imply an event happens before itself cannot be consistent.
+to *prove* the rules the Python engine relies on: story order cannot loop, knowledge
+must have an origin, lies told by people who know the truth are false, and stated
+weekdays must match the calendar. See [docs/formal_rules.md](docs/formal_rules.md).
 
 ## Repository layout
 
@@ -101,12 +104,12 @@ See [docs/formal_rules.md](docs/formal_rules.md) for each rule's definitions, as
 
 ## Roadmap
 
-1. **Foundation** (in progress): environments, timeline ordering, first theorems.
-2. **First film**: Drishyam (2015): character registry and manually reviewed scenes.
+1. **Foundation** (done): environments, timeline ordering, first theorems.
+2. **First film** (done): Drishyam (2015) events, characters, knowledge, evidence and statements, all reviewed.
 3. **AI extraction**: structured LLM extraction with human review.
-4. **Formal verification**: knowledge, evidence and causal rules, plus Lean generated from approved data.
-5. **Series expansion**: Drishyam 2 and Drishyam: The Conclusion.
-6. **Application**: an interactive explorer.
+4. **Formal verification** (in progress): knowledge, evidence and causal rules, plus Lean generated from approved data.
+5. **Series expansion** (deferred): Drishyam 2 and Drishyam: The Conclusion.
+6. **Application**: an interactive explorer for Drishyam (2015).
 
 ## License
 
