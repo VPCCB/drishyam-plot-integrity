@@ -98,6 +98,7 @@ that film.
 | 2026-12-24 | @VPCCB | Newspapers shown in the film all carry the year 2014 | Weekday candidate above |
 | 2026-12-24 | @VPCCB | 1:24:00-1:27:00: the principal says 2 October was a Gandhi Jayanti holiday; Anju says the next day was a Sunday, which is why the family made the plan | `d1_ev_27` |
 | 2026-12-24 | @VPCCB | Screenshot at 2:20:55: a TV news broadcast dated 6 December 2014 reports Inspector Gaitonde's suspension. The video's logo reads "Star Studio18". | `d1_ev_28` |
+| 2026-12-24 | @VPCCB | The body was moved before the family was taken into custody; Vijay's family does not know the new burial place | `d1_ev_18` (story order), `d1_kn_08` |
 
 Screen timestamps were not provided, so these citations have `"timestamp": null`.
 
@@ -112,19 +113,18 @@ What the engine currently derives (`scripts/run_analysis.py`):
 | Event | Character | Belief | Derived status |
 |---|---|---|---|
 | `d1_ev_13` Vijay moves the body | Vijay | the body is in the compost pit | **knows** |
-| `d1_ev_19` Anu reveals the burial place | Anu | the body is in the compost pit | **belief of unsettled truth** |
+| `d1_ev_19` Anu reveals the burial place | Anu | the body is in the compost pit | **false belief** |
 | `d1_ev_20` police dig up the pit | Gaitonde | the body is in the compost pit | **false belief** |
 
-Anu's status is "unsettled" because the data does not yet record whether Vijay
-moved the body (`d1_ev_13`) **before** the family was taken into custody
-(`d1_ev_18`). If the film establishes this, adding that order would make
-Anu's belief a *false belief* as well.
+Vijay moved the body (`d1_ev_13`) before the family was taken into custody
+(`d1_ev_18`), as confirmed by the reviewer. So when Anu reveals the burial
+place, she is acting on a belief that has silently become false. She tells the
+truth as she knows it, and it is still wrong.
 
 Other choices to review:
 
-- Vijay conceals the new burial place from Meera and Mahesh (`d1_kn_08`). One
-  source (German Wikipedia) says he also keeps it from his own family. That is
-  not yet recorded.
+- Vijay conceals the new burial place from everyone: Nandini, Anju, Anu, Meera
+  and Mahesh (`d1_kn_08`, reviewed). His family does not know where the body is.
 - Meera's suspicions (`d1_kn_09`, `d1_kn_10`) are recorded as `inferred`.
 ## Characters not yet added
 

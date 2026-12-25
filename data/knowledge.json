@@ -142,10 +142,17 @@
     "told_by": null,
     "from_event": "d1_ev_13",
     "conceals_from": [
+      "nandini_salgaonkar",
+      "anju_salgaonkar",
+      "anu_salgaonkar",
       "meera_deshmukh",
       "mahesh_deshmukh"
     ],
     "sources": [
+      {
+        "source_id": "src_film_drishyam_1",
+        "timestamp": null
+      },
       {
         "source_id": "src_wiki_de_d1",
         "timestamp": null
@@ -155,8 +162,8 @@
         "timestamp": null
       }
     ],
-    "confidence": "medium",
-    "review_status": "draft"
+    "confidence": "high",
+    "review_status": "reviewed"
   },
   {
     "id": "d1_kn_09",
