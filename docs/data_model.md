@@ -1,9 +1,9 @@
 # Data model
 
-The knowledge base is stored as nine JSON files in [`data/`](../data):
+The knowledge base is stored as ten JSON files in [`data/`](../data):
 `films.json`, `sources.json`, `characters.json`, `events.json`,
-`propositions.json`, `knowledge.json`, `evidence.json`, `statements.json` and
-`findings.json`. Each file holds a JSON list of records.
+`propositions.json`, `knowledge.json`, `evidence.json`, `statements.json`,
+`findings.json` and `claims.json`. Each file holds a JSON list of records.
 
 Run the checker from the repository root:
 
@@ -195,6 +195,23 @@ computed by the consistency engine and are not stored. See
 | `lean_theorems` | list of text | Fully qualified Lean names; the report generator fails if any does not exist |
 | `confidence`, `review_status` | | As for events |
 | `alternative_explanations` | list of text | Other ways to read the finding. A finding is never a "plot hole" by itself. |
+
+## Claimed plot hole (`claims.json`)
+
+Plot holes claimed by critics or viewers, and how the project assesses them.
+
+| Field | Type | Meaning |
+|---|---|---|
+| `id` | `C-` + two digits | For example `C-12` |
+| `film_id` | film ID | |
+| `title`, `claim` | text | The claim, paraphrased neutrally |
+| `sources` | list of citations | Where the claim was made (usually web sources) |
+| `check` | `timeline` / `knowledge` / `evidence` / `calendar` / `plausibility` / `motivation` / `visual continuity` | What kind of check the claim needs |
+| `verdict` | `supported` / `refuted` / `unresolved` / `outside formal scope` | `supported`: the engines flag the same problem. `outside formal scope`: a logic model of the story cannot settle it (real-world practice, motivation, filming continuity). |
+| `explanation` | text | Why the verdict was reached |
+| `related_records` | list of IDs | Events, beliefs, evidence or statements involved (same film) |
+| `related_findings` | list of finding IDs | Including automatic ones such as `A:k2-d1_ev_32-meera_deshmukh`; the report generator fails if any does not exist |
+| `review_status` | | As for events |
 
 ## Story time vs screen time
 

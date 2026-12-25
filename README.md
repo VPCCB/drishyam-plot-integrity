@@ -71,7 +71,7 @@ Run the analysis (character knowledge and evidence rules):
 .\.venv\Scripts\python.exe scripts\run_analysis.py
 ```
 
-This prints any rule issues (expected: `0 issue(s)`); what each character knows, falsely believes or only suspects when an event depends on it; whether each statement is true, a lie or an honest mistake; which evidence is misleading; and how much support each false claim has.
+This prints any rule issues; what each character knows, falsely believes or only suspects when an event depends on it; whether each statement is true, a lie or an honest mistake; which evidence is misleading; and how much support each false claim has. Rule issues are reported but do not make the command fail, because they may be genuine plot holes to review. Add `--strict` to make it fail on issues.
 
 Generate the consistency report:
 
@@ -79,7 +79,7 @@ Generate the consistency report:
 .\.venv\Scripts\python.exe scripts\generate_report.py
 ```
 
-This writes `reports/drishyam_1_consistency.md`. It lists every finding with its classification, formal rule, Lean theorems, events, characters, sources, confidence, alternative explanations and review status, followed by the derived analysis. It fails if a finding names a Lean theorem that does not exist, or if the Lean file generated from the data is out of date.
+This writes `reports/drishyam_1_consistency.md`. It opens with a plain-English summary, then lists every finding with its classification, formal rule, Lean theorems, events, characters, sources, confidence, alternative explanations and review status. It also assesses **plot holes claimed by critics and viewers** (`data/claims.json`) as supported, refuted, unresolved or outside formal scope, followed by the derived analysis. It fails if a finding names a Lean theorem that does not exist, a claim points to a finding that does not exist, or the Lean file generated from the data is out of date.
 
 Check the Lean proofs. After changing anything in `data/`, first regenerate the Lean file that encodes the data:
 

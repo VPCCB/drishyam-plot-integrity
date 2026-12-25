@@ -107,6 +107,7 @@ that film.
 | 2026-12-24 | @VPCCB | Sam died on the night of 2 October | `d1_ev_03` (description) |
 | 2026-12-24 | @VPCCB | Meera talks to the bus conductor, then asks for the ATM CCTV footage; the animal's origin is not shown; the SIM-on-truck trail is fabricated | `d1_ev_29`, `d1_evd_atm_cctv`, `d1_evd_skeleton`, `d1_evd_sim_truck` |
 | 2026-12-24 | @VPCCB | Bulk review of beliefs, evidence and statements. Corrections: the bills were shown to Meera, but whether they are genuine is not settled; Sam's car was found by local children swimming and pulled out of the lake by the police. | `d1_kn_12`-`15`, all 5 evidence items, all 7 statements, `d1_ev_30` |
+| 2026-12-24 | @VPCCB | Claimed plot holes: no scene shows Meera learning Vijay's schooling; Meera first suspects the family because their statements are too consistent under questioning; Meera and Mahesh realise Sam is missing the next day; nobody tells Gaitonde that Vijay has no car | `d1_ev_31`, `d1_ev_32` (draft: the premise that Meera mentions his schooling comes from India TV), `d1_kn_09` (moved to `d1_ev_16`), `d1_ev_14` (description), `C-04`, `C-08`, `C-09`, `C-12` |
 
 All 28 events are now reviewed. Most film citations still have
 `"timestamp": null`; adding timestamps remains useful so that others can check
