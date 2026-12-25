@@ -1,7 +1,8 @@
 """Write the plot consistency report for Drishyam (2015).
 
 Usage, from the repository root:
-    python scripts/generate_report.py
+    python scripts/generate_report.py          # (re)writes the report
+    python scripts/generate_report.py --check  # fails if the committed report is out of date (used in CI)
 
 Writes reports/drishyam_1_consistency.md. Exit code 1 means the data is invalid,
 a finding names a Lean theorem that does not exist, or the generated Lean file
@@ -37,7 +38,8 @@ def lean_declarations() -> set[str]:
     return names
 
 
-def main() -> int:
+def main(argv: list[str]) -> int:
+    check_only = "--check" in argv
     try:
         dataset = load_dataset(REPO_ROOT / "data")
     except DatasetError as exc:
@@ -49,12 +51,17 @@ def main() -> int:
     lean_status = {name: name in declared for name in names}
     lean_current = GENERATED_LEAN_FILE.read_text(encoding="utf-8") == generate(dataset)
 
-    REPORT.parent.mkdir(parents=True, exist_ok=True)
-    REPORT.write_text(
-        render_report(dataset, findings, FILM_ID, lean_status=lean_status, lean_file_current=lean_current),
-        encoding="utf-8", newline="\n",
-    )
-    print(f"Wrote {REPORT.relative_to(REPO_ROOT)} ({len(findings)} findings)")
+    content = render_report(dataset, findings, FILM_ID, lean_status=lean_status, lean_file_current=lean_current)
+    if check_only:
+        current = REPORT.read_text(encoding="utf-8") if REPORT.exists() else ""
+        if current != content:
+            print(f"OUT OF DATE: {REPORT.relative_to(REPO_ROOT)}. Run: python scripts/generate_report.py")
+            return 1
+        print(f"OK: {REPORT.relative_to(REPO_ROOT)} is up to date")
+    else:
+        REPORT.parent.mkdir(parents=True, exist_ok=True)
+        REPORT.write_text(content, encoding="utf-8", newline="\n")
+        print(f"Wrote {REPORT.relative_to(REPO_ROOT)} ({len(findings)} findings)")
 
     missing = sorted(name for name, ok in lean_status.items() if not ok)
     for name in missing:
@@ -69,4 +76,4 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(main(sys.argv))

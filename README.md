@@ -14,6 +14,9 @@ placeholders but have no data, and may be added later.
 > ⚠️ **Status: Phase 2 (first film).** All Drishyam (2015) events are reviewed
 > against the film. The project has one finding (F-001, below), checked against the film by a
 > single reviewer.
+>
+> 📄 **Read the [consistency report](reports/drishyam_1_consistency.md)**: one formal violation, one
+> supported claimed plot hole, three refuted ones, and what each character knows, believes or lies about.
 
 ## Why Lean?
 
@@ -79,7 +82,7 @@ Generate the consistency report:
 .\.venv\Scripts\python.exe scripts\generate_report.py
 ```
 
-This writes `reports/drishyam_1_consistency.md`. It opens with a plain-English summary, then lists every finding with its classification, formal rule, Lean theorems, events, characters, sources, confidence, alternative explanations and review status. It also assesses **plot holes claimed by critics and viewers** (`data/claims.json`) as supported, refuted, unresolved or outside formal scope, followed by the derived analysis. It fails if a finding names a Lean theorem that does not exist, a claim points to a finding that does not exist, or the Lean file generated from the data is out of date.
+This writes `reports/drishyam_1_consistency.md`, which is published in the repository. After changing anything in `data/`, regenerate it; GitHub's automatic checks run `generate_report.py --check` and fail if the committed report is out of date. The report opens with a plain-English summary, then lists every finding with its classification, formal rule, Lean theorems, events, characters, sources, confidence, alternative explanations and review status. It also assesses **plot holes claimed by critics and viewers** (`data/claims.json`) as supported, refuted, unresolved or outside formal scope, followed by the derived analysis. It fails if a finding names a Lean theorem that does not exist, a claim points to a finding that does not exist, or the Lean file generated from the data is out of date.
 
 Check the Lean proofs. After changing anything in `data/`, first regenerate the Lean file that encodes the data:
 

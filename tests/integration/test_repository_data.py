@@ -4,6 +4,7 @@ from engine.consistency import build_findings
 from engine.evidence import EvidenceAnalysis, Verdict
 from engine.knowledge import KnowledgeAnalysis, Status
 from engine.models import Classification, load_dataset
+from scripts import generate_report
 from scripts.generate_report import lean_declarations
 
 DATA_DIR = Path(__file__).resolve().parents[2] / "data"
@@ -53,3 +54,8 @@ def test_every_claim_points_to_existing_findings():
     data = load_dataset(DATA_DIR)
     finding_ids = {f.id for f in build_findings(data)}
     assert all(f in finding_ids for claim in data.claims for f in claim.related_findings)
+
+
+def test_published_report_is_up_to_date():
+    """The committed report must match the data (regenerate with scripts/generate_report.py)."""
+    assert generate_report.main(["generate_report.py", "--check"]) == 0

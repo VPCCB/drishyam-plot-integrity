@@ -19,3 +19,4 @@ Thumbs.db
 # Generated analysis reports
 reports/*
 !reports/.gitkeep
+!reports/drishyam_1_consistency.md
