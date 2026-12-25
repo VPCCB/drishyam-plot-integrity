@@ -25,7 +25,8 @@ def main(argv: list[str]) -> int:
     print(
         f"OK: {directory} ({len(dataset.films)} films, {len(dataset.sources)} sources, "
         f"{len(dataset.characters)} characters, {len(dataset.events)} events, "
-        f"{len(dataset.propositions)} propositions, {len(dataset.knowledge)} mental states)"
+        f"{len(dataset.propositions)} propositions, {len(dataset.knowledge)} mental states, "
+        f"{len(dataset.evidence)} evidence, {len(dataset.statements)} statements)"
     )
     return 0
 

@@ -127,6 +127,34 @@ INVALID_CASES = [
     ("concealed from unknown character", _set_state(conceals_from=["char_z"]),
      "knowledge[0].conceals_from", "unknown character"),
     ("belief without sources", _set_state(sources=[]), "knowledge[0].sources", "at least one"),
+    # Incompatible propositions
+    ("incompatible with itself", _set_prop(incompatible_with=["a_p1"]),
+     "propositions[0].incompatible_with", "incompatible with itself"),
+    ("incompatible with unknown", _set_prop(incompatible_with=["a_p9"]),
+     "propositions[0].incompatible_with", "unknown proposition"),
+    # Evidence
+    ("bad evidence kind", lambda d: d["evidence"][0].update(kind="rumour"), "evidence[0].kind", "must be one of"),
+    ("bad authenticity", lambda d: d["evidence"][0].update(authentic="yes"), "evidence[0].authentic", "must be one of"),
+    ("discoverer without discovery", lambda d: d["evidence"][0].update(discovered_at=None),
+     "evidence[0].discovered_by", "must be empty"),
+    ("evidence created in another film", lambda d: d["evidence"][0].update(created_at="b_e1"),
+     "evidence[0].created_at", "belongs to 'film_b'"),
+    ("evidence supports unknown proposition", lambda d: d["evidence"][0].update(presented_as_supporting=["a_p9"]),
+     "evidence[0].presented_as_supporting", "unknown proposition"),
+    ("unknown discoverer", lambda d: d["evidence"][0].update(discovered_by=["char_z"]),
+     "evidence[0].discovered_by", "unknown character"),
+    # Statements
+    ("speaker absent from event", lambda d: d["statements"][0].update(
+        at_event="a_e1", speaker="char_y", audience=["char_x"]),
+     "statements[0].speaker", "must be listed in event 'a_e1'"),
+    ("audience absent from event", lambda d: d["statements"][0].update(at_event="a_e1"),
+     "statements[0].audience", "must be listed in event 'a_e1'"),
+    ("speaker talks to themselves", lambda d: d["statements"][0].update(audience=["char_x"]),
+     "statements[0].audience", "cannot also be the audience"),
+    ("statement with no audience", lambda d: d["statements"][0].update(audience=[]),
+     "statements[0].audience", "at least one"),
+    ("statement asserts unknown proposition", lambda d: d["statements"][0].update(asserts="a_p9"),
+     "statements[0].asserts", "unknown proposition"),
 ]
 
 

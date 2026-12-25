@@ -13,8 +13,9 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT))  # lets this script import `engine` when run directly
 
+from engine.evidence import EvidenceAnalysis  # noqa: E402
 from engine.knowledge import KnowledgeAnalysis  # noqa: E402
-from engine.models import DatasetError, load_dataset  # noqa: E402
+from engine.models import DatasetError, Truth, load_dataset  # noqa: E402
 
 
 def main(argv: list[str]) -> int:
@@ -38,7 +39,30 @@ def main(argv: list[str]) -> int:
         for requirement in event.requires_beliefs:
             status = analysis.status(requirement.character, requirement.proposition, event.id)
             print(f"  {event.id}: {requirement.character} -> {requirement.proposition}: {status.value}")
-    return 1 if issues else 0
+
+    evidence = EvidenceAnalysis(dataset, analysis)
+    evidence_issues = evidence.issues()
+    print(f"\nEvidence rule E4: {len(evidence_issues)} issue(s)")
+    for issue in evidence_issues:
+        print(f"  {issue}")
+
+    print("\nStatements (rules E1, E2):")
+    for statement in dataset.statements:
+        print(f"  {statement.id}: {statement.speaker} asserts {statement.asserts}: {evidence.verdict(statement).value}")
+
+    print("\nMisleading evidence (rule E3):")
+    for item in dataset.evidence:
+        for proposition_id in evidence.misleading_for(item):
+            print(f"  {item.id} ({item.authentic.value}) supports false {proposition_id}")
+
+    print("\nSupport for false propositions (alibi strength):")
+    truth = {p.id: p.truth for p in dataset.propositions}
+    for proposition_id, supports in sorted(evidence.support_report().items()):
+        if truth[proposition_id] is Truth.FALSE:
+            print(f"  {proposition_id}: {len(supports)} supporting item(s)")
+            for support in supports:
+                print(f"    - {support.kind} {support.record_id}: {support.detail}")
+    return 1 if issues or evidence_issues else 0
 
 
 if __name__ == "__main__":

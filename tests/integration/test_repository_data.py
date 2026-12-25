@@ -1,5 +1,6 @@
 from pathlib import Path
 
+from engine.evidence import EvidenceAnalysis, Verdict
 from engine.knowledge import KnowledgeAnalysis, Status
 from engine.models import load_dataset
 
@@ -21,3 +22,13 @@ def test_drishyam_1_body_location_beliefs():
     assert analysis.status("vijay_salgaonkar", "d1_p_body_in_pit", "d1_ev_13") is Status.KNOWS
     assert analysis.status("anu_salgaonkar", "d1_p_body_in_pit", "d1_ev_19") is Status.FALSE_BELIEF
     assert analysis.status("laxmikant_gaitonde", "d1_p_body_in_pit", "d1_ev_20") is Status.FALSE_BELIEF
+
+
+def test_drishyam_1_statement_verdicts():
+    """The family lies about Panaji; Anu's later reveal is an honest mistake."""
+    analysis = EvidenceAnalysis(load_dataset(DATA_DIR))
+    verdicts = {s.id: analysis.verdict(s) for s in analysis.dataset.statements}
+    for member in ("vijay", "nandini", "anju", "anu"):
+        assert verdicts[f"d1_st_alibi_{member}"] is Verdict.LIE
+    assert verdicts["d1_st_anu_reveal"] is Verdict.HONEST_MISTAKE
+    assert analysis.issues() == []

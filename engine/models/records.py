@@ -90,6 +90,7 @@ class Proposition:
     truth: Truth
     true_from: str | None  # event ID; None = from the start of the story
     true_until: str | None  # event ID at which it stops being true; None = never stops
+    incompatible_with: tuple[str, ...]  # propositions that cannot be true together with this one
 
 
 class Attitude(str, Enum):
@@ -128,6 +129,51 @@ class MentalState:
     review_status: ReviewStatus
 
 
+class EvidenceKind(str, Enum):
+    PHYSICAL = "physical"  # an object, e.g. a car or remains
+    DOCUMENTARY = "documentary"  # tickets, bills, registers
+    RECORDING = "recording"  # CCTV, phone records
+
+
+class Authenticity(str, Enum):
+    """Whether the evidence is what it appears to be, separate from what it is used to prove."""
+
+    GENUINE = "genuine"
+    FABRICATED = "fabricated"
+    UNKNOWN = "unknown"
+
+
+@dataclass(frozen=True)
+class Evidence:
+    id: str
+    film_id: str
+    kind: EvidenceKind
+    description: str
+    created_at: str | None  # event at which it came into existence; None = unknown
+    discovered_at: str | None  # event at which investigators found it; None = never / unknown
+    discovered_by: tuple[str, ...]  # must be empty when discovered_at is None
+    authentic: Authenticity
+    presented_as_supporting: tuple[str, ...]  # propositions it is used to support
+    sources: tuple[Citation, ...]
+    confidence: Confidence
+    review_status: ReviewStatus
+
+
+@dataclass(frozen=True)
+class Statement:
+    """A character asserting a proposition to others at an event (testimony, claims)."""
+
+    id: str
+    film_id: str
+    speaker: str
+    audience: tuple[str, ...]
+    at_event: str
+    asserts: str  # proposition ID
+    sources: tuple[Citation, ...]
+    confidence: Confidence
+    review_status: ReviewStatus
+
+
 @dataclass(frozen=True)
 class Dataset:
     films: tuple[Film, ...]
@@ -136,3 +182,5 @@ class Dataset:
     events: tuple[Event, ...]
     propositions: tuple[Proposition, ...]
     knowledge: tuple[MentalState, ...]
+    evidence: tuple[Evidence, ...]
+    statements: tuple[Statement, ...]

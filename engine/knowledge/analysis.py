@@ -53,8 +53,12 @@ class KnowledgeAnalysis:
         for state in dataset.knowledge:
             self._states[(state.character, state.proposition)].append(state)
 
-    def _before(self, a: str, b: str) -> bool:
+    def happens_before(self, a: str, b: str) -> bool:
+        """True if the recorded story order places event `a` strictly before event `b`."""
         return self._timelines[self._events[a].film_id].happens_before(a, b)
+
+    def _before(self, a: str, b: str) -> bool:
+        return self.happens_before(a, b)
 
     def _at_or_before(self, a: str, b: str) -> bool:
         return a == b or self._before(a, b)

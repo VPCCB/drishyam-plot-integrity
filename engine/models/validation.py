@@ -16,25 +16,29 @@ from typing import Any, TypeVar
 from engine.models.records import (
     Acquisition,
     Attitude,
+    Authenticity,
     BeliefRequirement,
     Character,
     Citation,
     Confidence,
     Dataset,
     Event,
+    Evidence,
+    EvidenceKind,
     Film,
     MentalState,
     Proposition,
     ReviewStatus,
     Source,
     SourceKind,
+    Statement,
     Truth,
 )
 from engine.timeline import ImpossibleOrderingError, Timeline
 
 ID_PATTERN = re.compile(r"^[a-z0-9]+(_[a-z0-9]+)*$")
 TIMESTAMP_PATTERN = re.compile(r"^\d{1,2}:[0-5]\d:[0-5]\d$")
-COLLECTIONS = ("films", "sources", "characters", "events", "propositions", "knowledge")
+COLLECTIONS = ("films", "sources", "characters", "events", "propositions", "knowledge", "evidence", "statements")
 
 R = TypeVar("R")
 E = TypeVar("E", bound=Enum)
@@ -84,6 +88,8 @@ def parse_dataset(raw: dict[str, Any]) -> Dataset:
         events=tuple(_parse_collection(raw, "events", _parse_event, problems)),
         propositions=tuple(_parse_collection(raw, "propositions", _parse_proposition, problems)),
         knowledge=tuple(_parse_collection(raw, "knowledge", _parse_mental_state, problems)),
+        evidence=tuple(_parse_collection(raw, "evidence", _parse_evidence, problems)),
+        statements=tuple(_parse_collection(raw, "statements", _parse_statement, problems)),
     )
 
     # Later checks assume each record is individually well-formed.
@@ -301,6 +307,7 @@ def _parse_proposition(f: _Fields) -> Proposition:
         truth=truth,
         true_from=f.id("true_from", nullable=True),
         true_until=f.id("true_until", nullable=True),
+        incompatible_with=f.id_list("incompatible_with"),
     )
     if truth is not None and truth is not Truth.TRUE:
         for key in ("true_from", "true_until"):
@@ -335,6 +342,48 @@ def _parse_mental_state(f: _Fields) -> MentalState:
     return state
 
 
+def _parse_citations(f: _Fields) -> tuple[Citation, ...] | None:
+    citations = f.object_list("sources", non_empty=True)
+    return None if citations is None else tuple(_parse_citation(c) for c in citations)
+
+
+def _parse_evidence(f: _Fields) -> Evidence:
+    evidence = Evidence(
+        id=f.id("id"),
+        film_id=f.id("film_id"),
+        kind=f.choice("kind", EvidenceKind),
+        description=f.text("description"),
+        created_at=f.id("created_at", nullable=True),
+        discovered_at=f.id("discovered_at", nullable=True),
+        discovered_by=f.id_list("discovered_by"),
+        authentic=f.choice("authentic", Authenticity),
+        presented_as_supporting=f.id_list("presented_as_supporting"),
+        sources=_parse_citations(f),
+        confidence=f.choice("confidence", Confidence),
+        review_status=f.choice("review_status", ReviewStatus),
+    )
+    if f.is_null("discovered_at") and evidence.discovered_by:
+        f.fail("discovered_by", "must be empty when discovered_at is null")
+    f.reject_unknown_fields()
+    return evidence
+
+
+def _parse_statement(f: _Fields) -> Statement:
+    statement = Statement(
+        id=f.id("id"),
+        film_id=f.id("film_id"),
+        speaker=f.id("speaker"),
+        audience=f.id_list("audience", non_empty=True),
+        at_event=f.id("at_event"),
+        asserts=f.id("asserts"),
+        sources=_parse_citations(f),
+        confidence=f.choice("confidence", Confidence),
+        review_status=f.choice("review_status", ReviewStatus),
+    )
+    f.reject_unknown_fields()
+    return statement
+
+
 def _check_references(dataset: Dataset, problems: list[Problem]) -> None:
     first_use: dict[str, str] = {}
     collections = (
@@ -344,6 +393,8 @@ def _check_references(dataset: Dataset, problems: list[Problem]) -> None:
         ("events", dataset.events),
         ("propositions", dataset.propositions),
         ("knowledge", dataset.knowledge),
+        ("evidence", dataset.evidence),
+        ("statements", dataset.statements),
     )
     for name, records in collections:
         for i, record in enumerate(records):
@@ -437,6 +488,13 @@ def _check_references(dataset: Dataset, problems: list[Problem]) -> None:
             event_id = getattr(proposition, key)
             if event_id is not None:
                 check_same_film(f"{path}.{key}", "event", event_id, film_of_event, proposition.film_id)
+        for other_id in proposition.incompatible_with:
+            if other_id == proposition.id:
+                problems.append(Problem(f"{path}.incompatible_with", "a proposition cannot be incompatible with itself"))
+            else:
+                check_same_film(
+                    f"{path}.incompatible_with", "proposition", other_id, film_of_proposition, proposition.film_id
+                )
 
     for i, state in enumerate(dataset.knowledge):
         path = f"knowledge[{i}]"
@@ -452,6 +510,39 @@ def _check_references(dataset: Dataset, problems: list[Problem]) -> None:
         for character_id in state.conceals_from:
             check_character(f"{path}.conceals_from", character_id, state.film_id)
         check_citations(path, state.film_id, state.sources)
+
+    for i, item in enumerate(dataset.evidence):
+        path = f"evidence[{i}]"
+        check_film(f"{path}.film_id", item.film_id)
+        for key in ("created_at", "discovered_at"):
+            event_id = getattr(item, key)
+            if event_id is not None:
+                check_same_film(f"{path}.{key}", "event", event_id, film_of_event, item.film_id)
+        for character_id in item.discovered_by:
+            check_character(f"{path}.discovered_by", character_id, item.film_id)
+        for proposition_id in item.presented_as_supporting:
+            check_same_film(
+                f"{path}.presented_as_supporting", "proposition", proposition_id, film_of_proposition, item.film_id
+            )
+        check_citations(path, item.film_id, item.sources)
+
+    characters_of_event = {e.id: set(e.characters) for e in dataset.events}
+    for i, statement in enumerate(dataset.statements):
+        path = f"statements[{i}]"
+        check_film(f"{path}.film_id", statement.film_id)
+        check_same_film(f"{path}.at_event", "event", statement.at_event, film_of_event, statement.film_id)
+        check_same_film(f"{path}.asserts", "proposition", statement.asserts, film_of_proposition, statement.film_id)
+        for key, character_ids in (("speaker", (statement.speaker,)), ("audience", statement.audience)):
+            for character_id in character_ids:
+                check_character(f"{path}.{key}", character_id, statement.film_id)
+                if (statement.at_event in characters_of_event
+                        and character_id not in characters_of_event[statement.at_event]):
+                    problems.append(Problem(
+                        f"{path}.{key}", f"{character_id!r} must be listed in event {statement.at_event!r}"
+                    ))
+        if statement.speaker in statement.audience:
+            problems.append(Problem(f"{path}.audience", "the speaker cannot also be the audience"))
+        check_citations(path, statement.film_id, statement.sources)
 
 
 def _ordering_facts(dataset: Dataset) -> dict[str, tuple[list[str], list[tuple[str, str]]]]:

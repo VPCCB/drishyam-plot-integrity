@@ -19,9 +19,25 @@ def event(event_id, film_id, *, characters=("char_x",), preceded_by=(), location
     }
 
 
-def proposition(prop_id, film_id, *, truth="true", true_from=None, true_until=None):
+def proposition(prop_id, film_id, *, truth="true", true_from=None, true_until=None, incompatible_with=()):
     return {"id": prop_id, "film_id": film_id, "statement": f"Placeholder proposition {prop_id}",
-            "truth": truth, "true_from": true_from, "true_until": true_until}
+            "truth": truth, "true_from": true_from, "true_until": true_until,
+            "incompatible_with": list(incompatible_with)}
+
+
+def evidence(evidence_id, film_id, *, created_at=None, discovered_at=None, discovered_by=(),
+             authentic="genuine", supports=()):
+    return {"id": evidence_id, "film_id": film_id, "kind": "documentary",
+            "description": f"Placeholder evidence {evidence_id}", "created_at": created_at,
+            "discovered_at": discovered_at, "discovered_by": list(discovered_by), "authentic": authentic,
+            "presented_as_supporting": list(supports), "sources": [{"source_id": "src_web", "timestamp": None}],
+            "confidence": "medium", "review_status": "draft"}
+
+
+def statement(statement_id, film_id, speaker, audience, at_event, asserts):
+    return {"id": statement_id, "film_id": film_id, "speaker": speaker, "audience": list(audience),
+            "at_event": at_event, "asserts": asserts, "sources": [{"source_id": "src_web", "timestamp": None}],
+            "confidence": "medium", "review_status": "draft"}
 
 
 def mental_state(state_id, film_id, character, prop_id, from_event, *,
@@ -64,5 +80,12 @@ def valid_raw():
         ],
         "knowledge": [
             mental_state("a_k1", "film_a", "char_x", "a_p1", "a_e1", conceals_from=["char_y"]),
+        ],
+        "evidence": [
+            evidence("a_ev1", "film_a", created_at="a_e1", discovered_at="a_e2", discovered_by=["char_y"],
+                     supports=["a_p1"]),
+        ],
+        "statements": [
+            statement("a_s1", "film_a", "char_x", ["char_y"], "a_e2", "a_p1"),
         ],
     }
