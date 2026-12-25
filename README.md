@@ -9,8 +9,8 @@ An open-source research project asking:
 The case study is the **Hindi** *Drishyam* film series (2015, 2022, 2026). The Malayalam
 originals are deliberately out of scope.
 
-> ⚠️ **Status: Phase 2 (first film).** The data for Drishyam (2015) is partly
-> reviewed. The project has one finding (F-001, below), checked against the film by a
+> ⚠️ **Status: Phase 2 (first film).** All Drishyam (2015) events are reviewed
+> against the film. The project has one finding (F-001, below), checked against the film by a
 > single reviewer.
 
 ## Why Lean?
@@ -92,7 +92,7 @@ See [docs/formal_rules.md](docs/formal_rules.md) for each rule's definitions, as
 
 ## Limitations
 
-- Drishyam (2015) has 28 events, of which 10 have been reviewed against the film, plus draft propositions and mental states for the knowledge engine. The rest are drafts from online research; see [docs/research/drishyam_1.md](docs/research/drishyam_1.md). The other films have no data yet.
+- Drishyam (2015) has 28 events, all reviewed against the film by one reviewer (most without screen timestamps yet), plus draft propositions and mental states for the knowledge engine; see [docs/research/drishyam_1.md](docs/research/drishyam_1.md). The other films have no data yet.
 - Story time is modelled as natural numbers; only relative order matters.
 - Python and Lean are not yet connected: Lean proves the rule, Python applies it.
 

@@ -99,6 +99,11 @@ that film.
 | 2026-12-24 | @VPCCB | 1:24:00-1:27:00: the principal says 2 October was a Gandhi Jayanti holiday; Anju says the next day was a Sunday, which is why the family made the plan | `d1_ev_27` |
 | 2026-12-24 | @VPCCB | Screenshot at 2:20:55: a TV news broadcast dated 6 December 2014 reports Inspector Gaitonde's suspension. The video's logo reads "Star Studio18". | `d1_ev_28` |
 | 2026-12-24 | @VPCCB | The body was moved before the family was taken into custody; Vijay's family does not know the new burial place | `d1_ev_18` (story order), `d1_kn_08` |
+| 2026-12-24 | @VPCCB | Bulk review: all remaining draft events confirmed as described. Correction: Gaitonde sees Vijay in Sam's **yellow** car. | `d1_ev_01`, `02`, `05`, `06`, `08`, `10`, `12`-`19`, `21`-`24` |
+
+All 28 events are now reviewed. Most film citations still have
+`"timestamp": null`; adding timestamps remains useful so that others can check
+each event quickly.
 
 Screen timestamps were not provided, so these citations have `"timestamp": null`.
 

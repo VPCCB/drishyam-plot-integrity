@@ -12,6 +12,10 @@
     "requires_beliefs": [],
     "sources": [
       {
+        "source_id": "src_film_drishyam_1",
+        "timestamp": null
+      },
+      {
         "source_id": "src_wiki_en_d1",
         "timestamp": null
       },
@@ -28,8 +32,8 @@
         "timestamp": null
       }
     ],
-    "confidence": "medium",
-    "review_status": "draft"
+    "confidence": "high",
+    "review_status": "reviewed"
   },
   {
     "id": "d1_ev_02",
@@ -46,6 +50,10 @@
     "requires_beliefs": [],
     "sources": [
       {
+        "source_id": "src_film_drishyam_1",
+        "timestamp": null
+      },
+      {
         "source_id": "src_wiki_en_d1",
         "timestamp": null
       },
@@ -58,8 +66,8 @@
         "timestamp": null
       }
     ],
-    "confidence": "medium",
-    "review_status": "draft"
+    "confidence": "high",
+    "review_status": "reviewed"
   },
   {
     "id": "d1_ev_03",
@@ -163,6 +171,10 @@
     "requires_beliefs": [],
     "sources": [
       {
+        "source_id": "src_film_drishyam_1",
+        "timestamp": null
+      },
+      {
         "source_id": "src_wiki_en_d1",
         "timestamp": null
       },
@@ -179,8 +191,8 @@
         "timestamp": null
       }
     ],
-    "confidence": "medium",
-    "review_status": "draft"
+    "confidence": "high",
+    "review_status": "reviewed"
   },
   {
     "id": "d1_ev_06",
@@ -197,6 +209,10 @@
     "requires_beliefs": [],
     "sources": [
       {
+        "source_id": "src_film_drishyam_1",
+        "timestamp": null
+      },
+      {
         "source_id": "src_wiki_en_d1",
         "timestamp": null
       },
@@ -213,8 +229,8 @@
         "timestamp": null
       }
     ],
-    "confidence": "medium",
-    "review_status": "draft"
+    "confidence": "high",
+    "review_status": "reviewed"
   },
   {
     "id": "d1_ev_07",
@@ -256,7 +272,7 @@
   {
     "id": "d1_ev_08",
     "film_id": "drishyam_1",
-    "description": "Sub-inspector Gaitonde sees Vijay with Sam's car.",
+    "description": "Sub-inspector Gaitonde sees Vijay in Sam's yellow car.",
     "characters": [
       "laxmikant_gaitonde",
       "vijay_salgaonkar"
@@ -267,6 +283,10 @@
     "location": null,
     "requires_beliefs": [],
     "sources": [
+      {
+        "source_id": "src_film_drishyam_1",
+        "timestamp": null
+      },
       {
         "source_id": "src_wiki_en_d1",
         "timestamp": null
@@ -280,8 +300,8 @@
         "timestamp": null
       }
     ],
-    "confidence": "medium",
-    "review_status": "draft"
+    "confidence": "high",
+    "review_status": "reviewed"
   },
   {
     "id": "d1_ev_09",
@@ -338,6 +358,10 @@
     "requires_beliefs": [],
     "sources": [
       {
+        "source_id": "src_film_drishyam_1",
+        "timestamp": null
+      },
+      {
         "source_id": "src_wiki_en_d1",
         "timestamp": null
       },
@@ -358,8 +382,8 @@
         "timestamp": null
       }
     ],
-    "confidence": "medium",
-    "review_status": "draft"
+    "confidence": "high",
+    "review_status": "reviewed"
   },
   {
     "id": "d1_ev_11",
@@ -415,6 +439,10 @@
     "requires_beliefs": [],
     "sources": [
       {
+        "source_id": "src_film_drishyam_1",
+        "timestamp": null
+      },
+      {
         "source_id": "src_toi_d1_plot",
         "timestamp": null
       },
@@ -431,8 +459,8 @@
         "timestamp": null
       }
     ],
-    "confidence": "medium",
-    "review_status": "draft"
+    "confidence": "high",
+    "review_status": "reviewed"
   },
   {
     "id": "d1_ev_13",
@@ -454,6 +482,10 @@
     ],
     "sources": [
       {
+        "source_id": "src_film_drishyam_1",
+        "timestamp": null
+      },
+      {
         "source_id": "src_toi_d1_plot",
         "timestamp": null
       },
@@ -470,8 +502,8 @@
         "timestamp": null
       }
     ],
-    "confidence": "medium",
-    "review_status": "draft"
+    "confidence": "high",
+    "review_status": "reviewed"
   },
   {
     "id": "d1_ev_14",
@@ -487,6 +519,10 @@
     "requires_beliefs": [],
     "sources": [
       {
+        "source_id": "src_film_drishyam_1",
+        "timestamp": null
+      },
+      {
         "source_id": "src_wiki_en_d1",
         "timestamp": null
       },
@@ -499,8 +535,8 @@
         "timestamp": null
       }
     ],
-    "confidence": "medium",
-    "review_status": "draft"
+    "confidence": "high",
+    "review_status": "reviewed"
   },
   {
     "id": "d1_ev_15",
@@ -518,12 +554,16 @@
     "requires_beliefs": [],
     "sources": [
       {
+        "source_id": "src_film_drishyam_1",
+        "timestamp": null
+      },
+      {
         "source_id": "src_wiki_en_d1",
         "timestamp": null
       }
     ],
-    "confidence": "low",
-    "review_status": "draft"
+    "confidence": "high",
+    "review_status": "reviewed"
   },
   {
     "id": "d1_ev_16",
@@ -544,6 +584,10 @@
     "requires_beliefs": [],
     "sources": [
       {
+        "source_id": "src_film_drishyam_1",
+        "timestamp": null
+      },
+      {
         "source_id": "src_wiki_en_d1",
         "timestamp": null
       },
@@ -556,8 +600,8 @@
         "timestamp": null
       }
     ],
-    "confidence": "medium",
-    "review_status": "draft"
+    "confidence": "high",
+    "review_status": "reviewed"
   },
   {
     "id": "d1_ev_17",
@@ -574,6 +618,10 @@
     "requires_beliefs": [],
     "sources": [
       {
+        "source_id": "src_film_drishyam_1",
+        "timestamp": null
+      },
+      {
         "source_id": "src_wiki_en_d1",
         "timestamp": null
       },
@@ -582,8 +630,8 @@
         "timestamp": null
       }
     ],
-    "confidence": "medium",
-    "review_status": "draft"
+    "confidence": "high",
+    "review_status": "reviewed"
   },
   {
     "id": "d1_ev_18",
@@ -603,6 +651,10 @@
     "location": null,
     "requires_beliefs": [],
     "sources": [
+      {
+        "source_id": "src_film_drishyam_1",
+        "timestamp": null
+      },
       {
         "source_id": "src_wiki_en_d1",
         "timestamp": null
@@ -624,8 +676,8 @@
         "timestamp": null
       }
     ],
-    "confidence": "medium",
-    "review_status": "draft"
+    "confidence": "high",
+    "review_status": "reviewed"
   },
   {
     "id": "d1_ev_19",
@@ -648,6 +700,10 @@
     ],
     "sources": [
       {
+        "source_id": "src_film_drishyam_1",
+        "timestamp": null
+      },
+      {
         "source_id": "src_wiki_en_d1",
         "timestamp": null
       },
@@ -664,8 +720,8 @@
         "timestamp": null
       }
     ],
-    "confidence": "medium",
-    "review_status": "draft"
+    "confidence": "high",
+    "review_status": "reviewed"
   },
   {
     "id": "d1_ev_20",
@@ -730,6 +786,10 @@
     "requires_beliefs": [],
     "sources": [
       {
+        "source_id": "src_film_drishyam_1",
+        "timestamp": null
+      },
+      {
         "source_id": "src_wiki_en_d1",
         "timestamp": null
       },
@@ -746,8 +806,8 @@
         "timestamp": null
       }
     ],
-    "confidence": "medium",
-    "review_status": "draft"
+    "confidence": "high",
+    "review_status": "reviewed"
   },
   {
     "id": "d1_ev_22",
@@ -764,6 +824,10 @@
     "requires_beliefs": [],
     "sources": [
       {
+        "source_id": "src_film_drishyam_1",
+        "timestamp": null
+      },
+      {
         "source_id": "src_wiki_en_d1",
         "timestamp": null
       },
@@ -780,8 +844,8 @@
         "timestamp": null
       }
     ],
-    "confidence": "medium",
-    "review_status": "draft"
+    "confidence": "high",
+    "review_status": "reviewed"
   },
   {
     "id": "d1_ev_23",
@@ -798,6 +862,10 @@
     "location": null,
     "requires_beliefs": [],
     "sources": [
+      {
+        "source_id": "src_film_drishyam_1",
+        "timestamp": null
+      },
       {
         "source_id": "src_wiki_en_d1",
         "timestamp": null
@@ -819,8 +887,8 @@
         "timestamp": null
       }
     ],
-    "confidence": "medium",
-    "review_status": "draft"
+    "confidence": "high",
+    "review_status": "reviewed"
   },
   {
     "id": "d1_ev_24",
@@ -836,6 +904,10 @@
     "requires_beliefs": [],
     "sources": [
       {
+        "source_id": "src_film_drishyam_1",
+        "timestamp": null
+      },
+      {
         "source_id": "src_wiki_en_d1",
         "timestamp": null
       },
@@ -844,8 +916,8 @@
         "timestamp": null
       }
     ],
-    "confidence": "medium",
-    "review_status": "draft"
+    "confidence": "high",
+    "review_status": "reviewed"
   },
   {
     "id": "d1_ev_25",
