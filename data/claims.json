@@ -1,0 +1,110 @@
+[
+  {
+    "id": "C-01", "film_id": "drishyam_1",
+    "title": "Venue CCTV is never checked",
+    "claim": "The police check ATM footage but apparently not CCTV at the restaurant or cinema the family claims to have visited on 2-3 October.",
+    "sources": [{"source_id": "src_indiatv_d1_mistakes", "timestamp": null}, {"source_id": "src_lawshala_d1_evidence", "timestamp": null}],
+    "check": "plausibility", "verdict": "outside formal scope",
+    "explanation": "Whether such cameras existed and what police would normally collect is real-world practice, not something the story's own facts settle.",
+    "related_records": ["d1_evd_atm_cctv", "d1_ev_29"], "related_findings": [], "review_status": "reviewed"
+  },
+  {
+    "id": "C-02", "film_id": "drishyam_1",
+    "title": "Phone and payment records could break the alibi",
+    "claim": "Phone-location, call or payment records might have undermined the Panaji alibi.",
+    "sources": [{"source_id": "src_lawshala_d1_evidence", "timestamp": null}],
+    "check": "plausibility", "verdict": "outside formal scope",
+    "explanation": "The film does not establish which records existed or were requested; their availability is a real-world question.",
+    "related_records": ["d1_evd_sim_truck"], "related_findings": [], "review_status": "reviewed"
+  },
+  {
+    "id": "C-03", "film_id": "drishyam_1",
+    "title": "The compost pit should show forensic traces",
+    "claim": "Moving Sam's body should leave soil disturbance, biological material or odour in the compost pit, even though police find an animal skeleton.",
+    "sources": [{"source_id": "src_lawshala_d1_evidence", "timestamp": null}],
+    "check": "plausibility", "verdict": "outside formal scope",
+    "explanation": "What forensic tests could detect is a scientific question. The story's logic only records that police found an animal skeleton.",
+    "related_records": ["d1_ev_20", "d1_evd_skeleton"], "related_findings": ["A:origin-d1_evd_skeleton"], "review_status": "reviewed"
+  },
+  {
+    "id": "C-04", "film_id": "drishyam_1",
+    "title": "Meera is too sure that Vijay is lying",
+    "claim": "Meera seems to know Vijay is lying despite the supporting witnesses and bills.",
+    "sources": [{"source_id": "src_mensxp_d1_review", "timestamp": null}],
+    "check": "knowledge", "verdict": "refuted",
+    "explanation": "Meera never knows; she only suspects. Her suspicion has an explained origin: the family's statements are suspiciously consistent under questioning (d1_kn_09). Even her later reconstruction is recorded as a suspicion she admits she cannot prove (d1_kn_10). The knowledge engine finds no knowledge without an origin.",
+    "related_records": ["d1_kn_09", "d1_kn_10", "d1_ev_16", "d1_ev_26"], "related_findings": ["A:belief-origins"], "review_status": "reviewed"
+  },
+  {
+    "id": "C-05", "film_id": "drishyam_1",
+    "title": "Brutal interrogation despite the media outside",
+    "claim": "Meera allows brutal questioning of the family despite the risk of publicity.",
+    "sources": [{"source_id": "src_mensxp_d1_review", "timestamp": null}],
+    "check": "plausibility", "verdict": "outside formal scope",
+    "explanation": "Risky or abusive behaviour is not a logical contradiction, and the film shows its consequences (Gaitonde suspended, Meera resigns).",
+    "related_records": ["d1_ev_18", "d1_ev_22"], "related_findings": [], "review_status": "reviewed"
+  },
+  {
+    "id": "C-06", "film_id": "drishyam_1",
+    "title": "The family obeys Vijay without question",
+    "claim": "Nandini and the children follow Vijay's elaborate instructions with little understanding of the plan.",
+    "sources": [{"source_id": "src_mensxp_d1_review", "timestamp": null}],
+    "check": "motivation", "verdict": "outside formal scope",
+    "explanation": "This concerns character motivation (trust, fear), which the formal rules do not model.",
+    "related_records": ["d1_ev_16"], "related_findings": [], "review_status": "reviewed"
+  },
+  {
+    "id": "C-07", "film_id": "drishyam_1",
+    "title": "Officers do not stop the crowd",
+    "claim": "When locals attack Gaitonde, his colleagues do not intervene effectively.",
+    "sources": [{"source_id": "src_letterboxd_d1_review", "timestamp": null}],
+    "check": "plausibility", "verdict": "outside formal scope",
+    "explanation": "Crowd control and police procedure are real-world questions, not story logic.",
+    "related_records": ["d1_ev_21"], "related_findings": [], "review_status": "reviewed"
+  },
+  {
+    "id": "C-08", "film_id": "drishyam_1",
+    "title": "The parents react too late",
+    "claim": "Meera and Mahesh take more than a day to respond to Sam's disappearance.",
+    "sources": [{"source_id": "src_indiatoday_d1_review", "timestamp": null}],
+    "check": "timeline", "verdict": "refuted",
+    "explanation": "In the film they realise Sam is missing the day after the night of 2 October (d1_ev_31), and the investigation follows. Noticing the next day is not a delay, and the story order contains no inconsistency.",
+    "related_records": ["d1_ev_31", "d1_ev_14"], "related_findings": ["A:story-order"], "review_status": "reviewed"
+  },
+  {
+    "id": "C-09", "film_id": "drishyam_1",
+    "title": "A neighbour says Vijay has no car, yet he drives a jeep",
+    "claim": "A neighbour tells Gaitonde that Vijay owns no car, although Vijay drives a jeep earlier.",
+    "sources": [{"source_id": "src_indiatv_d1_mistakes", "timestamp": null}],
+    "check": "evidence", "verdict": "refuted",
+    "explanation": "According to the reviewer, nobody tells Gaitonde that Vijay has no car. The claim appears to misremember the film.",
+    "related_records": [], "related_findings": [], "review_status": "reviewed"
+  },
+  {
+    "id": "C-10", "film_id": "drishyam_1",
+    "title": "A police officer disappears between shots",
+    "claim": "Three officers are visible in one shot of Meera's confrontation and two in the next.",
+    "sources": [{"source_id": "src_indiatv_d1_mistakes", "timestamp": null}],
+    "check": "visual continuity", "verdict": "outside formal scope",
+    "explanation": "This is about filming continuity between camera shots, not the logic of the story.",
+    "related_records": [], "related_findings": [], "review_status": "reviewed"
+  },
+  {
+    "id": "C-11", "film_id": "drishyam_1",
+    "title": "Sam's phone breaks into a different number of pieces",
+    "claim": "Sam's phone seems to break into three pieces, then appears in more pieces when Vijay examines it.",
+    "sources": [{"source_id": "src_indiatv_d1_mistakes", "timestamp": null}],
+    "check": "visual continuity", "verdict": "outside formal scope",
+    "explanation": "This is about filming continuity between camera shots, not the logic of the story.",
+    "related_records": [], "related_findings": [], "review_status": "reviewed"
+  },
+  {
+    "id": "C-12", "film_id": "drishyam_1",
+    "title": "Meera knows Vijay's schooling without being told",
+    "claim": "Meera refers to Vijay's limited schooling, although nobody tells her about it on screen.",
+    "sources": [{"source_id": "src_indiatv_d1_mistakes", "timestamp": null}],
+    "check": "knowledge", "verdict": "supported",
+    "explanation": "The reviewer confirms no scene shows Meera learning this. The knowledge engine independently flags it under rule K2: Meera relies on a belief that no earlier event gives her.",
+    "related_records": ["d1_ev_32"], "related_findings": ["A:k2-d1_ev_32-meera_deshmukh"], "review_status": "reviewed"
+  }
+]

@@ -92,5 +92,14 @@
     "incompatible_with": [
       "d1_p_sam_dead"
     ]
+  },
+  {
+    "id": "d1_p_vijay_4th_grade",
+    "film_id": "drishyam_1",
+    "statement": "Vijay left school after the 4th grade.",
+    "truth": "true",
+    "true_from": null,
+    "true_until": null,
+    "incompatible_with": []
   }
 ]

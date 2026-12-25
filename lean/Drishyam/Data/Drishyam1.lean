@@ -25,6 +25,7 @@ def facts : List Fact := [
   ("d1_ev_03", "d1_ev_04"),
   ("d1_ev_04", "d1_ev_05"),
   ("d1_ev_04", "d1_ev_14"),
+  ("d1_ev_04", "d1_ev_31"),
   ("d1_ev_05", "d1_ev_06"),
   ("d1_ev_05", "d1_ev_13"),
   ("d1_ev_05", "d1_ev_19"),
@@ -47,6 +48,7 @@ def facts : List Fact := [
   ("d1_ev_14", "d1_ev_16"),
   ("d1_ev_14", "d1_ev_17"),
   ("d1_ev_14", "d1_ev_29"),
+  ("d1_ev_14", "d1_ev_32"),
   ("d1_ev_16", "d1_ev_18"),
   ("d1_ev_17", "d1_ev_26"),
   ("d1_ev_18", "d1_ev_19"),
@@ -57,7 +59,8 @@ def facts : List Fact := [
   ("d1_ev_22", "d1_ev_23"),
   ("d1_ev_25", "d1_ev_26"),
   ("d1_ev_25", "d1_ev_29"),
-  ("d1_ev_29", "d1_ev_26")
+  ("d1_ev_29", "d1_ev_26"),
+  ("d1_ev_31", "d1_ev_14")
 ]
 
 /-- One concrete story time per event, found by Python (topological order). -/
@@ -75,23 +78,25 @@ def time : EventId → Nat
   | "d1_ev_11" => 10
   | "d1_ev_12" => 11
   | "d1_ev_13" => 12
-  | "d1_ev_14" => 13
-  | "d1_ev_15" => 14
-  | "d1_ev_16" => 15
-  | "d1_ev_17" => 16
-  | "d1_ev_18" => 17
-  | "d1_ev_19" => 18
-  | "d1_ev_20" => 19
-  | "d1_ev_21" => 20
-  | "d1_ev_22" => 21
-  | "d1_ev_23" => 22
-  | "d1_ev_24" => 23
-  | "d1_ev_25" => 24
-  | "d1_ev_26" => 28
-  | "d1_ev_27" => 25
-  | "d1_ev_28" => 26
-  | "d1_ev_29" => 27
-  | "d1_ev_30" => 29
+  | "d1_ev_14" => 18
+  | "d1_ev_15" => 19
+  | "d1_ev_16" => 20
+  | "d1_ev_17" => 21
+  | "d1_ev_18" => 22
+  | "d1_ev_19" => 23
+  | "d1_ev_20" => 24
+  | "d1_ev_21" => 25
+  | "d1_ev_22" => 26
+  | "d1_ev_23" => 27
+  | "d1_ev_24" => 13
+  | "d1_ev_25" => 14
+  | "d1_ev_26" => 30
+  | "d1_ev_27" => 15
+  | "d1_ev_28" => 28
+  | "d1_ev_29" => 29
+  | "d1_ev_30" => 16
+  | "d1_ev_31" => 17
+  | "d1_ev_32" => 31
   | _ => 0
 
 theorem time_respects_facts : ∀ f ∈ facts, time f.1 < time f.2 := by decide
@@ -111,7 +116,7 @@ def beliefs : List (Belief String String EventId) := [
   Belief.mk "vijay_salgaonkar" "d1_p_sam_dead" "d1_ev_06" (.toldBy "nandini_salgaonkar"),
   Belief.mk "vijay_salgaonkar" "d1_p_body_in_pit" "d1_ev_06" (.toldBy "nandini_salgaonkar"),
   Belief.mk "vijay_salgaonkar" "d1_p_body_under_station" "d1_ev_13" .firstHand,
-  Belief.mk "meera_deshmukh" "d1_p_family_involved" "d1_ev_14" .firstHand,
+  Belief.mk "meera_deshmukh" "d1_p_family_involved" "d1_ev_16" .firstHand,
   Belief.mk "meera_deshmukh" "d1_p_alibi_constructed" "d1_ev_26" .firstHand,
   Belief.mk "laxmikant_gaitonde" "d1_p_body_in_pit" "d1_ev_19" (.toldBy "anu_salgaonkar"),
   Belief.mk "nandini_salgaonkar" "d1_p_women_home_oct2" "d1_ev_04" .firstHand,
@@ -167,5 +172,7 @@ theorem k2_d1_ev_19_anu_salgaonkar : ∃ b ∈ beliefs, b.who = "anu_salgaonkar"
 theorem k2_d1_ev_20_laxmikant_gaitonde : ∃ b ∈ beliefs, b.who = "laxmikant_gaitonde" ∧ b.what = "d1_p_body_in_pit" ∧ Before facts b.since "d1_ev_20" :=
   ⟨Belief.mk "laxmikant_gaitonde" "d1_p_body_in_pit" "d1_ev_19" (.toldBy "anu_salgaonkar"), by simp [beliefs], rfl, rfl,
     (.fact (a := "d1_ev_19") (b := "d1_ev_20") (by decide))⟩
+
+-- k2_d1_ev_32_meera_deshmukh: NOT PROVABLE. No belief about d1_p_vijay_4th_grade is acquired before d1_ev_32; see the consistency report.
 
 end Drishyam.Data.Drishyam1

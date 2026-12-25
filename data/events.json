@@ -509,12 +509,13 @@
   {
     "id": "d1_ev_14",
     "film_id": "drishyam_1",
-    "description": "Meera investigates Sam's disappearance and comes to suspect the Salgaonkar family.",
+    "description": "Meera investigates Sam's disappearance.",
     "characters": [
       "meera_deshmukh"
     ],
     "preceded_by": [
-      "d1_ev_04"
+      "d1_ev_04",
+      "d1_ev_31"
     ],
     "location": null,
     "requires_beliefs": [],
@@ -1063,5 +1064,57 @@
     ],
     "confidence": "high",
     "review_status": "reviewed"
+  },
+  {
+    "id": "d1_ev_31",
+    "film_id": "drishyam_1",
+    "description": "Meera and Mahesh realise Sam is missing, the day after the night of 2 October.",
+    "characters": [
+      "meera_deshmukh",
+      "mahesh_deshmukh"
+    ],
+    "preceded_by": [
+      "d1_ev_04"
+    ],
+    "location": null,
+    "requires_beliefs": [],
+    "sources": [
+      {
+        "source_id": "src_film_drishyam_1",
+        "timestamp": null
+      }
+    ],
+    "confidence": "high",
+    "review_status": "reviewed"
+  },
+  {
+    "id": "d1_ev_32",
+    "film_id": "drishyam_1",
+    "description": "Meera refers to Vijay having studied only up to the 4th grade.",
+    "characters": [
+      "meera_deshmukh"
+    ],
+    "preceded_by": [
+      "d1_ev_14"
+    ],
+    "location": null,
+    "requires_beliefs": [
+      {
+        "character": "meera_deshmukh",
+        "proposition": "d1_p_vijay_4th_grade"
+      }
+    ],
+    "sources": [
+      {
+        "source_id": "src_film_drishyam_1",
+        "timestamp": null
+      },
+      {
+        "source_id": "src_indiatv_d1_mistakes",
+        "timestamp": null
+      }
+    ],
+    "confidence": "medium",
+    "review_status": "draft"
   }
 ]
