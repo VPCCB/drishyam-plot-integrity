@@ -16,7 +16,7 @@
       }
     ],
     "confidence": "high",
-    "review_status": "draft"
+    "review_status": "reviewed"
   },
   {
     "id": "d1_kn_02",
@@ -35,7 +35,7 @@
       }
     ],
     "confidence": "high",
-    "review_status": "draft"
+    "review_status": "reviewed"
   },
   {
     "id": "d1_kn_03",
@@ -49,12 +49,16 @@
     "conceals_from": [],
     "sources": [
       {
+        "source_id": "src_film_drishyam_1",
+        "timestamp": null
+      },
+      {
         "source_id": "src_wiki_en_d1",
         "timestamp": null
       }
     ],
-    "confidence": "medium",
-    "review_status": "draft"
+    "confidence": "high",
+    "review_status": "reviewed"
   },
   {
     "id": "d1_kn_04",
@@ -68,12 +72,16 @@
     "conceals_from": [],
     "sources": [
       {
+        "source_id": "src_film_drishyam_1",
+        "timestamp": null
+      },
+      {
         "source_id": "src_wiki_en_d1",
         "timestamp": null
       }
     ],
-    "confidence": "medium",
-    "review_status": "draft"
+    "confidence": "high",
+    "review_status": "reviewed"
   },
   {
     "id": "d1_kn_05",
@@ -87,12 +95,16 @@
     "conceals_from": [],
     "sources": [
       {
+        "source_id": "src_film_drishyam_1",
+        "timestamp": null
+      },
+      {
         "source_id": "src_wiki_en_d1",
         "timestamp": null
       }
     ],
-    "confidence": "medium",
-    "review_status": "draft"
+    "confidence": "high",
+    "review_status": "reviewed"
   },
   {
     "id": "d1_kn_06",
@@ -106,12 +118,16 @@
     "conceals_from": [],
     "sources": [
       {
+        "source_id": "src_film_drishyam_1",
+        "timestamp": null
+      },
+      {
         "source_id": "src_wiki_en_d1",
         "timestamp": null
       }
     ],
-    "confidence": "medium",
-    "review_status": "draft"
+    "confidence": "high",
+    "review_status": "reviewed"
   },
   {
     "id": "d1_kn_07",
@@ -125,12 +141,16 @@
     "conceals_from": [],
     "sources": [
       {
+        "source_id": "src_film_drishyam_1",
+        "timestamp": null
+      },
+      {
         "source_id": "src_wiki_en_d1",
         "timestamp": null
       }
     ],
-    "confidence": "medium",
-    "review_status": "draft"
+    "confidence": "high",
+    "review_status": "reviewed"
   },
   {
     "id": "d1_kn_08",
@@ -177,12 +197,16 @@
     "conceals_from": [],
     "sources": [
       {
+        "source_id": "src_film_drishyam_1",
+        "timestamp": null
+      },
+      {
         "source_id": "src_wiki_en_d1",
         "timestamp": null
       }
     ],
-    "confidence": "medium",
-    "review_status": "draft"
+    "confidence": "high",
+    "review_status": "reviewed"
   },
   {
     "id": "d1_kn_10",
@@ -201,7 +225,7 @@
       }
     ],
     "confidence": "high",
-    "review_status": "draft"
+    "review_status": "reviewed"
   },
   {
     "id": "d1_kn_11",
@@ -215,11 +239,15 @@
     "conceals_from": [],
     "sources": [
       {
+        "source_id": "src_film_drishyam_1",
+        "timestamp": null
+      },
+      {
         "source_id": "src_wiki_en_d1",
         "timestamp": null
       }
     ],
-    "confidence": "medium",
-    "review_status": "draft"
+    "confidence": "high",
+    "review_status": "reviewed"
   }
 ]

@@ -1,8 +1,8 @@
 # Research notes: Drishyam (2015)
 
 These notes support the records in [`data/`](../../data). They began as online
-research. Records marked `reviewed` have since been confirmed by a human who has
-watched the film; the rest are still **draft**.
+research. All events and mental states have since been confirmed by a human who
+has watched the film (see the review log).
 
 ## How confidence was assigned
 
@@ -100,6 +100,7 @@ that film.
 | 2026-12-24 | @VPCCB | Screenshot at 2:20:55: a TV news broadcast dated 6 December 2014 reports Inspector Gaitonde's suspension. The video's logo reads "Star Studio18". | `d1_ev_28` |
 | 2026-12-24 | @VPCCB | The body was moved before the family was taken into custody; Vijay's family does not know the new burial place | `d1_ev_18` (story order), `d1_kn_08` |
 | 2026-12-24 | @VPCCB | Bulk review: all remaining draft events confirmed as described. Correction: Gaitonde sees Vijay in Sam's **yellow** car. | `d1_ev_01`, `02`, `05`, `06`, `08`, `10`, `12`-`19`, `21`-`24` |
+| 2026-12-24 | @VPCCB | Bulk review: all remaining draft mental states confirmed, including Vijay learning from Nandini and Gaitonde learning from Anu | `d1_kn_01`-`07`, `09`-`11` |
 
 All 28 events are now reviewed. Most film citations still have
 `"timestamp": null`; adding timestamps remains useful so that others can check
@@ -107,11 +108,11 @@ each event quickly.
 
 Screen timestamps were not provided, so these citations have `"timestamp": null`.
 
-## Knowledge data (draft)
+## Knowledge data
 
 [`data/propositions.json`](../../data/propositions.json) and
-[`data/knowledge.json`](../../data/knowledge.json) hold the first draft of what
-characters believe, derived from the events above. All are `draft`.
+[`data/knowledge.json`](../../data/knowledge.json) record what characters
+believe, derived from the events above. All 11 mental states are reviewed.
 
 What the engine currently derives (`scripts/run_analysis.py`):
 
